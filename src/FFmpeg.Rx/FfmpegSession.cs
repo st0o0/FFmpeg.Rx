@@ -4,6 +4,7 @@ using CliWrap.EventStream;
 using FFmpeg.Rx.Events;
 using FFmpeg.Rx.Internal;
 using FFmpeg.Rx.Models;
+using FFmpeg.Rx.Probing;
 using R3;
 
 namespace FFmpeg.Rx;
@@ -37,10 +38,19 @@ public sealed class FfmpegSession : IFfmpegSession
                 "This session has already been run. Build a new session from the pipeline.");
         }
 
-        var totalDuration = await ResolveDuration(ct).ConfigureAwait(false);
+        var sw = Stopwatch.StartNew();
+        TimeSpan? totalDuration;
+        try
+        {
+            totalDuration = await ResolveDuration(ct).ConfigureAwait(false);
+        }
+        catch (OperationCanceledException)
+        {
+            return HandleCancellation(sw);
+        }
+
         var mode = DetectMode(_spec);
         var state = new SessionState();
-        var sw = Stopwatch.StartNew();
 
         var cmd = BuildCommand(mode, state, totalDuration);
 
@@ -109,7 +119,7 @@ public sealed class FfmpegSession : IFfmpegSession
                 var info = await Ffprobe.AnalyseAsync(fileInput.Path, ct).ConfigureAwait(false);
                 return info.Duration;
             }
-            catch
+            catch (Exception ex) when (ex is FfprobeException or FileNotFoundException)
             {
                 return null;
             }

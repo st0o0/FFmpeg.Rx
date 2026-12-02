@@ -144,6 +144,7 @@ internal static class ArgumentSerializer
             SerializeStreamMappings(sb, output.Streams);
             SerializeCodecs(sb, output.Streams);
             SerializeBitstreamFilters(sb, output.Streams);
+            SerializeStreamMetadata(sb, output.Streams);
         }
 
         if (output.LabelMappings is { Count: > 0 })
@@ -455,6 +456,32 @@ internal static class ArgumentSerializer
             if (stream.BitstreamFilter is { } bsf)
             {
                 sb.Append("-bsf:").Append(StreamTypeChar(stream.Type)).Append(' ').Append(bsf).Append(' ');
+            }
+        }
+    }
+
+    private static void SerializeStreamMetadata(StringBuilder sb, IReadOnlyList<StreamConfig> streams)
+    {
+        var outputIndexByType = new Dictionary<StreamType, int>();
+        foreach (var stream in streams)
+        {
+            outputIndexByType.TryGetValue(stream.Type, out var outputIndex);
+            outputIndexByType[stream.Type] = outputIndex + 1;
+            var type = StreamTypeChar(stream.Type);
+
+            if (stream.Metadata is { Count: > 0 })
+            {
+                foreach (var entry in stream.Metadata)
+                {
+                    sb.Append("-metadata:s:").Append(type).Append(':').Append(outputIndex).Append(' ')
+                        .Append(entry.Key).Append("=\"").Append(entry.Value).Append("\" ");
+                }
+            }
+
+            if (stream.Disposition is { } disposition)
+            {
+                sb.Append("-disposition:").Append(type).Append(':').Append(outputIndex).Append(' ')
+                    .Append(disposition).Append(' ');
             }
         }
     }
