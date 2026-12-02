@@ -1,0 +1,1467 @@
+#nullable enable
+abstract FFmpeg.Rx.Codecs.QualityConfig.<Clone>$() -> FFmpeg.Rx.Codecs.QualityConfig!
+abstract FFmpeg.Rx.Events.FfmpegEvent.<Clone>$() -> FFmpeg.Rx.Events.FfmpegEvent!
+abstract FFmpeg.Rx.FilterGraph.GraphNode.<Clone>$() -> FFmpeg.Rx.FilterGraph.GraphNode!
+abstract FFmpeg.Rx.Models.CodecConfig.<Clone>$() -> FFmpeg.Rx.Models.CodecConfig!
+abstract FFmpeg.Rx.Models.FilterConfig.<Clone>$() -> FFmpeg.Rx.Models.FilterConfig!
+abstract FFmpeg.Rx.Models.InputConfig.<Clone>$() -> FFmpeg.Rx.Models.InputConfig!
+abstract FFmpeg.Rx.Models.OutputDestination.<Clone>$() -> FFmpeg.Rx.Models.OutputDestination!
+FFmpeg.Rx.Builder.AudioEncodingBuilder
+FFmpeg.Rx.Builder.AudioEncodingBuilder.AudioEncodingBuilder() -> void
+FFmpeg.Rx.Builder.AudioEncodingBuilder.Bitrate(FFmpeg.Rx.Codecs.Bitrate bitrate) -> FFmpeg.Rx.Builder.AudioEncodingBuilder!
+FFmpeg.Rx.Builder.AudioEncodingBuilder.Channels(int channels) -> FFmpeg.Rx.Builder.AudioEncodingBuilder!
+FFmpeg.Rx.Builder.AudioEncodingBuilder.SampleRate(int sampleRate) -> FFmpeg.Rx.Builder.AudioEncodingBuilder!
+FFmpeg.Rx.Builder.InputOptionsBuilder
+FFmpeg.Rx.Builder.InputOptionsBuilder.CustomArg(string! arg) -> FFmpeg.Rx.Builder.InputOptionsBuilder!
+FFmpeg.Rx.Builder.InputOptionsBuilder.Decoder(FFmpeg.Rx.Codecs.VideoCodec value) -> FFmpeg.Rx.Builder.InputOptionsBuilder!
+FFmpeg.Rx.Builder.InputOptionsBuilder.Framerate(FFmpeg.Rx.Codecs.Framerate value) -> FFmpeg.Rx.Builder.InputOptionsBuilder!
+FFmpeg.Rx.Builder.InputOptionsBuilder.Headers(string! value) -> FFmpeg.Rx.Builder.InputOptionsBuilder!
+FFmpeg.Rx.Builder.InputOptionsBuilder.HttpProxy(string! value) -> FFmpeg.Rx.Builder.InputOptionsBuilder!
+FFmpeg.Rx.Builder.InputOptionsBuilder.HWAccel(FFmpeg.Rx.Codecs.HWAccel value) -> FFmpeg.Rx.Builder.InputOptionsBuilder!
+FFmpeg.Rx.Builder.InputOptionsBuilder.HWAccelDevice(string! value) -> FFmpeg.Rx.Builder.InputOptionsBuilder!
+FFmpeg.Rx.Builder.InputOptionsBuilder.HWAccelOutputFormat(string! value) -> FFmpeg.Rx.Builder.InputOptionsBuilder!
+FFmpeg.Rx.Builder.InputOptionsBuilder.InputOptionsBuilder() -> void
+FFmpeg.Rx.Builder.InputOptionsBuilder.Loop() -> FFmpeg.Rx.Builder.InputOptionsBuilder!
+FFmpeg.Rx.Builder.InputOptionsBuilder.Seek(System.TimeSpan value) -> FFmpeg.Rx.Builder.InputOptionsBuilder!
+FFmpeg.Rx.Builder.InputOptionsBuilder.StreamLoop(int count) -> FFmpeg.Rx.Builder.InputOptionsBuilder!
+FFmpeg.Rx.Builder.InputOptionsBuilder.UserAgent(string! value) -> FFmpeg.Rx.Builder.InputOptionsBuilder!
+FFmpeg.Rx.Builder.MetadataBuilder
+FFmpeg.Rx.Builder.MetadataBuilder.CopyFrom(int inputIndex) -> FFmpeg.Rx.Builder.MetadataBuilder!
+FFmpeg.Rx.Builder.MetadataBuilder.Global(string! key, string! value) -> FFmpeg.Rx.Builder.MetadataBuilder!
+FFmpeg.Rx.Builder.MetadataBuilder.MetadataBuilder() -> void
+FFmpeg.Rx.Builder.MetadataBuilder.StripAll() -> FFmpeg.Rx.Builder.MetadataBuilder!
+FFmpeg.Rx.Builder.MultiOutputBuilder
+FFmpeg.Rx.Builder.MultiOutputBuilder.Build() -> FFmpeg.Rx.IFfmpegSession!
+FFmpeg.Rx.Builder.MultiOutputBuilder.Output(string! path, System.Action<FFmpeg.Rx.Builder.OutputBuilder!>! configure) -> FFmpeg.Rx.Builder.MultiOutputBuilder!
+FFmpeg.Rx.Builder.OutputBuilder
+FFmpeg.Rx.Builder.OutputBuilder.AudioFilter(System.Action<FFmpeg.Rx.Filters.AudioFilterBuilder!>! configure) -> FFmpeg.Rx.Builder.OutputBuilder!
+FFmpeg.Rx.Builder.OutputBuilder.Container(FFmpeg.Rx.Codecs.ContainerFormat format) -> FFmpeg.Rx.Builder.OutputBuilder!
+FFmpeg.Rx.Builder.OutputBuilder.CustomArg(string! arg) -> FFmpeg.Rx.Builder.OutputBuilder!
+FFmpeg.Rx.Builder.OutputBuilder.FastStart() -> FFmpeg.Rx.Builder.OutputBuilder!
+FFmpeg.Rx.Builder.OutputBuilder.FilterComplex(FFmpeg.Rx.FilterGraph.FilterGraph! graph) -> FFmpeg.Rx.Builder.OutputBuilder!
+FFmpeg.Rx.Builder.OutputBuilder.MapLabel(string! label) -> FFmpeg.Rx.Builder.OutputBuilder!
+FFmpeg.Rx.Builder.OutputBuilder.Metadata(System.Action<FFmpeg.Rx.Builder.MetadataBuilder!>! configure) -> FFmpeg.Rx.Builder.OutputBuilder!
+FFmpeg.Rx.Builder.OutputBuilder.MovFlags(params string![]! flags) -> FFmpeg.Rx.Builder.OutputBuilder!
+FFmpeg.Rx.Builder.OutputBuilder.NoOverwrite() -> FFmpeg.Rx.Builder.OutputBuilder!
+FFmpeg.Rx.Builder.OutputBuilder.Stream(int inputIndex, FFmpeg.Rx.StreamType type, System.Action<FFmpeg.Rx.Builder.StreamBuilder!>! configure) -> FFmpeg.Rx.Builder.OutputBuilder!
+FFmpeg.Rx.Builder.OutputBuilder.Stream(int inputIndex, int streamIndex, FFmpeg.Rx.StreamType type, System.Action<FFmpeg.Rx.Builder.StreamBuilder!>! configure) -> FFmpeg.Rx.Builder.OutputBuilder!
+FFmpeg.Rx.Builder.OutputBuilder.TimeRange(System.Action<FFmpeg.Rx.Builder.TimeRangeBuilder!>! configure) -> FFmpeg.Rx.Builder.OutputBuilder!
+FFmpeg.Rx.Builder.OutputBuilder.VideoFilter(System.Action<FFmpeg.Rx.Filters.VideoFilterBuilder!>! configure) -> FFmpeg.Rx.Builder.OutputBuilder!
+FFmpeg.Rx.Builder.PipelineBuilder
+FFmpeg.Rx.Builder.PipelineBuilder.AddInput(FFmpeg.Rx.Models.InputConfig! input) -> FFmpeg.Rx.Builder.PipelineBuilder!
+FFmpeg.Rx.Builder.PipelineBuilder.Input(string! filePath) -> FFmpeg.Rx.Builder.PipelineBuilder!
+FFmpeg.Rx.Builder.PipelineBuilder.Input(string! filePath, System.Action<FFmpeg.Rx.Builder.InputOptionsBuilder!>! configure) -> FFmpeg.Rx.Builder.PipelineBuilder!
+FFmpeg.Rx.Builder.PipelineBuilder.Input(System.IO.Stream! source, string! format) -> FFmpeg.Rx.Builder.PipelineBuilder!
+FFmpeg.Rx.Builder.PipelineBuilder.Input(System.IO.Stream! source, string! format, System.Action<FFmpeg.Rx.Builder.InputOptionsBuilder!>! configure) -> FFmpeg.Rx.Builder.PipelineBuilder!
+FFmpeg.Rx.Builder.PipelineBuilder.Input(System.Uri! url) -> FFmpeg.Rx.Builder.PipelineBuilder!
+FFmpeg.Rx.Builder.PipelineBuilder.Input(System.Uri! url, System.Action<FFmpeg.Rx.Builder.InputOptionsBuilder!>! configure) -> FFmpeg.Rx.Builder.PipelineBuilder!
+FFmpeg.Rx.Builder.PipelineBuilder.Output(string! path, System.Action<FFmpeg.Rx.Builder.OutputBuilder!>! configure) -> FFmpeg.Rx.IFfmpegSession!
+FFmpeg.Rx.Builder.PipelineBuilder.OutputNull(System.Action<FFmpeg.Rx.Builder.OutputBuilder!>! configure) -> FFmpeg.Rx.IFfmpegSession!
+FFmpeg.Rx.Builder.PipelineBuilder.OutputPipe(System.IO.Stream! destination, System.Action<FFmpeg.Rx.Builder.OutputBuilder!>! configure) -> FFmpeg.Rx.IFfmpegSession!
+FFmpeg.Rx.Builder.PipelineBuilder.Outputs() -> FFmpeg.Rx.Builder.MultiOutputBuilder!
+FFmpeg.Rx.Builder.PipelineBuilder.OutputTee(System.Action<FFmpeg.Rx.Builder.OutputBuilder!>! configureOutput, System.Action<FFmpeg.Rx.Builder.TeeBuilder!>! configureTee) -> FFmpeg.Rx.IFfmpegSession!
+FFmpeg.Rx.Builder.PipelineBuilder.WithProgressReporting(System.TimeSpan? knownDuration = null) -> FFmpeg.Rx.Builder.PipelineBuilder!
+FFmpeg.Rx.Builder.StreamBuilder
+FFmpeg.Rx.Builder.StreamBuilder.BitstreamFilter(string! filter) -> FFmpeg.Rx.Builder.StreamBuilder!
+FFmpeg.Rx.Builder.StreamBuilder.Copy() -> FFmpeg.Rx.Builder.StreamBuilder!
+FFmpeg.Rx.Builder.StreamBuilder.Disposition(string! flags) -> FFmpeg.Rx.Builder.StreamBuilder!
+FFmpeg.Rx.Builder.StreamBuilder.Encode(FFmpeg.Rx.Codecs.AudioCodec codec, System.Action<FFmpeg.Rx.Builder.AudioEncodingBuilder!>? configure = null) -> FFmpeg.Rx.Builder.StreamBuilder!
+FFmpeg.Rx.Builder.StreamBuilder.Encode(FFmpeg.Rx.Codecs.SubtitleCodec codec) -> FFmpeg.Rx.Builder.StreamBuilder!
+FFmpeg.Rx.Builder.StreamBuilder.Encode(FFmpeg.Rx.Codecs.VideoCodec codec, System.Action<FFmpeg.Rx.Builder.VideoEncodingBuilder!>? configure = null) -> FFmpeg.Rx.Builder.StreamBuilder!
+FFmpeg.Rx.Builder.StreamBuilder.Metadata(string! key, string! value) -> FFmpeg.Rx.Builder.StreamBuilder!
+FFmpeg.Rx.Builder.TeeBuilder
+FFmpeg.Rx.Builder.TeeBuilder.Target(string! path, System.Action<FFmpeg.Rx.Builder.TeeTargetOptions!>? configure = null) -> FFmpeg.Rx.Builder.TeeBuilder!
+FFmpeg.Rx.Builder.TeeBuilder.TeeBuilder() -> void
+FFmpeg.Rx.Builder.TeeTargetOptions
+FFmpeg.Rx.Builder.TeeTargetOptions.ForceFormat(string! format) -> FFmpeg.Rx.Builder.TeeTargetOptions!
+FFmpeg.Rx.Builder.TeeTargetOptions.OnFailIgnore() -> FFmpeg.Rx.Builder.TeeTargetOptions!
+FFmpeg.Rx.Builder.TeeTargetOptions.TeeTargetOptions() -> void
+FFmpeg.Rx.Builder.TeeTargetOptions.WithBitstreamFilter(string! bsf) -> FFmpeg.Rx.Builder.TeeTargetOptions!
+FFmpeg.Rx.Builder.TeeTargetOptions.WithMovFlags(string! flags) -> FFmpeg.Rx.Builder.TeeTargetOptions!
+FFmpeg.Rx.Builder.TeeTargetOptions.WithSelect(string! select) -> FFmpeg.Rx.Builder.TeeTargetOptions!
+FFmpeg.Rx.Builder.TimeRangeBuilder
+FFmpeg.Rx.Builder.TimeRangeBuilder.Duration(System.TimeSpan length) -> FFmpeg.Rx.Builder.TimeRangeBuilder!
+FFmpeg.Rx.Builder.TimeRangeBuilder.Seek(System.TimeSpan position) -> FFmpeg.Rx.Builder.TimeRangeBuilder!
+FFmpeg.Rx.Builder.TimeRangeBuilder.StopTime(System.TimeSpan position) -> FFmpeg.Rx.Builder.TimeRangeBuilder!
+FFmpeg.Rx.Builder.TimeRangeBuilder.TimeRangeBuilder() -> void
+FFmpeg.Rx.Builder.VideoEncodingBuilder
+FFmpeg.Rx.Builder.VideoEncodingBuilder.Framerate(FFmpeg.Rx.Codecs.Framerate framerate) -> FFmpeg.Rx.Builder.VideoEncodingBuilder!
+FFmpeg.Rx.Builder.VideoEncodingBuilder.PixelFormat(FFmpeg.Rx.Codecs.PixelFormat format) -> FFmpeg.Rx.Builder.VideoEncodingBuilder!
+FFmpeg.Rx.Builder.VideoEncodingBuilder.Preset(FFmpeg.Rx.Codecs.Preset preset) -> FFmpeg.Rx.Builder.VideoEncodingBuilder!
+FFmpeg.Rx.Builder.VideoEncodingBuilder.Profile(FFmpeg.Rx.Codecs.VideoProfile profile) -> FFmpeg.Rx.Builder.VideoEncodingBuilder!
+FFmpeg.Rx.Builder.VideoEncodingBuilder.Quality(FFmpeg.Rx.Codecs.QualityConfig! quality) -> FFmpeg.Rx.Builder.VideoEncodingBuilder!
+FFmpeg.Rx.Builder.VideoEncodingBuilder.Tune(FFmpeg.Rx.Codecs.Tune tune) -> FFmpeg.Rx.Builder.VideoEncodingBuilder!
+FFmpeg.Rx.Builder.VideoEncodingBuilder.VideoEncodingBuilder() -> void
+FFmpeg.Rx.Codecs.AudioCodec
+FFmpeg.Rx.Codecs.AudioCodec.AudioCodec() -> void
+FFmpeg.Rx.Codecs.AudioCodec.Equals(FFmpeg.Rx.Codecs.AudioCodec other) -> bool
+FFmpeg.Rx.Codecs.AudioCodec.Name.get -> string!
+FFmpeg.Rx.Codecs.Bitrate
+FFmpeg.Rx.Codecs.Bitrate.Bitrate() -> void
+FFmpeg.Rx.Codecs.Bitrate.BitsPerSecond.get -> long
+FFmpeg.Rx.Codecs.Bitrate.Equals(FFmpeg.Rx.Codecs.Bitrate other) -> bool
+FFmpeg.Rx.Codecs.ConstantBitrate
+FFmpeg.Rx.Codecs.ConstantBitrate.ConstantBitrate(FFmpeg.Rx.Codecs.Bitrate Rate) -> void
+FFmpeg.Rx.Codecs.ConstantBitrate.Deconstruct(out FFmpeg.Rx.Codecs.Bitrate Rate) -> void
+FFmpeg.Rx.Codecs.ConstantBitrate.Equals(FFmpeg.Rx.Codecs.ConstantBitrate? other) -> bool
+FFmpeg.Rx.Codecs.ConstantBitrate.Rate.get -> FFmpeg.Rx.Codecs.Bitrate
+FFmpeg.Rx.Codecs.ConstantBitrate.Rate.init -> void
+FFmpeg.Rx.Codecs.ConstantQuality
+FFmpeg.Rx.Codecs.ConstantQuality.ConstantQuality(int Crf) -> void
+FFmpeg.Rx.Codecs.ConstantQuality.Crf.get -> int
+FFmpeg.Rx.Codecs.ConstantQuality.Crf.init -> void
+FFmpeg.Rx.Codecs.ConstantQuality.Deconstruct(out int Crf) -> void
+FFmpeg.Rx.Codecs.ConstantQuality.Equals(FFmpeg.Rx.Codecs.ConstantQuality? other) -> bool
+FFmpeg.Rx.Codecs.ContainerFormat
+FFmpeg.Rx.Codecs.ContainerFormat.ContainerFormat() -> void
+FFmpeg.Rx.Codecs.ContainerFormat.Equals(FFmpeg.Rx.Codecs.ContainerFormat other) -> bool
+FFmpeg.Rx.Codecs.ContainerFormat.Name.get -> string!
+FFmpeg.Rx.Codecs.Framerate
+FFmpeg.Rx.Codecs.Framerate.Denominator.get -> int
+FFmpeg.Rx.Codecs.Framerate.Equals(FFmpeg.Rx.Codecs.Framerate other) -> bool
+FFmpeg.Rx.Codecs.Framerate.Framerate() -> void
+FFmpeg.Rx.Codecs.Framerate.Numerator.get -> int
+FFmpeg.Rx.Codecs.Framerate.ToDouble() -> double
+FFmpeg.Rx.Codecs.HWAccel
+FFmpeg.Rx.Codecs.HWAccel.Equals(FFmpeg.Rx.Codecs.HWAccel other) -> bool
+FFmpeg.Rx.Codecs.HWAccel.HWAccel() -> void
+FFmpeg.Rx.Codecs.HWAccel.Name.get -> string!
+FFmpeg.Rx.Codecs.PixelFormat
+FFmpeg.Rx.Codecs.PixelFormat.Equals(FFmpeg.Rx.Codecs.PixelFormat other) -> bool
+FFmpeg.Rx.Codecs.PixelFormat.Name.get -> string!
+FFmpeg.Rx.Codecs.PixelFormat.PixelFormat() -> void
+FFmpeg.Rx.Codecs.Preset
+FFmpeg.Rx.Codecs.Preset.Equals(FFmpeg.Rx.Codecs.Preset other) -> bool
+FFmpeg.Rx.Codecs.Preset.Name.get -> string!
+FFmpeg.Rx.Codecs.Preset.Preset() -> void
+FFmpeg.Rx.Codecs.Quality
+FFmpeg.Rx.Codecs.QualityConfig
+FFmpeg.Rx.Codecs.QualityConfig.QualityConfig() -> void
+FFmpeg.Rx.Codecs.QualityConfig.QualityConfig(FFmpeg.Rx.Codecs.QualityConfig! original) -> void
+FFmpeg.Rx.Codecs.SubtitleCodec
+FFmpeg.Rx.Codecs.SubtitleCodec.Equals(FFmpeg.Rx.Codecs.SubtitleCodec other) -> bool
+FFmpeg.Rx.Codecs.SubtitleCodec.Name.get -> string!
+FFmpeg.Rx.Codecs.SubtitleCodec.SubtitleCodec() -> void
+FFmpeg.Rx.Codecs.Tune
+FFmpeg.Rx.Codecs.Tune.Equals(FFmpeg.Rx.Codecs.Tune other) -> bool
+FFmpeg.Rx.Codecs.Tune.Name.get -> string!
+FFmpeg.Rx.Codecs.Tune.Tune() -> void
+FFmpeg.Rx.Codecs.VideoCodec
+FFmpeg.Rx.Codecs.VideoCodec.Equals(FFmpeg.Rx.Codecs.VideoCodec other) -> bool
+FFmpeg.Rx.Codecs.VideoCodec.Name.get -> string!
+FFmpeg.Rx.Codecs.VideoCodec.VideoCodec() -> void
+FFmpeg.Rx.Codecs.VideoProfile
+FFmpeg.Rx.Codecs.VideoProfile.Equals(FFmpeg.Rx.Codecs.VideoProfile other) -> bool
+FFmpeg.Rx.Codecs.VideoProfile.Name.get -> string!
+FFmpeg.Rx.Codecs.VideoProfile.VideoProfile() -> void
+FFmpeg.Rx.Events.CompletedEvent
+FFmpeg.Rx.Events.CompletedEvent.CompletedEvent(int ExitCode, System.TimeSpan Duration) -> void
+FFmpeg.Rx.Events.CompletedEvent.Deconstruct(out int ExitCode, out System.TimeSpan Duration) -> void
+FFmpeg.Rx.Events.CompletedEvent.Duration.get -> System.TimeSpan
+FFmpeg.Rx.Events.CompletedEvent.Duration.init -> void
+FFmpeg.Rx.Events.CompletedEvent.Equals(FFmpeg.Rx.Events.CompletedEvent? other) -> bool
+FFmpeg.Rx.Events.CompletedEvent.ExitCode.get -> int
+FFmpeg.Rx.Events.CompletedEvent.ExitCode.init -> void
+FFmpeg.Rx.Events.FailedEvent
+FFmpeg.Rx.Events.FailedEvent.Deconstruct(out int ExitCode, out string! Error, out FFmpeg.Rx.FailureKind Kind) -> void
+FFmpeg.Rx.Events.FailedEvent.Equals(FFmpeg.Rx.Events.FailedEvent? other) -> bool
+FFmpeg.Rx.Events.FailedEvent.Error.get -> string!
+FFmpeg.Rx.Events.FailedEvent.Error.init -> void
+FFmpeg.Rx.Events.FailedEvent.ExitCode.get -> int
+FFmpeg.Rx.Events.FailedEvent.ExitCode.init -> void
+FFmpeg.Rx.Events.FailedEvent.FailedEvent(int ExitCode, string! Error, FFmpeg.Rx.FailureKind Kind) -> void
+FFmpeg.Rx.Events.FailedEvent.Kind.get -> FFmpeg.Rx.FailureKind
+FFmpeg.Rx.Events.FailedEvent.Kind.init -> void
+FFmpeg.Rx.Events.FfmpegEvent
+FFmpeg.Rx.Events.FfmpegEvent.FfmpegEvent() -> void
+FFmpeg.Rx.Events.FfmpegEvent.FfmpegEvent(FFmpeg.Rx.Events.FfmpegEvent! original) -> void
+FFmpeg.Rx.Events.LogEvent
+FFmpeg.Rx.Events.LogEvent.Deconstruct(out string! Line, out FFmpeg.Rx.LogLevel Level) -> void
+FFmpeg.Rx.Events.LogEvent.Equals(FFmpeg.Rx.Events.LogEvent? other) -> bool
+FFmpeg.Rx.Events.LogEvent.Level.get -> FFmpeg.Rx.LogLevel
+FFmpeg.Rx.Events.LogEvent.Level.init -> void
+FFmpeg.Rx.Events.LogEvent.Line.get -> string!
+FFmpeg.Rx.Events.LogEvent.Line.init -> void
+FFmpeg.Rx.Events.LogEvent.LogEvent(string! Line, FFmpeg.Rx.LogLevel Level) -> void
+FFmpeg.Rx.Events.PercentageProgressEvent
+FFmpeg.Rx.Events.PercentageProgressEvent.Deconstruct(out double Percent, out FFmpeg.Rx.Events.ProgressEvent! Source) -> void
+FFmpeg.Rx.Events.PercentageProgressEvent.Equals(FFmpeg.Rx.Events.PercentageProgressEvent? other) -> bool
+FFmpeg.Rx.Events.PercentageProgressEvent.Percent.get -> double
+FFmpeg.Rx.Events.PercentageProgressEvent.Percent.init -> void
+FFmpeg.Rx.Events.PercentageProgressEvent.PercentageProgressEvent(double Percent, FFmpeg.Rx.Events.ProgressEvent! Source) -> void
+FFmpeg.Rx.Events.PercentageProgressEvent.Source.get -> FFmpeg.Rx.Events.ProgressEvent!
+FFmpeg.Rx.Events.PercentageProgressEvent.Source.init -> void
+FFmpeg.Rx.Events.ProgressEvent
+FFmpeg.Rx.Events.ProgressEvent.BytesWritten.get -> long
+FFmpeg.Rx.Events.ProgressEvent.BytesWritten.init -> void
+FFmpeg.Rx.Events.ProgressEvent.Deconstruct(out long BytesWritten, out long TimeUs, out double Speed) -> void
+FFmpeg.Rx.Events.ProgressEvent.Equals(FFmpeg.Rx.Events.ProgressEvent? other) -> bool
+FFmpeg.Rx.Events.ProgressEvent.ProgressEvent(long BytesWritten, long TimeUs, double Speed) -> void
+FFmpeg.Rx.Events.ProgressEvent.Speed.get -> double
+FFmpeg.Rx.Events.ProgressEvent.Speed.init -> void
+FFmpeg.Rx.Events.ProgressEvent.TimeUs.get -> long
+FFmpeg.Rx.Events.ProgressEvent.TimeUs.init -> void
+FFmpeg.Rx.Events.StartedEvent
+FFmpeg.Rx.Events.StartedEvent.Arguments.get -> string!
+FFmpeg.Rx.Events.StartedEvent.Arguments.init -> void
+FFmpeg.Rx.Events.StartedEvent.Deconstruct(out int ProcessId, out string! Arguments) -> void
+FFmpeg.Rx.Events.StartedEvent.Equals(FFmpeg.Rx.Events.StartedEvent? other) -> bool
+FFmpeg.Rx.Events.StartedEvent.ProcessId.get -> int
+FFmpeg.Rx.Events.StartedEvent.ProcessId.init -> void
+FFmpeg.Rx.Events.StartedEvent.StartedEvent(int ProcessId, string! Arguments) -> void
+FFmpeg.Rx.FailureKind
+FFmpeg.Rx.FailureKind.Permanent = 2 -> FFmpeg.Rx.FailureKind
+FFmpeg.Rx.FailureKind.Transient = 1 -> FFmpeg.Rx.FailureKind
+FFmpeg.Rx.FailureKind.Unknown = 0 -> FFmpeg.Rx.FailureKind
+FFmpeg.Rx.Ffmpeg
+FFmpeg.Rx.FfmpegOptions
+FFmpeg.Rx.FfmpegOptions.<Clone>$() -> FFmpeg.Rx.FfmpegOptions!
+FFmpeg.Rx.FfmpegOptions.BinaryPath.get -> string?
+FFmpeg.Rx.FfmpegOptions.BinaryPath.init -> void
+FFmpeg.Rx.FfmpegOptions.Equals(FFmpeg.Rx.FfmpegOptions? other) -> bool
+FFmpeg.Rx.FfmpegOptions.FfmpegOptions() -> void
+FFmpeg.Rx.FfmpegOptions.FfprobeBinaryPath.get -> string?
+FFmpeg.Rx.FfmpegOptions.FfprobeBinaryPath.init -> void
+FFmpeg.Rx.FfmpegOptions.TempDirectory.get -> string?
+FFmpeg.Rx.FfmpegOptions.TempDirectory.init -> void
+FFmpeg.Rx.FfmpegOptions.WorkingDirectory.get -> string?
+FFmpeg.Rx.FfmpegOptions.WorkingDirectory.init -> void
+FFmpeg.Rx.FfmpegSession
+FFmpeg.Rx.FfmpegSession.DisposeAsync() -> System.Threading.Tasks.ValueTask
+FFmpeg.Rx.FfmpegSession.Events.get -> R3.Observable<FFmpeg.Rx.Events.FfmpegEvent!>!
+FFmpeg.Rx.FfmpegSession.Log.get -> R3.Observable<FFmpeg.Rx.Events.LogEvent!>!
+FFmpeg.Rx.FfmpegSession.Progress.get -> R3.Observable<FFmpeg.Rx.Events.ProgressEvent!>!
+FFmpeg.Rx.FfmpegSession.RunAsync(System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<FFmpeg.Rx.Models.FfmpegResult!>!
+FFmpeg.Rx.FfmpegSessionExtensions
+FFmpeg.Rx.Ffprobe
+FFmpeg.Rx.FilterGraph.ChainNode
+FFmpeg.Rx.FilterGraph.ChainNode.ChainNode(string! InputLabel, string! FilterExpression, string! OutputLabel) -> void
+FFmpeg.Rx.FilterGraph.ChainNode.Deconstruct(out string! InputLabel, out string! FilterExpression, out string! OutputLabel) -> void
+FFmpeg.Rx.FilterGraph.ChainNode.Equals(FFmpeg.Rx.FilterGraph.ChainNode? other) -> bool
+FFmpeg.Rx.FilterGraph.ChainNode.FilterExpression.get -> string!
+FFmpeg.Rx.FilterGraph.ChainNode.FilterExpression.init -> void
+FFmpeg.Rx.FilterGraph.ChainNode.InputLabel.get -> string!
+FFmpeg.Rx.FilterGraph.ChainNode.InputLabel.init -> void
+FFmpeg.Rx.FilterGraph.ChainNode.OutputLabel.get -> string!
+FFmpeg.Rx.FilterGraph.ChainNode.OutputLabel.init -> void
+FFmpeg.Rx.FilterGraph.FilterChainBuilder
+FFmpeg.Rx.FilterGraph.FilterChainBuilder.BurnSubtitles(string! path) -> FFmpeg.Rx.FilterGraph.FilterChainBuilder!
+FFmpeg.Rx.FilterGraph.FilterChainBuilder.Crop(int width, int height, int x, int y) -> FFmpeg.Rx.FilterGraph.FilterChainBuilder!
+FFmpeg.Rx.FilterGraph.FilterChainBuilder.Custom(string! name, string? args = null) -> FFmpeg.Rx.FilterGraph.FilterChainBuilder!
+FFmpeg.Rx.FilterGraph.FilterChainBuilder.Fade(FFmpeg.Rx.Filters.FadeType type, int startFrame, int frames) -> FFmpeg.Rx.FilterGraph.FilterChainBuilder!
+FFmpeg.Rx.FilterGraph.FilterChainBuilder.FilterChainBuilder() -> void
+FFmpeg.Rx.FilterGraph.FilterChainBuilder.HorizontalFlip() -> FFmpeg.Rx.FilterGraph.FilterChainBuilder!
+FFmpeg.Rx.FilterGraph.FilterChainBuilder.Scale(int value, FFmpeg.Rx.Filters.ScaleDimension dimension) -> FFmpeg.Rx.FilterGraph.FilterChainBuilder!
+FFmpeg.Rx.FilterGraph.FilterChainBuilder.Scale(int width, int height) -> FFmpeg.Rx.FilterGraph.FilterChainBuilder!
+FFmpeg.Rx.FilterGraph.FilterChainBuilder.VerticalFlip() -> FFmpeg.Rx.FilterGraph.FilterChainBuilder!
+FFmpeg.Rx.FilterGraph.FilterChainBuilder.Yadif() -> FFmpeg.Rx.FilterGraph.FilterChainBuilder!
+FFmpeg.Rx.FilterGraph.FilterGraph
+FFmpeg.Rx.FilterGraph.FilterGraph.<Clone>$() -> FFmpeg.Rx.FilterGraph.FilterGraph!
+FFmpeg.Rx.FilterGraph.FilterGraph.Deconstruct(out System.Collections.Generic.IReadOnlyList<FFmpeg.Rx.FilterGraph.GraphInput!>! Inputs, out System.Collections.Generic.IReadOnlyList<FFmpeg.Rx.FilterGraph.GraphNode!>! Nodes) -> void
+FFmpeg.Rx.FilterGraph.FilterGraph.Equals(FFmpeg.Rx.FilterGraph.FilterGraph? other) -> bool
+FFmpeg.Rx.FilterGraph.FilterGraph.FilterGraph(System.Collections.Generic.IReadOnlyList<FFmpeg.Rx.FilterGraph.GraphInput!>! Inputs, System.Collections.Generic.IReadOnlyList<FFmpeg.Rx.FilterGraph.GraphNode!>! Nodes) -> void
+FFmpeg.Rx.FilterGraph.FilterGraph.Inputs.get -> System.Collections.Generic.IReadOnlyList<FFmpeg.Rx.FilterGraph.GraphInput!>!
+FFmpeg.Rx.FilterGraph.FilterGraph.Inputs.init -> void
+FFmpeg.Rx.FilterGraph.FilterGraph.Nodes.get -> System.Collections.Generic.IReadOnlyList<FFmpeg.Rx.FilterGraph.GraphNode!>!
+FFmpeg.Rx.FilterGraph.FilterGraph.Nodes.init -> void
+FFmpeg.Rx.FilterGraph.FilterGraph.Serialize() -> string!
+FFmpeg.Rx.FilterGraph.FilterGraphBuilder
+FFmpeg.Rx.FilterGraph.FilterGraphBuilder.ASplit(string! inputLabel, string! outputLabel1, string! outputLabel2) -> FFmpeg.Rx.FilterGraph.FilterGraphBuilder!
+FFmpeg.Rx.FilterGraph.FilterGraphBuilder.Build() -> FFmpeg.Rx.FilterGraph.FilterGraph!
+FFmpeg.Rx.FilterGraph.FilterGraphBuilder.Chain(string! inputLabel, System.Action<FFmpeg.Rx.FilterGraph.FilterChainBuilder!>! configure, string! outputLabel) -> FFmpeg.Rx.FilterGraph.FilterGraphBuilder!
+FFmpeg.Rx.FilterGraph.FilterGraphBuilder.FilterGraphBuilder() -> void
+FFmpeg.Rx.FilterGraph.FilterGraphBuilder.Input(int inputIndex, FFmpeg.Rx.StreamType type, string! label) -> FFmpeg.Rx.FilterGraph.FilterGraphBuilder!
+FFmpeg.Rx.FilterGraph.FilterGraphBuilder.Merge(string! label1, string! label2, System.Action<FFmpeg.Rx.FilterGraph.MergeFilterBuilder!>! configure, string! outputLabel) -> FFmpeg.Rx.FilterGraph.FilterGraphBuilder!
+FFmpeg.Rx.FilterGraph.FilterGraphBuilder.Split(string! inputLabel, string! outputLabel1, string! outputLabel2) -> FFmpeg.Rx.FilterGraph.FilterGraphBuilder!
+FFmpeg.Rx.FilterGraph.GraphInput
+FFmpeg.Rx.FilterGraph.GraphInput.<Clone>$() -> FFmpeg.Rx.FilterGraph.GraphInput!
+FFmpeg.Rx.FilterGraph.GraphInput.Deconstruct(out int InputIndex, out FFmpeg.Rx.StreamType Type, out string! Label) -> void
+FFmpeg.Rx.FilterGraph.GraphInput.Equals(FFmpeg.Rx.FilterGraph.GraphInput? other) -> bool
+FFmpeg.Rx.FilterGraph.GraphInput.GraphInput(int InputIndex, FFmpeg.Rx.StreamType Type, string! Label) -> void
+FFmpeg.Rx.FilterGraph.GraphInput.InputIndex.get -> int
+FFmpeg.Rx.FilterGraph.GraphInput.InputIndex.init -> void
+FFmpeg.Rx.FilterGraph.GraphInput.Label.get -> string!
+FFmpeg.Rx.FilterGraph.GraphInput.Label.init -> void
+FFmpeg.Rx.FilterGraph.GraphInput.Type.get -> FFmpeg.Rx.StreamType
+FFmpeg.Rx.FilterGraph.GraphInput.Type.init -> void
+FFmpeg.Rx.FilterGraph.GraphNode
+FFmpeg.Rx.FilterGraph.GraphNode.GraphNode() -> void
+FFmpeg.Rx.FilterGraph.GraphNode.GraphNode(FFmpeg.Rx.FilterGraph.GraphNode! original) -> void
+FFmpeg.Rx.FilterGraph.MergeFilterBuilder
+FFmpeg.Rx.FilterGraph.MergeFilterBuilder.AudioMix(int inputs = 2) -> FFmpeg.Rx.FilterGraph.MergeFilterBuilder!
+FFmpeg.Rx.FilterGraph.MergeFilterBuilder.Concat(int segments = 2, bool hasVideo = true, bool hasAudio = true) -> FFmpeg.Rx.FilterGraph.MergeFilterBuilder!
+FFmpeg.Rx.FilterGraph.MergeFilterBuilder.Custom(string! expression) -> FFmpeg.Rx.FilterGraph.MergeFilterBuilder!
+FFmpeg.Rx.FilterGraph.MergeFilterBuilder.MergeFilterBuilder() -> void
+FFmpeg.Rx.FilterGraph.MergeFilterBuilder.Overlay(int x, int y) -> FFmpeg.Rx.FilterGraph.MergeFilterBuilder!
+FFmpeg.Rx.FilterGraph.MergeFilterBuilder.Overlay(string! xExpr, string! yExpr) -> FFmpeg.Rx.FilterGraph.MergeFilterBuilder!
+FFmpeg.Rx.FilterGraph.MergeNode
+FFmpeg.Rx.FilterGraph.MergeNode.Deconstruct(out string! InputLabel1, out string! InputLabel2, out string! FilterExpression, out string! OutputLabel) -> void
+FFmpeg.Rx.FilterGraph.MergeNode.Equals(FFmpeg.Rx.FilterGraph.MergeNode? other) -> bool
+FFmpeg.Rx.FilterGraph.MergeNode.FilterExpression.get -> string!
+FFmpeg.Rx.FilterGraph.MergeNode.FilterExpression.init -> void
+FFmpeg.Rx.FilterGraph.MergeNode.InputLabel1.get -> string!
+FFmpeg.Rx.FilterGraph.MergeNode.InputLabel1.init -> void
+FFmpeg.Rx.FilterGraph.MergeNode.InputLabel2.get -> string!
+FFmpeg.Rx.FilterGraph.MergeNode.InputLabel2.init -> void
+FFmpeg.Rx.FilterGraph.MergeNode.MergeNode(string! InputLabel1, string! InputLabel2, string! FilterExpression, string! OutputLabel) -> void
+FFmpeg.Rx.FilterGraph.MergeNode.OutputLabel.get -> string!
+FFmpeg.Rx.FilterGraph.MergeNode.OutputLabel.init -> void
+FFmpeg.Rx.FilterGraph.SplitNode
+FFmpeg.Rx.FilterGraph.SplitNode.Deconstruct(out string! InputLabel, out string! OutputLabel1, out string! OutputLabel2, out bool IsAudio) -> void
+FFmpeg.Rx.FilterGraph.SplitNode.Equals(FFmpeg.Rx.FilterGraph.SplitNode? other) -> bool
+FFmpeg.Rx.FilterGraph.SplitNode.InputLabel.get -> string!
+FFmpeg.Rx.FilterGraph.SplitNode.InputLabel.init -> void
+FFmpeg.Rx.FilterGraph.SplitNode.IsAudio.get -> bool
+FFmpeg.Rx.FilterGraph.SplitNode.IsAudio.init -> void
+FFmpeg.Rx.FilterGraph.SplitNode.OutputLabel1.get -> string!
+FFmpeg.Rx.FilterGraph.SplitNode.OutputLabel1.init -> void
+FFmpeg.Rx.FilterGraph.SplitNode.OutputLabel2.get -> string!
+FFmpeg.Rx.FilterGraph.SplitNode.OutputLabel2.init -> void
+FFmpeg.Rx.FilterGraph.SplitNode.SplitNode(string! InputLabel, string! OutputLabel1, string! OutputLabel2, bool IsAudio) -> void
+FFmpeg.Rx.Filters.AResampleFilter
+FFmpeg.Rx.Filters.AResampleFilter.<Clone>$() -> FFmpeg.Rx.Filters.AResampleFilter!
+FFmpeg.Rx.Filters.AResampleFilter.AResampleFilter(int SampleRate) -> void
+FFmpeg.Rx.Filters.AResampleFilter.Deconstruct(out int SampleRate) -> void
+FFmpeg.Rx.Filters.AResampleFilter.Equals(FFmpeg.Rx.Filters.AResampleFilter? other) -> bool
+FFmpeg.Rx.Filters.AResampleFilter.Render() -> string!
+FFmpeg.Rx.Filters.AResampleFilter.SampleRate.get -> int
+FFmpeg.Rx.Filters.AResampleFilter.SampleRate.init -> void
+FFmpeg.Rx.Filters.AudioFilterBuilder
+FFmpeg.Rx.Filters.AudioFilterBuilder.AResample(int sampleRate) -> FFmpeg.Rx.Filters.AudioFilterBuilder!
+FFmpeg.Rx.Filters.AudioFilterBuilder.AudioFilterBuilder() -> void
+FFmpeg.Rx.Filters.AudioFilterBuilder.Custom(string! name, string? args = null) -> FFmpeg.Rx.Filters.AudioFilterBuilder!
+FFmpeg.Rx.Filters.AudioFilterBuilder.LoudNorm(double? i = null, double? tp = null, double? lra = null) -> FFmpeg.Rx.Filters.AudioFilterBuilder!
+FFmpeg.Rx.Filters.AudioFilterBuilder.SilenceDetect(double noiseDb, double duration) -> FFmpeg.Rx.Filters.AudioFilterBuilder!
+FFmpeg.Rx.Filters.AudioFilterBuilder.Volume(double factor) -> FFmpeg.Rx.Filters.AudioFilterBuilder!
+FFmpeg.Rx.Filters.AudioFilterBuilder.Volume(string! expression) -> FFmpeg.Rx.Filters.AudioFilterBuilder!
+FFmpeg.Rx.Filters.CropExprFilter
+FFmpeg.Rx.Filters.CropExprFilter.<Clone>$() -> FFmpeg.Rx.Filters.CropExprFilter!
+FFmpeg.Rx.Filters.CropExprFilter.CropExprFilter(string! Expression) -> void
+FFmpeg.Rx.Filters.CropExprFilter.Deconstruct(out string! Expression) -> void
+FFmpeg.Rx.Filters.CropExprFilter.Equals(FFmpeg.Rx.Filters.CropExprFilter? other) -> bool
+FFmpeg.Rx.Filters.CropExprFilter.Expression.get -> string!
+FFmpeg.Rx.Filters.CropExprFilter.Expression.init -> void
+FFmpeg.Rx.Filters.CropExprFilter.Render() -> string!
+FFmpeg.Rx.Filters.CropFilter
+FFmpeg.Rx.Filters.CropFilter.<Clone>$() -> FFmpeg.Rx.Filters.CropFilter!
+FFmpeg.Rx.Filters.CropFilter.CropFilter(int Width, int Height, int X, int Y) -> void
+FFmpeg.Rx.Filters.CropFilter.Deconstruct(out int Width, out int Height, out int X, out int Y) -> void
+FFmpeg.Rx.Filters.CropFilter.Equals(FFmpeg.Rx.Filters.CropFilter? other) -> bool
+FFmpeg.Rx.Filters.CropFilter.Height.get -> int
+FFmpeg.Rx.Filters.CropFilter.Height.init -> void
+FFmpeg.Rx.Filters.CropFilter.Render() -> string!
+FFmpeg.Rx.Filters.CropFilter.Width.get -> int
+FFmpeg.Rx.Filters.CropFilter.Width.init -> void
+FFmpeg.Rx.Filters.CropFilter.X.get -> int
+FFmpeg.Rx.Filters.CropFilter.X.init -> void
+FFmpeg.Rx.Filters.CropFilter.Y.get -> int
+FFmpeg.Rx.Filters.CropFilter.Y.init -> void
+FFmpeg.Rx.Filters.CustomFilter
+FFmpeg.Rx.Filters.CustomFilter.<Clone>$() -> FFmpeg.Rx.Filters.CustomFilter!
+FFmpeg.Rx.Filters.CustomFilter.Args.get -> string?
+FFmpeg.Rx.Filters.CustomFilter.Args.init -> void
+FFmpeg.Rx.Filters.CustomFilter.CustomFilter(string! Name, string? Args = null) -> void
+FFmpeg.Rx.Filters.CustomFilter.Deconstruct(out string! Name, out string? Args) -> void
+FFmpeg.Rx.Filters.CustomFilter.Equals(FFmpeg.Rx.Filters.CustomFilter? other) -> bool
+FFmpeg.Rx.Filters.CustomFilter.Name.get -> string!
+FFmpeg.Rx.Filters.CustomFilter.Name.init -> void
+FFmpeg.Rx.Filters.CustomFilter.Render() -> string!
+FFmpeg.Rx.Filters.FadeFilter
+FFmpeg.Rx.Filters.FadeFilter.<Clone>$() -> FFmpeg.Rx.Filters.FadeFilter!
+FFmpeg.Rx.Filters.FadeFilter.Duration.get -> System.TimeSpan?
+FFmpeg.Rx.Filters.FadeFilter.Duration.init -> void
+FFmpeg.Rx.Filters.FadeFilter.Equals(FFmpeg.Rx.Filters.FadeFilter? other) -> bool
+FFmpeg.Rx.Filters.FadeFilter.FadeFilter(FFmpeg.Rx.Filters.FadeType type, int startFrame, int frames) -> void
+FFmpeg.Rx.Filters.FadeFilter.FadeFilter(FFmpeg.Rx.Filters.FadeType type, System.TimeSpan start, System.TimeSpan duration) -> void
+FFmpeg.Rx.Filters.FadeFilter.Frames.get -> int?
+FFmpeg.Rx.Filters.FadeFilter.Frames.init -> void
+FFmpeg.Rx.Filters.FadeFilter.Render() -> string!
+FFmpeg.Rx.Filters.FadeFilter.Start.get -> System.TimeSpan?
+FFmpeg.Rx.Filters.FadeFilter.Start.init -> void
+FFmpeg.Rx.Filters.FadeFilter.StartFrame.get -> int?
+FFmpeg.Rx.Filters.FadeFilter.StartFrame.init -> void
+FFmpeg.Rx.Filters.FadeFilter.Type.get -> FFmpeg.Rx.Filters.FadeType
+FFmpeg.Rx.Filters.FadeFilter.Type.init -> void
+FFmpeg.Rx.Filters.FadeType
+FFmpeg.Rx.Filters.FadeType.In = 0 -> FFmpeg.Rx.Filters.FadeType
+FFmpeg.Rx.Filters.FadeType.Out = 1 -> FFmpeg.Rx.Filters.FadeType
+FFmpeg.Rx.Filters.HFlipFilter
+FFmpeg.Rx.Filters.HFlipFilter.<Clone>$() -> FFmpeg.Rx.Filters.HFlipFilter!
+FFmpeg.Rx.Filters.HFlipFilter.Equals(FFmpeg.Rx.Filters.HFlipFilter? other) -> bool
+FFmpeg.Rx.Filters.HFlipFilter.HFlipFilter() -> void
+FFmpeg.Rx.Filters.HFlipFilter.Render() -> string!
+FFmpeg.Rx.Filters.IAudioFilter
+FFmpeg.Rx.Filters.IAudioFilter.Render() -> string!
+FFmpeg.Rx.Filters.IVideoFilter
+FFmpeg.Rx.Filters.IVideoFilter.Render() -> string!
+FFmpeg.Rx.Filters.LoudNormFilter
+FFmpeg.Rx.Filters.LoudNormFilter.<Clone>$() -> FFmpeg.Rx.Filters.LoudNormFilter!
+FFmpeg.Rx.Filters.LoudNormFilter.Deconstruct(out double? I, out double? Tp, out double? Lra) -> void
+FFmpeg.Rx.Filters.LoudNormFilter.Equals(FFmpeg.Rx.Filters.LoudNormFilter? other) -> bool
+FFmpeg.Rx.Filters.LoudNormFilter.I.get -> double?
+FFmpeg.Rx.Filters.LoudNormFilter.I.init -> void
+FFmpeg.Rx.Filters.LoudNormFilter.LoudNormFilter(double? I = null, double? Tp = null, double? Lra = null) -> void
+FFmpeg.Rx.Filters.LoudNormFilter.Lra.get -> double?
+FFmpeg.Rx.Filters.LoudNormFilter.Lra.init -> void
+FFmpeg.Rx.Filters.LoudNormFilter.Render() -> string!
+FFmpeg.Rx.Filters.LoudNormFilter.Tp.get -> double?
+FFmpeg.Rx.Filters.LoudNormFilter.Tp.init -> void
+FFmpeg.Rx.Filters.PadFilter
+FFmpeg.Rx.Filters.PadFilter.<Clone>$() -> FFmpeg.Rx.Filters.PadFilter!
+FFmpeg.Rx.Filters.PadFilter.Color.get -> string!
+FFmpeg.Rx.Filters.PadFilter.Color.init -> void
+FFmpeg.Rx.Filters.PadFilter.Deconstruct(out int Width, out int Height, out int X, out int Y, out string! Color) -> void
+FFmpeg.Rx.Filters.PadFilter.Equals(FFmpeg.Rx.Filters.PadFilter? other) -> bool
+FFmpeg.Rx.Filters.PadFilter.Height.get -> int
+FFmpeg.Rx.Filters.PadFilter.Height.init -> void
+FFmpeg.Rx.Filters.PadFilter.PadFilter(int Width, int Height, int X, int Y, string! Color) -> void
+FFmpeg.Rx.Filters.PadFilter.Render() -> string!
+FFmpeg.Rx.Filters.PadFilter.Width.get -> int
+FFmpeg.Rx.Filters.PadFilter.Width.init -> void
+FFmpeg.Rx.Filters.PadFilter.X.get -> int
+FFmpeg.Rx.Filters.PadFilter.X.init -> void
+FFmpeg.Rx.Filters.PadFilter.Y.get -> int
+FFmpeg.Rx.Filters.PadFilter.Y.init -> void
+FFmpeg.Rx.Filters.ScaleDimension
+FFmpeg.Rx.Filters.ScaleDimension.Height = 1 -> FFmpeg.Rx.Filters.ScaleDimension
+FFmpeg.Rx.Filters.ScaleDimension.Width = 0 -> FFmpeg.Rx.Filters.ScaleDimension
+FFmpeg.Rx.Filters.ScaleDimensionFilter
+FFmpeg.Rx.Filters.ScaleDimensionFilter.<Clone>$() -> FFmpeg.Rx.Filters.ScaleDimensionFilter!
+FFmpeg.Rx.Filters.ScaleDimensionFilter.Deconstruct(out int Value, out FFmpeg.Rx.Filters.ScaleDimension Dimension) -> void
+FFmpeg.Rx.Filters.ScaleDimensionFilter.Dimension.get -> FFmpeg.Rx.Filters.ScaleDimension
+FFmpeg.Rx.Filters.ScaleDimensionFilter.Dimension.init -> void
+FFmpeg.Rx.Filters.ScaleDimensionFilter.Equals(FFmpeg.Rx.Filters.ScaleDimensionFilter? other) -> bool
+FFmpeg.Rx.Filters.ScaleDimensionFilter.Render() -> string!
+FFmpeg.Rx.Filters.ScaleDimensionFilter.ScaleDimensionFilter(int Value, FFmpeg.Rx.Filters.ScaleDimension Dimension) -> void
+FFmpeg.Rx.Filters.ScaleDimensionFilter.Value.get -> int
+FFmpeg.Rx.Filters.ScaleDimensionFilter.Value.init -> void
+FFmpeg.Rx.Filters.ScaleFilter
+FFmpeg.Rx.Filters.ScaleFilter.<Clone>$() -> FFmpeg.Rx.Filters.ScaleFilter!
+FFmpeg.Rx.Filters.ScaleFilter.Deconstruct(out int Width, out int Height) -> void
+FFmpeg.Rx.Filters.ScaleFilter.Equals(FFmpeg.Rx.Filters.ScaleFilter? other) -> bool
+FFmpeg.Rx.Filters.ScaleFilter.Height.get -> int
+FFmpeg.Rx.Filters.ScaleFilter.Height.init -> void
+FFmpeg.Rx.Filters.ScaleFilter.Render() -> string!
+FFmpeg.Rx.Filters.ScaleFilter.ScaleFilter(int Width, int Height) -> void
+FFmpeg.Rx.Filters.ScaleFilter.Width.get -> int
+FFmpeg.Rx.Filters.ScaleFilter.Width.init -> void
+FFmpeg.Rx.Filters.SilenceDetectFilter
+FFmpeg.Rx.Filters.SilenceDetectFilter.<Clone>$() -> FFmpeg.Rx.Filters.SilenceDetectFilter!
+FFmpeg.Rx.Filters.SilenceDetectFilter.Deconstruct(out double NoiseDb, out double Duration) -> void
+FFmpeg.Rx.Filters.SilenceDetectFilter.Duration.get -> double
+FFmpeg.Rx.Filters.SilenceDetectFilter.Duration.init -> void
+FFmpeg.Rx.Filters.SilenceDetectFilter.Equals(FFmpeg.Rx.Filters.SilenceDetectFilter? other) -> bool
+FFmpeg.Rx.Filters.SilenceDetectFilter.NoiseDb.get -> double
+FFmpeg.Rx.Filters.SilenceDetectFilter.NoiseDb.init -> void
+FFmpeg.Rx.Filters.SilenceDetectFilter.Render() -> string!
+FFmpeg.Rx.Filters.SilenceDetectFilter.SilenceDetectFilter(double NoiseDb, double Duration) -> void
+FFmpeg.Rx.Filters.TransposeFilter
+FFmpeg.Rx.Filters.TransposeFilter.<Clone>$() -> FFmpeg.Rx.Filters.TransposeFilter!
+FFmpeg.Rx.Filters.TransposeFilter.Deconstruct(out FFmpeg.Rx.Filters.TransposeMode Mode) -> void
+FFmpeg.Rx.Filters.TransposeFilter.Equals(FFmpeg.Rx.Filters.TransposeFilter? other) -> bool
+FFmpeg.Rx.Filters.TransposeFilter.Mode.get -> FFmpeg.Rx.Filters.TransposeMode
+FFmpeg.Rx.Filters.TransposeFilter.Mode.init -> void
+FFmpeg.Rx.Filters.TransposeFilter.Render() -> string!
+FFmpeg.Rx.Filters.TransposeFilter.TransposeFilter(FFmpeg.Rx.Filters.TransposeMode Mode) -> void
+FFmpeg.Rx.Filters.TransposeMode
+FFmpeg.Rx.Filters.TransposeMode.Clock = 1 -> FFmpeg.Rx.Filters.TransposeMode
+FFmpeg.Rx.Filters.TransposeMode.ClockFlip = 3 -> FFmpeg.Rx.Filters.TransposeMode
+FFmpeg.Rx.Filters.TransposeMode.CounterClock = 2 -> FFmpeg.Rx.Filters.TransposeMode
+FFmpeg.Rx.Filters.TransposeMode.CounterClockFlip = 0 -> FFmpeg.Rx.Filters.TransposeMode
+FFmpeg.Rx.Filters.VFlipFilter
+FFmpeg.Rx.Filters.VFlipFilter.<Clone>$() -> FFmpeg.Rx.Filters.VFlipFilter!
+FFmpeg.Rx.Filters.VFlipFilter.Equals(FFmpeg.Rx.Filters.VFlipFilter? other) -> bool
+FFmpeg.Rx.Filters.VFlipFilter.Render() -> string!
+FFmpeg.Rx.Filters.VFlipFilter.VFlipFilter() -> void
+FFmpeg.Rx.Filters.VideoFilterBuilder
+FFmpeg.Rx.Filters.VideoFilterBuilder.Crop(int width, int height, int x, int y) -> FFmpeg.Rx.Filters.VideoFilterBuilder!
+FFmpeg.Rx.Filters.VideoFilterBuilder.Crop(string! expression) -> FFmpeg.Rx.Filters.VideoFilterBuilder!
+FFmpeg.Rx.Filters.VideoFilterBuilder.Custom(string! name, string? args = null) -> FFmpeg.Rx.Filters.VideoFilterBuilder!
+FFmpeg.Rx.Filters.VideoFilterBuilder.Fade(FFmpeg.Rx.Filters.FadeType type, int startFrame, int frames) -> FFmpeg.Rx.Filters.VideoFilterBuilder!
+FFmpeg.Rx.Filters.VideoFilterBuilder.Fade(FFmpeg.Rx.Filters.FadeType type, System.TimeSpan start, System.TimeSpan duration) -> FFmpeg.Rx.Filters.VideoFilterBuilder!
+FFmpeg.Rx.Filters.VideoFilterBuilder.HorizontalFlip() -> FFmpeg.Rx.Filters.VideoFilterBuilder!
+FFmpeg.Rx.Filters.VideoFilterBuilder.Pad(int width, int height, int x, int y, string! color) -> FFmpeg.Rx.Filters.VideoFilterBuilder!
+FFmpeg.Rx.Filters.VideoFilterBuilder.Scale(int value, FFmpeg.Rx.Filters.ScaleDimension dimension) -> FFmpeg.Rx.Filters.VideoFilterBuilder!
+FFmpeg.Rx.Filters.VideoFilterBuilder.Scale(int width, int height) -> FFmpeg.Rx.Filters.VideoFilterBuilder!
+FFmpeg.Rx.Filters.VideoFilterBuilder.Transpose(FFmpeg.Rx.Filters.TransposeMode mode) -> FFmpeg.Rx.Filters.VideoFilterBuilder!
+FFmpeg.Rx.Filters.VideoFilterBuilder.VerticalFlip() -> FFmpeg.Rx.Filters.VideoFilterBuilder!
+FFmpeg.Rx.Filters.VideoFilterBuilder.VideoFilterBuilder() -> void
+FFmpeg.Rx.Filters.VideoFilterBuilder.Yadif() -> FFmpeg.Rx.Filters.VideoFilterBuilder!
+FFmpeg.Rx.Filters.VolumeExprFilter
+FFmpeg.Rx.Filters.VolumeExprFilter.<Clone>$() -> FFmpeg.Rx.Filters.VolumeExprFilter!
+FFmpeg.Rx.Filters.VolumeExprFilter.Deconstruct(out string! Expression) -> void
+FFmpeg.Rx.Filters.VolumeExprFilter.Equals(FFmpeg.Rx.Filters.VolumeExprFilter? other) -> bool
+FFmpeg.Rx.Filters.VolumeExprFilter.Expression.get -> string!
+FFmpeg.Rx.Filters.VolumeExprFilter.Expression.init -> void
+FFmpeg.Rx.Filters.VolumeExprFilter.Render() -> string!
+FFmpeg.Rx.Filters.VolumeExprFilter.VolumeExprFilter(string! Expression) -> void
+FFmpeg.Rx.Filters.VolumeFilter
+FFmpeg.Rx.Filters.VolumeFilter.<Clone>$() -> FFmpeg.Rx.Filters.VolumeFilter!
+FFmpeg.Rx.Filters.VolumeFilter.Deconstruct(out double Factor) -> void
+FFmpeg.Rx.Filters.VolumeFilter.Equals(FFmpeg.Rx.Filters.VolumeFilter? other) -> bool
+FFmpeg.Rx.Filters.VolumeFilter.Factor.get -> double
+FFmpeg.Rx.Filters.VolumeFilter.Factor.init -> void
+FFmpeg.Rx.Filters.VolumeFilter.Render() -> string!
+FFmpeg.Rx.Filters.VolumeFilter.VolumeFilter(double Factor) -> void
+FFmpeg.Rx.Filters.YadifFilter
+FFmpeg.Rx.Filters.YadifFilter.<Clone>$() -> FFmpeg.Rx.Filters.YadifFilter!
+FFmpeg.Rx.Filters.YadifFilter.Equals(FFmpeg.Rx.Filters.YadifFilter? other) -> bool
+FFmpeg.Rx.Filters.YadifFilter.Render() -> string!
+FFmpeg.Rx.Filters.YadifFilter.YadifFilter() -> void
+FFmpeg.Rx.IFfmpegSession
+FFmpeg.Rx.IFfmpegSession.Events.get -> R3.Observable<FFmpeg.Rx.Events.FfmpegEvent!>!
+FFmpeg.Rx.IFfmpegSession.Log.get -> R3.Observable<FFmpeg.Rx.Events.LogEvent!>!
+FFmpeg.Rx.IFfmpegSession.Progress.get -> R3.Observable<FFmpeg.Rx.Events.ProgressEvent!>!
+FFmpeg.Rx.IFfmpegSession.RunAsync(System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<FFmpeg.Rx.Models.FfmpegResult!>!
+FFmpeg.Rx.LogLevel
+FFmpeg.Rx.LogLevel.Error = 3 -> FFmpeg.Rx.LogLevel
+FFmpeg.Rx.LogLevel.Fatal = 4 -> FFmpeg.Rx.LogLevel
+FFmpeg.Rx.LogLevel.Info = 1 -> FFmpeg.Rx.LogLevel
+FFmpeg.Rx.LogLevel.Unknown = 0 -> FFmpeg.Rx.LogLevel
+FFmpeg.Rx.LogLevel.Warning = 2 -> FFmpeg.Rx.LogLevel
+FFmpeg.Rx.Metadata.FFMetadataBuilder
+FFmpeg.Rx.Metadata.FFMetadataBuilder.Build() -> string!
+FFmpeg.Rx.Metadata.FFMetadataBuilder.FFMetadataBuilder() -> void
+FFmpeg.Rx.Metadata.FFMetadataBuilder.WithChapter(string! title, System.TimeSpan duration) -> FFmpeg.Rx.Metadata.FFMetadataBuilder!
+FFmpeg.Rx.Metadata.FFMetadataBuilder.WithChapter(string! title, System.TimeSpan start, System.TimeSpan end) -> FFmpeg.Rx.Metadata.FFMetadataBuilder!
+FFmpeg.Rx.Metadata.FFMetadataBuilder.WithTitle(string! title) -> FFmpeg.Rx.Metadata.FFMetadataBuilder!
+FFmpeg.Rx.Models.AudioEncode
+FFmpeg.Rx.Models.AudioEncode.AudioEncode(FFmpeg.Rx.Codecs.AudioCodec Codec, FFmpeg.Rx.Models.AudioEncodingOptions! Options) -> void
+FFmpeg.Rx.Models.AudioEncode.Codec.get -> FFmpeg.Rx.Codecs.AudioCodec
+FFmpeg.Rx.Models.AudioEncode.Codec.init -> void
+FFmpeg.Rx.Models.AudioEncode.Deconstruct(out FFmpeg.Rx.Codecs.AudioCodec Codec, out FFmpeg.Rx.Models.AudioEncodingOptions! Options) -> void
+FFmpeg.Rx.Models.AudioEncode.Equals(FFmpeg.Rx.Models.AudioEncode? other) -> bool
+FFmpeg.Rx.Models.AudioEncode.Options.get -> FFmpeg.Rx.Models.AudioEncodingOptions!
+FFmpeg.Rx.Models.AudioEncode.Options.init -> void
+FFmpeg.Rx.Models.AudioEncodingOptions
+FFmpeg.Rx.Models.AudioEncodingOptions.<Clone>$() -> FFmpeg.Rx.Models.AudioEncodingOptions!
+FFmpeg.Rx.Models.AudioEncodingOptions.AudioEncodingOptions(FFmpeg.Rx.Codecs.Bitrate? Bitrate = null, int? SampleRate = null, int? Channels = null) -> void
+FFmpeg.Rx.Models.AudioEncodingOptions.Bitrate.get -> FFmpeg.Rx.Codecs.Bitrate?
+FFmpeg.Rx.Models.AudioEncodingOptions.Bitrate.init -> void
+FFmpeg.Rx.Models.AudioEncodingOptions.Channels.get -> int?
+FFmpeg.Rx.Models.AudioEncodingOptions.Channels.init -> void
+FFmpeg.Rx.Models.AudioEncodingOptions.Deconstruct(out FFmpeg.Rx.Codecs.Bitrate? Bitrate, out int? SampleRate, out int? Channels) -> void
+FFmpeg.Rx.Models.AudioEncodingOptions.Equals(FFmpeg.Rx.Models.AudioEncodingOptions? other) -> bool
+FFmpeg.Rx.Models.AudioEncodingOptions.SampleRate.get -> int?
+FFmpeg.Rx.Models.AudioEncodingOptions.SampleRate.init -> void
+FFmpeg.Rx.Models.CodecConfig
+FFmpeg.Rx.Models.CodecConfig.CodecConfig() -> void
+FFmpeg.Rx.Models.CodecConfig.CodecConfig(FFmpeg.Rx.Models.CodecConfig! original) -> void
+FFmpeg.Rx.Models.ComplexFilterConfig
+FFmpeg.Rx.Models.ComplexFilterConfig.ComplexFilterConfig(FFmpeg.Rx.FilterGraph.FilterGraph! Graph) -> void
+FFmpeg.Rx.Models.ComplexFilterConfig.Deconstruct(out FFmpeg.Rx.FilterGraph.FilterGraph! Graph) -> void
+FFmpeg.Rx.Models.ComplexFilterConfig.Equals(FFmpeg.Rx.Models.ComplexFilterConfig? other) -> bool
+FFmpeg.Rx.Models.ComplexFilterConfig.Graph.get -> FFmpeg.Rx.FilterGraph.FilterGraph!
+FFmpeg.Rx.Models.ComplexFilterConfig.Graph.init -> void
+FFmpeg.Rx.Models.FfmpegResult
+FFmpeg.Rx.Models.FfmpegResult.<Clone>$() -> FFmpeg.Rx.Models.FfmpegResult!
+FFmpeg.Rx.Models.FfmpegResult.Deconstruct(out bool Success, out int ExitCode, out string? Error, out System.TimeSpan Duration, out FFmpeg.Rx.FailureKind? FailureKind) -> void
+FFmpeg.Rx.Models.FfmpegResult.Duration.get -> System.TimeSpan
+FFmpeg.Rx.Models.FfmpegResult.Duration.init -> void
+FFmpeg.Rx.Models.FfmpegResult.Equals(FFmpeg.Rx.Models.FfmpegResult? other) -> bool
+FFmpeg.Rx.Models.FfmpegResult.Error.get -> string?
+FFmpeg.Rx.Models.FfmpegResult.Error.init -> void
+FFmpeg.Rx.Models.FfmpegResult.ExitCode.get -> int
+FFmpeg.Rx.Models.FfmpegResult.ExitCode.init -> void
+FFmpeg.Rx.Models.FfmpegResult.FailureKind.get -> FFmpeg.Rx.FailureKind?
+FFmpeg.Rx.Models.FfmpegResult.FailureKind.init -> void
+FFmpeg.Rx.Models.FfmpegResult.FfmpegResult(bool Success, int ExitCode, string? Error, System.TimeSpan Duration, FFmpeg.Rx.FailureKind? FailureKind = null) -> void
+FFmpeg.Rx.Models.FfmpegResult.Success.get -> bool
+FFmpeg.Rx.Models.FfmpegResult.Success.init -> void
+FFmpeg.Rx.Models.FileDestination
+FFmpeg.Rx.Models.FileDestination.Deconstruct(out string! Path) -> void
+FFmpeg.Rx.Models.FileDestination.Equals(FFmpeg.Rx.Models.FileDestination? other) -> bool
+FFmpeg.Rx.Models.FileDestination.FileDestination(string! Path) -> void
+FFmpeg.Rx.Models.FileDestination.Path.get -> string!
+FFmpeg.Rx.Models.FileDestination.Path.init -> void
+FFmpeg.Rx.Models.FileInputConfig
+FFmpeg.Rx.Models.FileInputConfig.Deconstruct(out string! Path) -> void
+FFmpeg.Rx.Models.FileInputConfig.Equals(FFmpeg.Rx.Models.FileInputConfig? other) -> bool
+FFmpeg.Rx.Models.FileInputConfig.FileInputConfig(string! Path) -> void
+FFmpeg.Rx.Models.FileInputConfig.Path.get -> string!
+FFmpeg.Rx.Models.FileInputConfig.Path.init -> void
+FFmpeg.Rx.Models.FilterConfig
+FFmpeg.Rx.Models.FilterConfig.FilterConfig() -> void
+FFmpeg.Rx.Models.FilterConfig.FilterConfig(FFmpeg.Rx.Models.FilterConfig! original) -> void
+FFmpeg.Rx.Models.InputConfig
+FFmpeg.Rx.Models.InputConfig.InputConfig() -> void
+FFmpeg.Rx.Models.InputConfig.InputConfig(FFmpeg.Rx.Models.InputConfig! original) -> void
+FFmpeg.Rx.Models.InputConfig.Options.get -> FFmpeg.Rx.Models.InputOptionConfig?
+FFmpeg.Rx.Models.InputConfig.Options.init -> void
+FFmpeg.Rx.Models.InputOptionConfig
+FFmpeg.Rx.Models.InputOptionConfig.<Clone>$() -> FFmpeg.Rx.Models.InputOptionConfig!
+FFmpeg.Rx.Models.InputOptionConfig.CustomArgs.get -> System.Collections.Generic.IReadOnlyList<string!>?
+FFmpeg.Rx.Models.InputOptionConfig.CustomArgs.init -> void
+FFmpeg.Rx.Models.InputOptionConfig.Deconstruct(out System.TimeSpan? Seek, out FFmpeg.Rx.Codecs.HWAccel? HWAccel, out string? HWAccelDevice, out string? HWAccelOutputFormat, out FFmpeg.Rx.Codecs.VideoCodec? VideoDecoder, out FFmpeg.Rx.Codecs.Framerate? Framerate, out bool Loop, out int? StreamLoop, out string? UserAgent, out string? HttpProxy, out string? Headers, out System.Collections.Generic.IReadOnlyList<string!>? CustomArgs) -> void
+FFmpeg.Rx.Models.InputOptionConfig.Equals(FFmpeg.Rx.Models.InputOptionConfig? other) -> bool
+FFmpeg.Rx.Models.InputOptionConfig.Framerate.get -> FFmpeg.Rx.Codecs.Framerate?
+FFmpeg.Rx.Models.InputOptionConfig.Framerate.init -> void
+FFmpeg.Rx.Models.InputOptionConfig.Headers.get -> string?
+FFmpeg.Rx.Models.InputOptionConfig.Headers.init -> void
+FFmpeg.Rx.Models.InputOptionConfig.HttpProxy.get -> string?
+FFmpeg.Rx.Models.InputOptionConfig.HttpProxy.init -> void
+FFmpeg.Rx.Models.InputOptionConfig.HWAccel.get -> FFmpeg.Rx.Codecs.HWAccel?
+FFmpeg.Rx.Models.InputOptionConfig.HWAccel.init -> void
+FFmpeg.Rx.Models.InputOptionConfig.HWAccelDevice.get -> string?
+FFmpeg.Rx.Models.InputOptionConfig.HWAccelDevice.init -> void
+FFmpeg.Rx.Models.InputOptionConfig.HWAccelOutputFormat.get -> string?
+FFmpeg.Rx.Models.InputOptionConfig.HWAccelOutputFormat.init -> void
+FFmpeg.Rx.Models.InputOptionConfig.InputOptionConfig(System.TimeSpan? Seek = null, FFmpeg.Rx.Codecs.HWAccel? HWAccel = null, string? HWAccelDevice = null, string? HWAccelOutputFormat = null, FFmpeg.Rx.Codecs.VideoCodec? VideoDecoder = null, FFmpeg.Rx.Codecs.Framerate? Framerate = null, bool Loop = false, int? StreamLoop = null, string? UserAgent = null, string? HttpProxy = null, string? Headers = null, System.Collections.Generic.IReadOnlyList<string!>? CustomArgs = null) -> void
+FFmpeg.Rx.Models.InputOptionConfig.Loop.get -> bool
+FFmpeg.Rx.Models.InputOptionConfig.Loop.init -> void
+FFmpeg.Rx.Models.InputOptionConfig.Seek.get -> System.TimeSpan?
+FFmpeg.Rx.Models.InputOptionConfig.Seek.init -> void
+FFmpeg.Rx.Models.InputOptionConfig.StreamLoop.get -> int?
+FFmpeg.Rx.Models.InputOptionConfig.StreamLoop.init -> void
+FFmpeg.Rx.Models.InputOptionConfig.UserAgent.get -> string?
+FFmpeg.Rx.Models.InputOptionConfig.UserAgent.init -> void
+FFmpeg.Rx.Models.InputOptionConfig.VideoDecoder.get -> FFmpeg.Rx.Codecs.VideoCodec?
+FFmpeg.Rx.Models.InputOptionConfig.VideoDecoder.init -> void
+FFmpeg.Rx.Models.MetadataConfig
+FFmpeg.Rx.Models.MetadataConfig.<Clone>$() -> FFmpeg.Rx.Models.MetadataConfig!
+FFmpeg.Rx.Models.MetadataConfig.CopyFromInput.get -> int?
+FFmpeg.Rx.Models.MetadataConfig.CopyFromInput.init -> void
+FFmpeg.Rx.Models.MetadataConfig.Deconstruct(out System.Collections.Generic.IReadOnlyList<System.Collections.Generic.KeyValuePair<string!, string!>>? GlobalEntries, out bool StripAll, out int? CopyFromInput) -> void
+FFmpeg.Rx.Models.MetadataConfig.Equals(FFmpeg.Rx.Models.MetadataConfig? other) -> bool
+FFmpeg.Rx.Models.MetadataConfig.GlobalEntries.get -> System.Collections.Generic.IReadOnlyList<System.Collections.Generic.KeyValuePair<string!, string!>>?
+FFmpeg.Rx.Models.MetadataConfig.GlobalEntries.init -> void
+FFmpeg.Rx.Models.MetadataConfig.MetadataConfig(System.Collections.Generic.IReadOnlyList<System.Collections.Generic.KeyValuePair<string!, string!>>? GlobalEntries = null, bool StripAll = false, int? CopyFromInput = null) -> void
+FFmpeg.Rx.Models.MetadataConfig.StripAll.get -> bool
+FFmpeg.Rx.Models.MetadataConfig.StripAll.init -> void
+FFmpeg.Rx.Models.NullDestination
+FFmpeg.Rx.Models.NullDestination.Equals(FFmpeg.Rx.Models.NullDestination? other) -> bool
+FFmpeg.Rx.Models.NullDestination.NullDestination() -> void
+FFmpeg.Rx.Models.OutputConfig
+FFmpeg.Rx.Models.OutputConfig.<Clone>$() -> FFmpeg.Rx.Models.OutputConfig!
+FFmpeg.Rx.Models.OutputConfig.Container.get -> FFmpeg.Rx.Codecs.ContainerFormat?
+FFmpeg.Rx.Models.OutputConfig.Container.init -> void
+FFmpeg.Rx.Models.OutputConfig.CustomArgs.get -> System.Collections.Generic.IReadOnlyList<string!>?
+FFmpeg.Rx.Models.OutputConfig.CustomArgs.init -> void
+FFmpeg.Rx.Models.OutputConfig.Deconstruct(out FFmpeg.Rx.Models.OutputDestination! Destination, out System.Collections.Generic.IReadOnlyList<FFmpeg.Rx.Models.StreamConfig!>? Streams, out FFmpeg.Rx.Codecs.ContainerFormat? Container, out FFmpeg.Rx.Models.FilterConfig? Filters, out FFmpeg.Rx.Models.MetadataConfig? Metadata, out FFmpeg.Rx.Models.TimeRange? TimeRange, out bool Overwrite, out bool FastStart, out System.Collections.Generic.IReadOnlyList<string!>? MovFlags, out System.Collections.Generic.IReadOnlyList<string!>? LabelMappings, out FFmpeg.Rx.Models.TeeOutput? Tee, out System.Collections.Generic.IReadOnlyList<string!>? CustomArgs) -> void
+FFmpeg.Rx.Models.OutputConfig.Destination.get -> FFmpeg.Rx.Models.OutputDestination!
+FFmpeg.Rx.Models.OutputConfig.Destination.init -> void
+FFmpeg.Rx.Models.OutputConfig.Equals(FFmpeg.Rx.Models.OutputConfig? other) -> bool
+FFmpeg.Rx.Models.OutputConfig.FastStart.get -> bool
+FFmpeg.Rx.Models.OutputConfig.FastStart.init -> void
+FFmpeg.Rx.Models.OutputConfig.Filters.get -> FFmpeg.Rx.Models.FilterConfig?
+FFmpeg.Rx.Models.OutputConfig.Filters.init -> void
+FFmpeg.Rx.Models.OutputConfig.LabelMappings.get -> System.Collections.Generic.IReadOnlyList<string!>?
+FFmpeg.Rx.Models.OutputConfig.LabelMappings.init -> void
+FFmpeg.Rx.Models.OutputConfig.Metadata.get -> FFmpeg.Rx.Models.MetadataConfig?
+FFmpeg.Rx.Models.OutputConfig.Metadata.init -> void
+FFmpeg.Rx.Models.OutputConfig.MovFlags.get -> System.Collections.Generic.IReadOnlyList<string!>?
+FFmpeg.Rx.Models.OutputConfig.MovFlags.init -> void
+FFmpeg.Rx.Models.OutputConfig.OutputConfig(FFmpeg.Rx.Models.OutputDestination! Destination, System.Collections.Generic.IReadOnlyList<FFmpeg.Rx.Models.StreamConfig!>? Streams = null, FFmpeg.Rx.Codecs.ContainerFormat? Container = null, FFmpeg.Rx.Models.FilterConfig? Filters = null, FFmpeg.Rx.Models.MetadataConfig? Metadata = null, FFmpeg.Rx.Models.TimeRange? TimeRange = null, bool Overwrite = true, bool FastStart = false, System.Collections.Generic.IReadOnlyList<string!>? MovFlags = null, System.Collections.Generic.IReadOnlyList<string!>? LabelMappings = null, FFmpeg.Rx.Models.TeeOutput? Tee = null, System.Collections.Generic.IReadOnlyList<string!>? CustomArgs = null) -> void
+FFmpeg.Rx.Models.OutputConfig.Overwrite.get -> bool
+FFmpeg.Rx.Models.OutputConfig.Overwrite.init -> void
+FFmpeg.Rx.Models.OutputConfig.Streams.get -> System.Collections.Generic.IReadOnlyList<FFmpeg.Rx.Models.StreamConfig!>?
+FFmpeg.Rx.Models.OutputConfig.Streams.init -> void
+FFmpeg.Rx.Models.OutputConfig.Tee.get -> FFmpeg.Rx.Models.TeeOutput?
+FFmpeg.Rx.Models.OutputConfig.Tee.init -> void
+FFmpeg.Rx.Models.OutputConfig.TimeRange.get -> FFmpeg.Rx.Models.TimeRange?
+FFmpeg.Rx.Models.OutputConfig.TimeRange.init -> void
+FFmpeg.Rx.Models.OutputDestination
+FFmpeg.Rx.Models.OutputDestination.OutputDestination() -> void
+FFmpeg.Rx.Models.OutputDestination.OutputDestination(FFmpeg.Rx.Models.OutputDestination! original) -> void
+FFmpeg.Rx.Models.PipeDestination
+FFmpeg.Rx.Models.PipeDestination.Deconstruct(out System.IO.Stream! Destination) -> void
+FFmpeg.Rx.Models.PipeDestination.Destination.get -> System.IO.Stream!
+FFmpeg.Rx.Models.PipeDestination.Destination.init -> void
+FFmpeg.Rx.Models.PipeDestination.Equals(FFmpeg.Rx.Models.PipeDestination? other) -> bool
+FFmpeg.Rx.Models.PipeDestination.PipeDestination(System.IO.Stream! Destination) -> void
+FFmpeg.Rx.Models.PipeInputConfig
+FFmpeg.Rx.Models.PipeInputConfig.Deconstruct(out System.IO.Stream! Source, out string! Format) -> void
+FFmpeg.Rx.Models.PipeInputConfig.Equals(FFmpeg.Rx.Models.PipeInputConfig? other) -> bool
+FFmpeg.Rx.Models.PipeInputConfig.Format.get -> string!
+FFmpeg.Rx.Models.PipeInputConfig.Format.init -> void
+FFmpeg.Rx.Models.PipeInputConfig.PipeInputConfig(System.IO.Stream! Source, string! Format) -> void
+FFmpeg.Rx.Models.PipeInputConfig.Source.get -> System.IO.Stream!
+FFmpeg.Rx.Models.PipeInputConfig.Source.init -> void
+FFmpeg.Rx.Models.PipelineConfig
+FFmpeg.Rx.Models.PipelineConfig.<Clone>$() -> FFmpeg.Rx.Models.PipelineConfig!
+FFmpeg.Rx.Models.PipelineConfig.BinaryPath.get -> string?
+FFmpeg.Rx.Models.PipelineConfig.BinaryPath.init -> void
+FFmpeg.Rx.Models.PipelineConfig.Deconstruct(out System.Collections.Generic.IReadOnlyList<FFmpeg.Rx.Models.InputConfig!>! Inputs, out System.Collections.Generic.IReadOnlyList<FFmpeg.Rx.Models.OutputConfig!>! Outputs, out System.Collections.Generic.IReadOnlyList<string!>? GlobalOptions, out string? BinaryPath, out System.TimeSpan? TotalDuration) -> void
+FFmpeg.Rx.Models.PipelineConfig.Equals(FFmpeg.Rx.Models.PipelineConfig? other) -> bool
+FFmpeg.Rx.Models.PipelineConfig.GlobalOptions.get -> System.Collections.Generic.IReadOnlyList<string!>?
+FFmpeg.Rx.Models.PipelineConfig.GlobalOptions.init -> void
+FFmpeg.Rx.Models.PipelineConfig.Inputs.get -> System.Collections.Generic.IReadOnlyList<FFmpeg.Rx.Models.InputConfig!>!
+FFmpeg.Rx.Models.PipelineConfig.Inputs.init -> void
+FFmpeg.Rx.Models.PipelineConfig.Output.get -> FFmpeg.Rx.Models.OutputConfig!
+FFmpeg.Rx.Models.PipelineConfig.Outputs.get -> System.Collections.Generic.IReadOnlyList<FFmpeg.Rx.Models.OutputConfig!>!
+FFmpeg.Rx.Models.PipelineConfig.Outputs.init -> void
+FFmpeg.Rx.Models.PipelineConfig.PipelineConfig(System.Collections.Generic.IReadOnlyList<FFmpeg.Rx.Models.InputConfig!>! Inputs, System.Collections.Generic.IReadOnlyList<FFmpeg.Rx.Models.OutputConfig!>! Outputs, System.Collections.Generic.IReadOnlyList<string!>? GlobalOptions = null, string? BinaryPath = null, System.TimeSpan? TotalDuration = null) -> void
+FFmpeg.Rx.Models.PipelineConfig.TotalDuration.get -> System.TimeSpan?
+FFmpeg.Rx.Models.PipelineConfig.TotalDuration.init -> void
+FFmpeg.Rx.Models.SimpleFilterConfig
+FFmpeg.Rx.Models.SimpleFilterConfig.AudioFilters.get -> System.Collections.Generic.IReadOnlyList<FFmpeg.Rx.Filters.IAudioFilter!>?
+FFmpeg.Rx.Models.SimpleFilterConfig.AudioFilters.init -> void
+FFmpeg.Rx.Models.SimpleFilterConfig.Deconstruct(out System.Collections.Generic.IReadOnlyList<FFmpeg.Rx.Filters.IVideoFilter!>? VideoFilters, out System.Collections.Generic.IReadOnlyList<FFmpeg.Rx.Filters.IAudioFilter!>? AudioFilters) -> void
+FFmpeg.Rx.Models.SimpleFilterConfig.Equals(FFmpeg.Rx.Models.SimpleFilterConfig? other) -> bool
+FFmpeg.Rx.Models.SimpleFilterConfig.SimpleFilterConfig(System.Collections.Generic.IReadOnlyList<FFmpeg.Rx.Filters.IVideoFilter!>? VideoFilters = null, System.Collections.Generic.IReadOnlyList<FFmpeg.Rx.Filters.IAudioFilter!>? AudioFilters = null) -> void
+FFmpeg.Rx.Models.SimpleFilterConfig.VideoFilters.get -> System.Collections.Generic.IReadOnlyList<FFmpeg.Rx.Filters.IVideoFilter!>?
+FFmpeg.Rx.Models.SimpleFilterConfig.VideoFilters.init -> void
+FFmpeg.Rx.Models.StreamConfig
+FFmpeg.Rx.Models.StreamConfig.<Clone>$() -> FFmpeg.Rx.Models.StreamConfig!
+FFmpeg.Rx.Models.StreamConfig.BitstreamFilter.get -> string?
+FFmpeg.Rx.Models.StreamConfig.BitstreamFilter.init -> void
+FFmpeg.Rx.Models.StreamConfig.Codec.get -> FFmpeg.Rx.Models.CodecConfig!
+FFmpeg.Rx.Models.StreamConfig.Codec.init -> void
+FFmpeg.Rx.Models.StreamConfig.Deconstruct(out int InputIndex, out int? StreamIndex, out FFmpeg.Rx.StreamType Type, out FFmpeg.Rx.Models.CodecConfig! Codec, out System.Collections.Generic.IReadOnlyList<System.Collections.Generic.KeyValuePair<string!, string!>>? Metadata, out string? Disposition, out string? BitstreamFilter) -> void
+FFmpeg.Rx.Models.StreamConfig.Disposition.get -> string?
+FFmpeg.Rx.Models.StreamConfig.Disposition.init -> void
+FFmpeg.Rx.Models.StreamConfig.Equals(FFmpeg.Rx.Models.StreamConfig? other) -> bool
+FFmpeg.Rx.Models.StreamConfig.InputIndex.get -> int
+FFmpeg.Rx.Models.StreamConfig.InputIndex.init -> void
+FFmpeg.Rx.Models.StreamConfig.Metadata.get -> System.Collections.Generic.IReadOnlyList<System.Collections.Generic.KeyValuePair<string!, string!>>?
+FFmpeg.Rx.Models.StreamConfig.Metadata.init -> void
+FFmpeg.Rx.Models.StreamConfig.StreamConfig(int InputIndex, int? StreamIndex, FFmpeg.Rx.StreamType Type, FFmpeg.Rx.Models.CodecConfig! Codec, System.Collections.Generic.IReadOnlyList<System.Collections.Generic.KeyValuePair<string!, string!>>? Metadata = null, string? Disposition = null, string? BitstreamFilter = null) -> void
+FFmpeg.Rx.Models.StreamConfig.StreamIndex.get -> int?
+FFmpeg.Rx.Models.StreamConfig.StreamIndex.init -> void
+FFmpeg.Rx.Models.StreamConfig.Type.get -> FFmpeg.Rx.StreamType
+FFmpeg.Rx.Models.StreamConfig.Type.init -> void
+FFmpeg.Rx.Models.StreamCopy
+FFmpeg.Rx.Models.StreamCopy.Equals(FFmpeg.Rx.Models.StreamCopy? other) -> bool
+FFmpeg.Rx.Models.StreamCopy.StreamCopy() -> void
+FFmpeg.Rx.Models.SubtitleEncode
+FFmpeg.Rx.Models.SubtitleEncode.Codec.get -> FFmpeg.Rx.Codecs.SubtitleCodec
+FFmpeg.Rx.Models.SubtitleEncode.Codec.init -> void
+FFmpeg.Rx.Models.SubtitleEncode.Deconstruct(out FFmpeg.Rx.Codecs.SubtitleCodec Codec) -> void
+FFmpeg.Rx.Models.SubtitleEncode.Equals(FFmpeg.Rx.Models.SubtitleEncode? other) -> bool
+FFmpeg.Rx.Models.SubtitleEncode.SubtitleEncode(FFmpeg.Rx.Codecs.SubtitleCodec Codec) -> void
+FFmpeg.Rx.Models.TeeOutput
+FFmpeg.Rx.Models.TeeOutput.<Clone>$() -> FFmpeg.Rx.Models.TeeOutput!
+FFmpeg.Rx.Models.TeeOutput.Deconstruct(out FFmpeg.Rx.Models.TeeTarget![]! Targets) -> void
+FFmpeg.Rx.Models.TeeOutput.Equals(FFmpeg.Rx.Models.TeeOutput? other) -> bool
+FFmpeg.Rx.Models.TeeOutput.Targets.get -> FFmpeg.Rx.Models.TeeTarget![]!
+FFmpeg.Rx.Models.TeeOutput.Targets.init -> void
+FFmpeg.Rx.Models.TeeOutput.TeeOutput(FFmpeg.Rx.Models.TeeTarget![]! Targets) -> void
+FFmpeg.Rx.Models.TeeTarget
+FFmpeg.Rx.Models.TeeTarget.<Clone>$() -> FFmpeg.Rx.Models.TeeTarget!
+FFmpeg.Rx.Models.TeeTarget.BitstreamFilter.get -> string?
+FFmpeg.Rx.Models.TeeTarget.BitstreamFilter.init -> void
+FFmpeg.Rx.Models.TeeTarget.Deconstruct(out string! Path, out string? Format, out string? Select, out string? BitstreamFilter, out string? MovFlags, out bool IgnoreFailure) -> void
+FFmpeg.Rx.Models.TeeTarget.Equals(FFmpeg.Rx.Models.TeeTarget? other) -> bool
+FFmpeg.Rx.Models.TeeTarget.Format.get -> string?
+FFmpeg.Rx.Models.TeeTarget.Format.init -> void
+FFmpeg.Rx.Models.TeeTarget.IgnoreFailure.get -> bool
+FFmpeg.Rx.Models.TeeTarget.IgnoreFailure.init -> void
+FFmpeg.Rx.Models.TeeTarget.MovFlags.get -> string?
+FFmpeg.Rx.Models.TeeTarget.MovFlags.init -> void
+FFmpeg.Rx.Models.TeeTarget.Path.get -> string!
+FFmpeg.Rx.Models.TeeTarget.Path.init -> void
+FFmpeg.Rx.Models.TeeTarget.Select.get -> string?
+FFmpeg.Rx.Models.TeeTarget.Select.init -> void
+FFmpeg.Rx.Models.TeeTarget.TeeTarget(string! Path, string? Format = null, string? Select = null, string? BitstreamFilter = null, string? MovFlags = null, bool IgnoreFailure = false) -> void
+FFmpeg.Rx.Models.TimeRange
+FFmpeg.Rx.Models.TimeRange.<Clone>$() -> FFmpeg.Rx.Models.TimeRange!
+FFmpeg.Rx.Models.TimeRange.Deconstruct(out System.TimeSpan? Seek, out System.TimeSpan? Duration, out System.TimeSpan? StopTime) -> void
+FFmpeg.Rx.Models.TimeRange.Duration.get -> System.TimeSpan?
+FFmpeg.Rx.Models.TimeRange.Duration.init -> void
+FFmpeg.Rx.Models.TimeRange.Equals(FFmpeg.Rx.Models.TimeRange? other) -> bool
+FFmpeg.Rx.Models.TimeRange.Seek.get -> System.TimeSpan?
+FFmpeg.Rx.Models.TimeRange.Seek.init -> void
+FFmpeg.Rx.Models.TimeRange.StopTime.get -> System.TimeSpan?
+FFmpeg.Rx.Models.TimeRange.StopTime.init -> void
+FFmpeg.Rx.Models.TimeRange.TimeRange(System.TimeSpan? Seek = null, System.TimeSpan? Duration = null, System.TimeSpan? StopTime = null) -> void
+FFmpeg.Rx.Models.UrlInputConfig
+FFmpeg.Rx.Models.UrlInputConfig.Deconstruct(out System.Uri! Url) -> void
+FFmpeg.Rx.Models.UrlInputConfig.Equals(FFmpeg.Rx.Models.UrlInputConfig? other) -> bool
+FFmpeg.Rx.Models.UrlInputConfig.Url.get -> System.Uri!
+FFmpeg.Rx.Models.UrlInputConfig.Url.init -> void
+FFmpeg.Rx.Models.UrlInputConfig.UrlInputConfig(System.Uri! Url) -> void
+FFmpeg.Rx.Models.VideoEncode
+FFmpeg.Rx.Models.VideoEncode.Codec.get -> FFmpeg.Rx.Codecs.VideoCodec
+FFmpeg.Rx.Models.VideoEncode.Codec.init -> void
+FFmpeg.Rx.Models.VideoEncode.Deconstruct(out FFmpeg.Rx.Codecs.VideoCodec Codec, out FFmpeg.Rx.Models.VideoEncodingOptions! Options) -> void
+FFmpeg.Rx.Models.VideoEncode.Equals(FFmpeg.Rx.Models.VideoEncode? other) -> bool
+FFmpeg.Rx.Models.VideoEncode.Options.get -> FFmpeg.Rx.Models.VideoEncodingOptions!
+FFmpeg.Rx.Models.VideoEncode.Options.init -> void
+FFmpeg.Rx.Models.VideoEncode.VideoEncode(FFmpeg.Rx.Codecs.VideoCodec Codec, FFmpeg.Rx.Models.VideoEncodingOptions! Options) -> void
+FFmpeg.Rx.Models.VideoEncodingOptions
+FFmpeg.Rx.Models.VideoEncodingOptions.<Clone>$() -> FFmpeg.Rx.Models.VideoEncodingOptions!
+FFmpeg.Rx.Models.VideoEncodingOptions.Deconstruct(out FFmpeg.Rx.Codecs.QualityConfig? Quality, out FFmpeg.Rx.Codecs.Preset? Preset, out FFmpeg.Rx.Codecs.VideoProfile? Profile, out FFmpeg.Rx.Codecs.Tune? Tune, out FFmpeg.Rx.Codecs.PixelFormat? PixelFormat, out FFmpeg.Rx.Codecs.Framerate? Framerate) -> void
+FFmpeg.Rx.Models.VideoEncodingOptions.Equals(FFmpeg.Rx.Models.VideoEncodingOptions? other) -> bool
+FFmpeg.Rx.Models.VideoEncodingOptions.Framerate.get -> FFmpeg.Rx.Codecs.Framerate?
+FFmpeg.Rx.Models.VideoEncodingOptions.Framerate.init -> void
+FFmpeg.Rx.Models.VideoEncodingOptions.PixelFormat.get -> FFmpeg.Rx.Codecs.PixelFormat?
+FFmpeg.Rx.Models.VideoEncodingOptions.PixelFormat.init -> void
+FFmpeg.Rx.Models.VideoEncodingOptions.Preset.get -> FFmpeg.Rx.Codecs.Preset?
+FFmpeg.Rx.Models.VideoEncodingOptions.Preset.init -> void
+FFmpeg.Rx.Models.VideoEncodingOptions.Profile.get -> FFmpeg.Rx.Codecs.VideoProfile?
+FFmpeg.Rx.Models.VideoEncodingOptions.Profile.init -> void
+FFmpeg.Rx.Models.VideoEncodingOptions.Quality.get -> FFmpeg.Rx.Codecs.QualityConfig?
+FFmpeg.Rx.Models.VideoEncodingOptions.Quality.init -> void
+FFmpeg.Rx.Models.VideoEncodingOptions.Tune.get -> FFmpeg.Rx.Codecs.Tune?
+FFmpeg.Rx.Models.VideoEncodingOptions.Tune.init -> void
+FFmpeg.Rx.Models.VideoEncodingOptions.VideoEncodingOptions(FFmpeg.Rx.Codecs.QualityConfig? Quality = null, FFmpeg.Rx.Codecs.Preset? Preset = null, FFmpeg.Rx.Codecs.VideoProfile? Profile = null, FFmpeg.Rx.Codecs.Tune? Tune = null, FFmpeg.Rx.Codecs.PixelFormat? PixelFormat = null, FFmpeg.Rx.Codecs.Framerate? Framerate = null) -> void
+FFmpeg.Rx.Probing.AudioStreamInfo
+FFmpeg.Rx.Probing.AudioStreamInfo.<Clone>$() -> FFmpeg.Rx.Probing.AudioStreamInfo!
+FFmpeg.Rx.Probing.AudioStreamInfo.AudioStreamInfo(int Index, string! Codec, int SampleRate, int Channels, long Bitrate, System.TimeSpan Duration) -> void
+FFmpeg.Rx.Probing.AudioStreamInfo.Bitrate.get -> long
+FFmpeg.Rx.Probing.AudioStreamInfo.Bitrate.init -> void
+FFmpeg.Rx.Probing.AudioStreamInfo.Channels.get -> int
+FFmpeg.Rx.Probing.AudioStreamInfo.Channels.init -> void
+FFmpeg.Rx.Probing.AudioStreamInfo.Codec.get -> string!
+FFmpeg.Rx.Probing.AudioStreamInfo.Codec.init -> void
+FFmpeg.Rx.Probing.AudioStreamInfo.Deconstruct(out int Index, out string! Codec, out int SampleRate, out int Channels, out long Bitrate, out System.TimeSpan Duration) -> void
+FFmpeg.Rx.Probing.AudioStreamInfo.Duration.get -> System.TimeSpan
+FFmpeg.Rx.Probing.AudioStreamInfo.Duration.init -> void
+FFmpeg.Rx.Probing.AudioStreamInfo.Equals(FFmpeg.Rx.Probing.AudioStreamInfo? other) -> bool
+FFmpeg.Rx.Probing.AudioStreamInfo.Index.get -> int
+FFmpeg.Rx.Probing.AudioStreamInfo.Index.init -> void
+FFmpeg.Rx.Probing.AudioStreamInfo.SampleRate.get -> int
+FFmpeg.Rx.Probing.AudioStreamInfo.SampleRate.init -> void
+FFmpeg.Rx.Probing.ChapterInfo
+FFmpeg.Rx.Probing.ChapterInfo.<Clone>$() -> FFmpeg.Rx.Probing.ChapterInfo!
+FFmpeg.Rx.Probing.ChapterInfo.ChapterInfo(string? Title, System.TimeSpan Start, System.TimeSpan End) -> void
+FFmpeg.Rx.Probing.ChapterInfo.Deconstruct(out string? Title, out System.TimeSpan Start, out System.TimeSpan End) -> void
+FFmpeg.Rx.Probing.ChapterInfo.End.get -> System.TimeSpan
+FFmpeg.Rx.Probing.ChapterInfo.End.init -> void
+FFmpeg.Rx.Probing.ChapterInfo.Equals(FFmpeg.Rx.Probing.ChapterInfo? other) -> bool
+FFmpeg.Rx.Probing.ChapterInfo.Start.get -> System.TimeSpan
+FFmpeg.Rx.Probing.ChapterInfo.Start.init -> void
+FFmpeg.Rx.Probing.ChapterInfo.Title.get -> string?
+FFmpeg.Rx.Probing.ChapterInfo.Title.init -> void
+FFmpeg.Rx.Probing.FfprobeException
+FFmpeg.Rx.Probing.FfprobeException.ExitCode.get -> int
+FFmpeg.Rx.Probing.FfprobeException.FfprobeException(int exitCode, string! standardError) -> void
+FFmpeg.Rx.Probing.FfprobeException.StandardError.get -> string!
+FFmpeg.Rx.Probing.FfprobeOptions
+FFmpeg.Rx.Probing.FfprobeOptions.<Clone>$() -> FFmpeg.Rx.Probing.FfprobeOptions!
+FFmpeg.Rx.Probing.FfprobeOptions.BinaryPath.get -> string?
+FFmpeg.Rx.Probing.FfprobeOptions.BinaryPath.init -> void
+FFmpeg.Rx.Probing.FfprobeOptions.Equals(FFmpeg.Rx.Probing.FfprobeOptions? other) -> bool
+FFmpeg.Rx.Probing.FfprobeOptions.FfprobeOptions() -> void
+FFmpeg.Rx.Probing.MediaInfo
+FFmpeg.Rx.Probing.MediaInfo.<Clone>$() -> FFmpeg.Rx.Probing.MediaInfo!
+FFmpeg.Rx.Probing.MediaInfo.AudioStreams.get -> System.Collections.Generic.IReadOnlyList<FFmpeg.Rx.Probing.AudioStreamInfo!>!
+FFmpeg.Rx.Probing.MediaInfo.AudioStreams.init -> void
+FFmpeg.Rx.Probing.MediaInfo.Bitrate.get -> long
+FFmpeg.Rx.Probing.MediaInfo.Bitrate.init -> void
+FFmpeg.Rx.Probing.MediaInfo.Chapters.get -> System.Collections.Generic.IReadOnlyList<FFmpeg.Rx.Probing.ChapterInfo!>!
+FFmpeg.Rx.Probing.MediaInfo.Chapters.init -> void
+FFmpeg.Rx.Probing.MediaInfo.Deconstruct(out System.TimeSpan Duration, out long Bitrate, out string! FormatName, out System.Collections.Generic.IReadOnlyList<FFmpeg.Rx.Probing.VideoStreamInfo!>! VideoStreams, out System.Collections.Generic.IReadOnlyList<FFmpeg.Rx.Probing.AudioStreamInfo!>! AudioStreams, out System.Collections.Generic.IReadOnlyList<FFmpeg.Rx.Probing.SubtitleStreamInfo!>! SubtitleStreams, out System.Collections.Generic.IReadOnlyList<FFmpeg.Rx.Probing.ChapterInfo!>! Chapters, out string! RawJson) -> void
+FFmpeg.Rx.Probing.MediaInfo.Duration.get -> System.TimeSpan
+FFmpeg.Rx.Probing.MediaInfo.Duration.init -> void
+FFmpeg.Rx.Probing.MediaInfo.Equals(FFmpeg.Rx.Probing.MediaInfo? other) -> bool
+FFmpeg.Rx.Probing.MediaInfo.FormatName.get -> string!
+FFmpeg.Rx.Probing.MediaInfo.FormatName.init -> void
+FFmpeg.Rx.Probing.MediaInfo.MediaInfo(System.TimeSpan Duration, long Bitrate, string! FormatName, System.Collections.Generic.IReadOnlyList<FFmpeg.Rx.Probing.VideoStreamInfo!>! VideoStreams, System.Collections.Generic.IReadOnlyList<FFmpeg.Rx.Probing.AudioStreamInfo!>! AudioStreams, System.Collections.Generic.IReadOnlyList<FFmpeg.Rx.Probing.SubtitleStreamInfo!>! SubtitleStreams, System.Collections.Generic.IReadOnlyList<FFmpeg.Rx.Probing.ChapterInfo!>! Chapters, string! RawJson) -> void
+FFmpeg.Rx.Probing.MediaInfo.PrimaryAudio.get -> FFmpeg.Rx.Probing.AudioStreamInfo?
+FFmpeg.Rx.Probing.MediaInfo.PrimaryVideo.get -> FFmpeg.Rx.Probing.VideoStreamInfo?
+FFmpeg.Rx.Probing.MediaInfo.RawJson.get -> string!
+FFmpeg.Rx.Probing.MediaInfo.RawJson.init -> void
+FFmpeg.Rx.Probing.MediaInfo.SubtitleStreams.get -> System.Collections.Generic.IReadOnlyList<FFmpeg.Rx.Probing.SubtitleStreamInfo!>!
+FFmpeg.Rx.Probing.MediaInfo.SubtitleStreams.init -> void
+FFmpeg.Rx.Probing.MediaInfo.VideoStreams.get -> System.Collections.Generic.IReadOnlyList<FFmpeg.Rx.Probing.VideoStreamInfo!>!
+FFmpeg.Rx.Probing.MediaInfo.VideoStreams.init -> void
+FFmpeg.Rx.Probing.SubtitleStreamInfo
+FFmpeg.Rx.Probing.SubtitleStreamInfo.<Clone>$() -> FFmpeg.Rx.Probing.SubtitleStreamInfo!
+FFmpeg.Rx.Probing.SubtitleStreamInfo.Codec.get -> string!
+FFmpeg.Rx.Probing.SubtitleStreamInfo.Codec.init -> void
+FFmpeg.Rx.Probing.SubtitleStreamInfo.Deconstruct(out int Index, out string! Codec, out string? Language) -> void
+FFmpeg.Rx.Probing.SubtitleStreamInfo.Equals(FFmpeg.Rx.Probing.SubtitleStreamInfo? other) -> bool
+FFmpeg.Rx.Probing.SubtitleStreamInfo.Index.get -> int
+FFmpeg.Rx.Probing.SubtitleStreamInfo.Index.init -> void
+FFmpeg.Rx.Probing.SubtitleStreamInfo.Language.get -> string?
+FFmpeg.Rx.Probing.SubtitleStreamInfo.Language.init -> void
+FFmpeg.Rx.Probing.SubtitleStreamInfo.SubtitleStreamInfo(int Index, string! Codec, string? Language) -> void
+FFmpeg.Rx.Probing.VideoStreamInfo
+FFmpeg.Rx.Probing.VideoStreamInfo.<Clone>$() -> FFmpeg.Rx.Probing.VideoStreamInfo!
+FFmpeg.Rx.Probing.VideoStreamInfo.Bitrate.get -> long
+FFmpeg.Rx.Probing.VideoStreamInfo.Bitrate.init -> void
+FFmpeg.Rx.Probing.VideoStreamInfo.Codec.get -> string!
+FFmpeg.Rx.Probing.VideoStreamInfo.Codec.init -> void
+FFmpeg.Rx.Probing.VideoStreamInfo.Deconstruct(out int Index, out string! Codec, out int Width, out int Height, out double Fps, out long Bitrate, out string? PixelFormat, out System.TimeSpan Duration) -> void
+FFmpeg.Rx.Probing.VideoStreamInfo.Duration.get -> System.TimeSpan
+FFmpeg.Rx.Probing.VideoStreamInfo.Duration.init -> void
+FFmpeg.Rx.Probing.VideoStreamInfo.Equals(FFmpeg.Rx.Probing.VideoStreamInfo? other) -> bool
+FFmpeg.Rx.Probing.VideoStreamInfo.Fps.get -> double
+FFmpeg.Rx.Probing.VideoStreamInfo.Fps.init -> void
+FFmpeg.Rx.Probing.VideoStreamInfo.Height.get -> int
+FFmpeg.Rx.Probing.VideoStreamInfo.Height.init -> void
+FFmpeg.Rx.Probing.VideoStreamInfo.Index.get -> int
+FFmpeg.Rx.Probing.VideoStreamInfo.Index.init -> void
+FFmpeg.Rx.Probing.VideoStreamInfo.PixelFormat.get -> string?
+FFmpeg.Rx.Probing.VideoStreamInfo.PixelFormat.init -> void
+FFmpeg.Rx.Probing.VideoStreamInfo.VideoStreamInfo(int Index, string! Codec, int Width, int Height, double Fps, long Bitrate, string? PixelFormat, System.TimeSpan Duration) -> void
+FFmpeg.Rx.Probing.VideoStreamInfo.Width.get -> int
+FFmpeg.Rx.Probing.VideoStreamInfo.Width.init -> void
+FFmpeg.Rx.ProgressExtensions
+FFmpeg.Rx.StreamType
+FFmpeg.Rx.StreamType.Audio = 2 -> FFmpeg.Rx.StreamType
+FFmpeg.Rx.StreamType.Subtitle = 3 -> FFmpeg.Rx.StreamType
+FFmpeg.Rx.StreamType.Unknown = 0 -> FFmpeg.Rx.StreamType
+FFmpeg.Rx.StreamType.Video = 1 -> FFmpeg.Rx.StreamType
+override FFmpeg.Rx.Codecs.AudioCodec.GetHashCode() -> int
+override FFmpeg.Rx.Codecs.AudioCodec.ToString() -> string!
+override FFmpeg.Rx.Codecs.Bitrate.GetHashCode() -> int
+override FFmpeg.Rx.Codecs.Bitrate.ToString() -> string!
+override FFmpeg.Rx.Codecs.ConstantBitrate.<Clone>$() -> FFmpeg.Rx.Codecs.ConstantBitrate!
+override FFmpeg.Rx.Codecs.ConstantBitrate.Equals(object? obj) -> bool
+override FFmpeg.Rx.Codecs.ConstantBitrate.GetHashCode() -> int
+override FFmpeg.Rx.Codecs.ConstantBitrate.ToString() -> string!
+override FFmpeg.Rx.Codecs.ConstantQuality.<Clone>$() -> FFmpeg.Rx.Codecs.ConstantQuality!
+override FFmpeg.Rx.Codecs.ConstantQuality.Equals(object? obj) -> bool
+override FFmpeg.Rx.Codecs.ConstantQuality.GetHashCode() -> int
+override FFmpeg.Rx.Codecs.ConstantQuality.ToString() -> string!
+override FFmpeg.Rx.Codecs.ContainerFormat.GetHashCode() -> int
+override FFmpeg.Rx.Codecs.ContainerFormat.ToString() -> string!
+override FFmpeg.Rx.Codecs.Framerate.GetHashCode() -> int
+override FFmpeg.Rx.Codecs.Framerate.ToString() -> string!
+override FFmpeg.Rx.Codecs.HWAccel.GetHashCode() -> int
+override FFmpeg.Rx.Codecs.HWAccel.ToString() -> string!
+override FFmpeg.Rx.Codecs.PixelFormat.GetHashCode() -> int
+override FFmpeg.Rx.Codecs.PixelFormat.ToString() -> string!
+override FFmpeg.Rx.Codecs.Preset.GetHashCode() -> int
+override FFmpeg.Rx.Codecs.Preset.ToString() -> string!
+override FFmpeg.Rx.Codecs.QualityConfig.Equals(object? obj) -> bool
+override FFmpeg.Rx.Codecs.QualityConfig.GetHashCode() -> int
+override FFmpeg.Rx.Codecs.QualityConfig.ToString() -> string!
+override FFmpeg.Rx.Codecs.SubtitleCodec.GetHashCode() -> int
+override FFmpeg.Rx.Codecs.SubtitleCodec.ToString() -> string!
+override FFmpeg.Rx.Codecs.Tune.GetHashCode() -> int
+override FFmpeg.Rx.Codecs.Tune.ToString() -> string!
+override FFmpeg.Rx.Codecs.VideoCodec.GetHashCode() -> int
+override FFmpeg.Rx.Codecs.VideoCodec.ToString() -> string!
+override FFmpeg.Rx.Codecs.VideoProfile.GetHashCode() -> int
+override FFmpeg.Rx.Codecs.VideoProfile.ToString() -> string!
+override FFmpeg.Rx.Events.CompletedEvent.<Clone>$() -> FFmpeg.Rx.Events.CompletedEvent!
+override FFmpeg.Rx.Events.CompletedEvent.Equals(object? obj) -> bool
+override FFmpeg.Rx.Events.CompletedEvent.GetHashCode() -> int
+override FFmpeg.Rx.Events.CompletedEvent.ToString() -> string!
+override FFmpeg.Rx.Events.FailedEvent.<Clone>$() -> FFmpeg.Rx.Events.FailedEvent!
+override FFmpeg.Rx.Events.FailedEvent.Equals(object? obj) -> bool
+override FFmpeg.Rx.Events.FailedEvent.GetHashCode() -> int
+override FFmpeg.Rx.Events.FailedEvent.ToString() -> string!
+override FFmpeg.Rx.Events.FfmpegEvent.Equals(object? obj) -> bool
+override FFmpeg.Rx.Events.FfmpegEvent.GetHashCode() -> int
+override FFmpeg.Rx.Events.FfmpegEvent.ToString() -> string!
+override FFmpeg.Rx.Events.LogEvent.<Clone>$() -> FFmpeg.Rx.Events.LogEvent!
+override FFmpeg.Rx.Events.LogEvent.Equals(object? obj) -> bool
+override FFmpeg.Rx.Events.LogEvent.GetHashCode() -> int
+override FFmpeg.Rx.Events.LogEvent.ToString() -> string!
+override FFmpeg.Rx.Events.PercentageProgressEvent.<Clone>$() -> FFmpeg.Rx.Events.PercentageProgressEvent!
+override FFmpeg.Rx.Events.PercentageProgressEvent.Equals(object? obj) -> bool
+override FFmpeg.Rx.Events.PercentageProgressEvent.GetHashCode() -> int
+override FFmpeg.Rx.Events.PercentageProgressEvent.ToString() -> string!
+override FFmpeg.Rx.Events.ProgressEvent.<Clone>$() -> FFmpeg.Rx.Events.ProgressEvent!
+override FFmpeg.Rx.Events.ProgressEvent.Equals(object? obj) -> bool
+override FFmpeg.Rx.Events.ProgressEvent.GetHashCode() -> int
+override FFmpeg.Rx.Events.ProgressEvent.ToString() -> string!
+override FFmpeg.Rx.Events.StartedEvent.<Clone>$() -> FFmpeg.Rx.Events.StartedEvent!
+override FFmpeg.Rx.Events.StartedEvent.Equals(object? obj) -> bool
+override FFmpeg.Rx.Events.StartedEvent.GetHashCode() -> int
+override FFmpeg.Rx.Events.StartedEvent.ToString() -> string!
+override FFmpeg.Rx.FfmpegOptions.Equals(object? obj) -> bool
+override FFmpeg.Rx.FfmpegOptions.GetHashCode() -> int
+override FFmpeg.Rx.FfmpegOptions.ToString() -> string!
+override FFmpeg.Rx.FilterGraph.ChainNode.<Clone>$() -> FFmpeg.Rx.FilterGraph.ChainNode!
+override FFmpeg.Rx.FilterGraph.ChainNode.Equals(object? obj) -> bool
+override FFmpeg.Rx.FilterGraph.ChainNode.GetHashCode() -> int
+override FFmpeg.Rx.FilterGraph.ChainNode.ToString() -> string!
+override FFmpeg.Rx.FilterGraph.FilterGraph.Equals(object? obj) -> bool
+override FFmpeg.Rx.FilterGraph.FilterGraph.GetHashCode() -> int
+override FFmpeg.Rx.FilterGraph.FilterGraph.ToString() -> string!
+override FFmpeg.Rx.FilterGraph.GraphInput.Equals(object? obj) -> bool
+override FFmpeg.Rx.FilterGraph.GraphInput.GetHashCode() -> int
+override FFmpeg.Rx.FilterGraph.GraphInput.ToString() -> string!
+override FFmpeg.Rx.FilterGraph.GraphNode.Equals(object? obj) -> bool
+override FFmpeg.Rx.FilterGraph.GraphNode.GetHashCode() -> int
+override FFmpeg.Rx.FilterGraph.GraphNode.ToString() -> string!
+override FFmpeg.Rx.FilterGraph.MergeNode.<Clone>$() -> FFmpeg.Rx.FilterGraph.MergeNode!
+override FFmpeg.Rx.FilterGraph.MergeNode.Equals(object? obj) -> bool
+override FFmpeg.Rx.FilterGraph.MergeNode.GetHashCode() -> int
+override FFmpeg.Rx.FilterGraph.MergeNode.ToString() -> string!
+override FFmpeg.Rx.FilterGraph.SplitNode.<Clone>$() -> FFmpeg.Rx.FilterGraph.SplitNode!
+override FFmpeg.Rx.FilterGraph.SplitNode.Equals(object? obj) -> bool
+override FFmpeg.Rx.FilterGraph.SplitNode.GetHashCode() -> int
+override FFmpeg.Rx.FilterGraph.SplitNode.ToString() -> string!
+override FFmpeg.Rx.Filters.AResampleFilter.Equals(object? obj) -> bool
+override FFmpeg.Rx.Filters.AResampleFilter.GetHashCode() -> int
+override FFmpeg.Rx.Filters.AResampleFilter.ToString() -> string!
+override FFmpeg.Rx.Filters.CropExprFilter.Equals(object? obj) -> bool
+override FFmpeg.Rx.Filters.CropExprFilter.GetHashCode() -> int
+override FFmpeg.Rx.Filters.CropExprFilter.ToString() -> string!
+override FFmpeg.Rx.Filters.CropFilter.Equals(object? obj) -> bool
+override FFmpeg.Rx.Filters.CropFilter.GetHashCode() -> int
+override FFmpeg.Rx.Filters.CropFilter.ToString() -> string!
+override FFmpeg.Rx.Filters.CustomFilter.Equals(object? obj) -> bool
+override FFmpeg.Rx.Filters.CustomFilter.GetHashCode() -> int
+override FFmpeg.Rx.Filters.CustomFilter.ToString() -> string!
+override FFmpeg.Rx.Filters.FadeFilter.Equals(object? obj) -> bool
+override FFmpeg.Rx.Filters.FadeFilter.GetHashCode() -> int
+override FFmpeg.Rx.Filters.FadeFilter.ToString() -> string!
+override FFmpeg.Rx.Filters.HFlipFilter.Equals(object? obj) -> bool
+override FFmpeg.Rx.Filters.HFlipFilter.GetHashCode() -> int
+override FFmpeg.Rx.Filters.HFlipFilter.ToString() -> string!
+override FFmpeg.Rx.Filters.LoudNormFilter.Equals(object? obj) -> bool
+override FFmpeg.Rx.Filters.LoudNormFilter.GetHashCode() -> int
+override FFmpeg.Rx.Filters.LoudNormFilter.ToString() -> string!
+override FFmpeg.Rx.Filters.PadFilter.Equals(object? obj) -> bool
+override FFmpeg.Rx.Filters.PadFilter.GetHashCode() -> int
+override FFmpeg.Rx.Filters.PadFilter.ToString() -> string!
+override FFmpeg.Rx.Filters.ScaleDimensionFilter.Equals(object? obj) -> bool
+override FFmpeg.Rx.Filters.ScaleDimensionFilter.GetHashCode() -> int
+override FFmpeg.Rx.Filters.ScaleDimensionFilter.ToString() -> string!
+override FFmpeg.Rx.Filters.ScaleFilter.Equals(object? obj) -> bool
+override FFmpeg.Rx.Filters.ScaleFilter.GetHashCode() -> int
+override FFmpeg.Rx.Filters.ScaleFilter.ToString() -> string!
+override FFmpeg.Rx.Filters.SilenceDetectFilter.Equals(object? obj) -> bool
+override FFmpeg.Rx.Filters.SilenceDetectFilter.GetHashCode() -> int
+override FFmpeg.Rx.Filters.SilenceDetectFilter.ToString() -> string!
+override FFmpeg.Rx.Filters.TransposeFilter.Equals(object? obj) -> bool
+override FFmpeg.Rx.Filters.TransposeFilter.GetHashCode() -> int
+override FFmpeg.Rx.Filters.TransposeFilter.ToString() -> string!
+override FFmpeg.Rx.Filters.VFlipFilter.Equals(object? obj) -> bool
+override FFmpeg.Rx.Filters.VFlipFilter.GetHashCode() -> int
+override FFmpeg.Rx.Filters.VFlipFilter.ToString() -> string!
+override FFmpeg.Rx.Filters.VolumeExprFilter.Equals(object? obj) -> bool
+override FFmpeg.Rx.Filters.VolumeExprFilter.GetHashCode() -> int
+override FFmpeg.Rx.Filters.VolumeExprFilter.ToString() -> string!
+override FFmpeg.Rx.Filters.VolumeFilter.Equals(object? obj) -> bool
+override FFmpeg.Rx.Filters.VolumeFilter.GetHashCode() -> int
+override FFmpeg.Rx.Filters.VolumeFilter.ToString() -> string!
+override FFmpeg.Rx.Filters.YadifFilter.Equals(object? obj) -> bool
+override FFmpeg.Rx.Filters.YadifFilter.GetHashCode() -> int
+override FFmpeg.Rx.Filters.YadifFilter.ToString() -> string!
+override FFmpeg.Rx.Models.AudioEncode.<Clone>$() -> FFmpeg.Rx.Models.AudioEncode!
+override FFmpeg.Rx.Models.AudioEncode.Equals(object? obj) -> bool
+override FFmpeg.Rx.Models.AudioEncode.GetHashCode() -> int
+override FFmpeg.Rx.Models.AudioEncode.ToString() -> string!
+override FFmpeg.Rx.Models.AudioEncodingOptions.Equals(object? obj) -> bool
+override FFmpeg.Rx.Models.AudioEncodingOptions.GetHashCode() -> int
+override FFmpeg.Rx.Models.AudioEncodingOptions.ToString() -> string!
+override FFmpeg.Rx.Models.CodecConfig.Equals(object? obj) -> bool
+override FFmpeg.Rx.Models.CodecConfig.GetHashCode() -> int
+override FFmpeg.Rx.Models.CodecConfig.ToString() -> string!
+override FFmpeg.Rx.Models.ComplexFilterConfig.<Clone>$() -> FFmpeg.Rx.Models.ComplexFilterConfig!
+override FFmpeg.Rx.Models.ComplexFilterConfig.Equals(object? obj) -> bool
+override FFmpeg.Rx.Models.ComplexFilterConfig.GetHashCode() -> int
+override FFmpeg.Rx.Models.ComplexFilterConfig.ToString() -> string!
+override FFmpeg.Rx.Models.FfmpegResult.Equals(object? obj) -> bool
+override FFmpeg.Rx.Models.FfmpegResult.GetHashCode() -> int
+override FFmpeg.Rx.Models.FfmpegResult.ToString() -> string!
+override FFmpeg.Rx.Models.FileDestination.<Clone>$() -> FFmpeg.Rx.Models.FileDestination!
+override FFmpeg.Rx.Models.FileDestination.Equals(object? obj) -> bool
+override FFmpeg.Rx.Models.FileDestination.GetHashCode() -> int
+override FFmpeg.Rx.Models.FileDestination.ToString() -> string!
+override FFmpeg.Rx.Models.FileInputConfig.<Clone>$() -> FFmpeg.Rx.Models.FileInputConfig!
+override FFmpeg.Rx.Models.FileInputConfig.Equals(object? obj) -> bool
+override FFmpeg.Rx.Models.FileInputConfig.GetHashCode() -> int
+override FFmpeg.Rx.Models.FileInputConfig.ToString() -> string!
+override FFmpeg.Rx.Models.FilterConfig.Equals(object? obj) -> bool
+override FFmpeg.Rx.Models.FilterConfig.GetHashCode() -> int
+override FFmpeg.Rx.Models.FilterConfig.ToString() -> string!
+override FFmpeg.Rx.Models.InputConfig.Equals(object? obj) -> bool
+override FFmpeg.Rx.Models.InputConfig.GetHashCode() -> int
+override FFmpeg.Rx.Models.InputConfig.ToString() -> string!
+override FFmpeg.Rx.Models.InputOptionConfig.Equals(object? obj) -> bool
+override FFmpeg.Rx.Models.InputOptionConfig.GetHashCode() -> int
+override FFmpeg.Rx.Models.InputOptionConfig.ToString() -> string!
+override FFmpeg.Rx.Models.MetadataConfig.Equals(object? obj) -> bool
+override FFmpeg.Rx.Models.MetadataConfig.GetHashCode() -> int
+override FFmpeg.Rx.Models.MetadataConfig.ToString() -> string!
+override FFmpeg.Rx.Models.NullDestination.<Clone>$() -> FFmpeg.Rx.Models.NullDestination!
+override FFmpeg.Rx.Models.NullDestination.Equals(object? obj) -> bool
+override FFmpeg.Rx.Models.NullDestination.GetHashCode() -> int
+override FFmpeg.Rx.Models.NullDestination.ToString() -> string!
+override FFmpeg.Rx.Models.OutputConfig.Equals(object? obj) -> bool
+override FFmpeg.Rx.Models.OutputConfig.GetHashCode() -> int
+override FFmpeg.Rx.Models.OutputConfig.ToString() -> string!
+override FFmpeg.Rx.Models.OutputDestination.Equals(object? obj) -> bool
+override FFmpeg.Rx.Models.OutputDestination.GetHashCode() -> int
+override FFmpeg.Rx.Models.OutputDestination.ToString() -> string!
+override FFmpeg.Rx.Models.PipeDestination.<Clone>$() -> FFmpeg.Rx.Models.PipeDestination!
+override FFmpeg.Rx.Models.PipeDestination.Equals(object? obj) -> bool
+override FFmpeg.Rx.Models.PipeDestination.GetHashCode() -> int
+override FFmpeg.Rx.Models.PipeDestination.ToString() -> string!
+override FFmpeg.Rx.Models.PipeInputConfig.<Clone>$() -> FFmpeg.Rx.Models.PipeInputConfig!
+override FFmpeg.Rx.Models.PipeInputConfig.Equals(object? obj) -> bool
+override FFmpeg.Rx.Models.PipeInputConfig.GetHashCode() -> int
+override FFmpeg.Rx.Models.PipeInputConfig.ToString() -> string!
+override FFmpeg.Rx.Models.PipelineConfig.Equals(object? obj) -> bool
+override FFmpeg.Rx.Models.PipelineConfig.GetHashCode() -> int
+override FFmpeg.Rx.Models.PipelineConfig.ToString() -> string!
+override FFmpeg.Rx.Models.SimpleFilterConfig.<Clone>$() -> FFmpeg.Rx.Models.SimpleFilterConfig!
+override FFmpeg.Rx.Models.SimpleFilterConfig.Equals(object? obj) -> bool
+override FFmpeg.Rx.Models.SimpleFilterConfig.GetHashCode() -> int
+override FFmpeg.Rx.Models.SimpleFilterConfig.ToString() -> string!
+override FFmpeg.Rx.Models.StreamConfig.Equals(object? obj) -> bool
+override FFmpeg.Rx.Models.StreamConfig.GetHashCode() -> int
+override FFmpeg.Rx.Models.StreamConfig.ToString() -> string!
+override FFmpeg.Rx.Models.StreamCopy.<Clone>$() -> FFmpeg.Rx.Models.StreamCopy!
+override FFmpeg.Rx.Models.StreamCopy.Equals(object? obj) -> bool
+override FFmpeg.Rx.Models.StreamCopy.GetHashCode() -> int
+override FFmpeg.Rx.Models.StreamCopy.ToString() -> string!
+override FFmpeg.Rx.Models.SubtitleEncode.<Clone>$() -> FFmpeg.Rx.Models.SubtitleEncode!
+override FFmpeg.Rx.Models.SubtitleEncode.Equals(object? obj) -> bool
+override FFmpeg.Rx.Models.SubtitleEncode.GetHashCode() -> int
+override FFmpeg.Rx.Models.SubtitleEncode.ToString() -> string!
+override FFmpeg.Rx.Models.TeeOutput.Equals(object? obj) -> bool
+override FFmpeg.Rx.Models.TeeOutput.GetHashCode() -> int
+override FFmpeg.Rx.Models.TeeOutput.ToString() -> string!
+override FFmpeg.Rx.Models.TeeTarget.Equals(object? obj) -> bool
+override FFmpeg.Rx.Models.TeeTarget.GetHashCode() -> int
+override FFmpeg.Rx.Models.TeeTarget.ToString() -> string!
+override FFmpeg.Rx.Models.TimeRange.Equals(object? obj) -> bool
+override FFmpeg.Rx.Models.TimeRange.GetHashCode() -> int
+override FFmpeg.Rx.Models.TimeRange.ToString() -> string!
+override FFmpeg.Rx.Models.UrlInputConfig.<Clone>$() -> FFmpeg.Rx.Models.UrlInputConfig!
+override FFmpeg.Rx.Models.UrlInputConfig.Equals(object? obj) -> bool
+override FFmpeg.Rx.Models.UrlInputConfig.GetHashCode() -> int
+override FFmpeg.Rx.Models.UrlInputConfig.ToString() -> string!
+override FFmpeg.Rx.Models.VideoEncode.<Clone>$() -> FFmpeg.Rx.Models.VideoEncode!
+override FFmpeg.Rx.Models.VideoEncode.Equals(object? obj) -> bool
+override FFmpeg.Rx.Models.VideoEncode.GetHashCode() -> int
+override FFmpeg.Rx.Models.VideoEncode.ToString() -> string!
+override FFmpeg.Rx.Models.VideoEncodingOptions.Equals(object? obj) -> bool
+override FFmpeg.Rx.Models.VideoEncodingOptions.GetHashCode() -> int
+override FFmpeg.Rx.Models.VideoEncodingOptions.ToString() -> string!
+override FFmpeg.Rx.Probing.AudioStreamInfo.Equals(object? obj) -> bool
+override FFmpeg.Rx.Probing.AudioStreamInfo.GetHashCode() -> int
+override FFmpeg.Rx.Probing.AudioStreamInfo.ToString() -> string!
+override FFmpeg.Rx.Probing.ChapterInfo.Equals(object? obj) -> bool
+override FFmpeg.Rx.Probing.ChapterInfo.GetHashCode() -> int
+override FFmpeg.Rx.Probing.ChapterInfo.ToString() -> string!
+override FFmpeg.Rx.Probing.FfprobeOptions.Equals(object? obj) -> bool
+override FFmpeg.Rx.Probing.FfprobeOptions.GetHashCode() -> int
+override FFmpeg.Rx.Probing.FfprobeOptions.ToString() -> string!
+override FFmpeg.Rx.Probing.MediaInfo.Equals(object? obj) -> bool
+override FFmpeg.Rx.Probing.MediaInfo.GetHashCode() -> int
+override FFmpeg.Rx.Probing.MediaInfo.ToString() -> string!
+override FFmpeg.Rx.Probing.SubtitleStreamInfo.Equals(object? obj) -> bool
+override FFmpeg.Rx.Probing.SubtitleStreamInfo.GetHashCode() -> int
+override FFmpeg.Rx.Probing.SubtitleStreamInfo.ToString() -> string!
+override FFmpeg.Rx.Probing.VideoStreamInfo.Equals(object? obj) -> bool
+override FFmpeg.Rx.Probing.VideoStreamInfo.GetHashCode() -> int
+override FFmpeg.Rx.Probing.VideoStreamInfo.ToString() -> string!
+override sealed FFmpeg.Rx.Codecs.ConstantBitrate.Equals(FFmpeg.Rx.Codecs.QualityConfig? other) -> bool
+override sealed FFmpeg.Rx.Codecs.ConstantQuality.Equals(FFmpeg.Rx.Codecs.QualityConfig? other) -> bool
+override sealed FFmpeg.Rx.Events.CompletedEvent.Equals(FFmpeg.Rx.Events.FfmpegEvent? other) -> bool
+override sealed FFmpeg.Rx.Events.FailedEvent.Equals(FFmpeg.Rx.Events.FfmpegEvent? other) -> bool
+override sealed FFmpeg.Rx.Events.LogEvent.Equals(FFmpeg.Rx.Events.FfmpegEvent? other) -> bool
+override sealed FFmpeg.Rx.Events.PercentageProgressEvent.Equals(FFmpeg.Rx.Events.FfmpegEvent? other) -> bool
+override sealed FFmpeg.Rx.Events.ProgressEvent.Equals(FFmpeg.Rx.Events.FfmpegEvent? other) -> bool
+override sealed FFmpeg.Rx.Events.StartedEvent.Equals(FFmpeg.Rx.Events.FfmpegEvent? other) -> bool
+override sealed FFmpeg.Rx.FilterGraph.ChainNode.Equals(FFmpeg.Rx.FilterGraph.GraphNode? other) -> bool
+override sealed FFmpeg.Rx.FilterGraph.MergeNode.Equals(FFmpeg.Rx.FilterGraph.GraphNode? other) -> bool
+override sealed FFmpeg.Rx.FilterGraph.SplitNode.Equals(FFmpeg.Rx.FilterGraph.GraphNode? other) -> bool
+override sealed FFmpeg.Rx.Models.AudioEncode.Equals(FFmpeg.Rx.Models.CodecConfig? other) -> bool
+override sealed FFmpeg.Rx.Models.ComplexFilterConfig.Equals(FFmpeg.Rx.Models.FilterConfig? other) -> bool
+override sealed FFmpeg.Rx.Models.FileDestination.Equals(FFmpeg.Rx.Models.OutputDestination? other) -> bool
+override sealed FFmpeg.Rx.Models.FileInputConfig.Equals(FFmpeg.Rx.Models.InputConfig? other) -> bool
+override sealed FFmpeg.Rx.Models.NullDestination.Equals(FFmpeg.Rx.Models.OutputDestination? other) -> bool
+override sealed FFmpeg.Rx.Models.PipeDestination.Equals(FFmpeg.Rx.Models.OutputDestination? other) -> bool
+override sealed FFmpeg.Rx.Models.PipeInputConfig.Equals(FFmpeg.Rx.Models.InputConfig? other) -> bool
+override sealed FFmpeg.Rx.Models.SimpleFilterConfig.Equals(FFmpeg.Rx.Models.FilterConfig? other) -> bool
+override sealed FFmpeg.Rx.Models.StreamCopy.Equals(FFmpeg.Rx.Models.CodecConfig? other) -> bool
+override sealed FFmpeg.Rx.Models.SubtitleEncode.Equals(FFmpeg.Rx.Models.CodecConfig? other) -> bool
+override sealed FFmpeg.Rx.Models.UrlInputConfig.Equals(FFmpeg.Rx.Models.InputConfig? other) -> bool
+override sealed FFmpeg.Rx.Models.VideoEncode.Equals(FFmpeg.Rx.Models.CodecConfig? other) -> bool
+static FFmpeg.Rx.Codecs.AudioCodec.Aac.get -> FFmpeg.Rx.Codecs.AudioCodec
+static FFmpeg.Rx.Codecs.AudioCodec.Copy.get -> FFmpeg.Rx.Codecs.AudioCodec
+static FFmpeg.Rx.Codecs.AudioCodec.Custom(string! name) -> FFmpeg.Rx.Codecs.AudioCodec
+static FFmpeg.Rx.Codecs.AudioCodec.Flac.get -> FFmpeg.Rx.Codecs.AudioCodec
+static FFmpeg.Rx.Codecs.AudioCodec.Mp3.get -> FFmpeg.Rx.Codecs.AudioCodec
+static FFmpeg.Rx.Codecs.AudioCodec.operator !=(FFmpeg.Rx.Codecs.AudioCodec left, FFmpeg.Rx.Codecs.AudioCodec right) -> bool
+static FFmpeg.Rx.Codecs.AudioCodec.operator ==(FFmpeg.Rx.Codecs.AudioCodec left, FFmpeg.Rx.Codecs.AudioCodec right) -> bool
+static FFmpeg.Rx.Codecs.AudioCodec.Opus.get -> FFmpeg.Rx.Codecs.AudioCodec
+static FFmpeg.Rx.Codecs.AudioCodec.Pcm16Le.get -> FFmpeg.Rx.Codecs.AudioCodec
+static FFmpeg.Rx.Codecs.AudioCodec.Pcm24Le.get -> FFmpeg.Rx.Codecs.AudioCodec
+static FFmpeg.Rx.Codecs.AudioCodec.Vorbis.get -> FFmpeg.Rx.Codecs.AudioCodec
+static FFmpeg.Rx.Codecs.Bitrate.Kbps(int kilobits) -> FFmpeg.Rx.Codecs.Bitrate
+static FFmpeg.Rx.Codecs.Bitrate.Mbps(double megabits) -> FFmpeg.Rx.Codecs.Bitrate
+static FFmpeg.Rx.Codecs.Bitrate.Mbps(int megabits) -> FFmpeg.Rx.Codecs.Bitrate
+static FFmpeg.Rx.Codecs.Bitrate.operator !=(FFmpeg.Rx.Codecs.Bitrate left, FFmpeg.Rx.Codecs.Bitrate right) -> bool
+static FFmpeg.Rx.Codecs.Bitrate.operator ==(FFmpeg.Rx.Codecs.Bitrate left, FFmpeg.Rx.Codecs.Bitrate right) -> bool
+static FFmpeg.Rx.Codecs.ConstantBitrate.operator !=(FFmpeg.Rx.Codecs.ConstantBitrate? left, FFmpeg.Rx.Codecs.ConstantBitrate? right) -> bool
+static FFmpeg.Rx.Codecs.ConstantBitrate.operator ==(FFmpeg.Rx.Codecs.ConstantBitrate? left, FFmpeg.Rx.Codecs.ConstantBitrate? right) -> bool
+static FFmpeg.Rx.Codecs.ConstantQuality.operator !=(FFmpeg.Rx.Codecs.ConstantQuality? left, FFmpeg.Rx.Codecs.ConstantQuality? right) -> bool
+static FFmpeg.Rx.Codecs.ConstantQuality.operator ==(FFmpeg.Rx.Codecs.ConstantQuality? left, FFmpeg.Rx.Codecs.ConstantQuality? right) -> bool
+static FFmpeg.Rx.Codecs.ContainerFormat.Avi.get -> FFmpeg.Rx.Codecs.ContainerFormat
+static FFmpeg.Rx.Codecs.ContainerFormat.Custom(string! name) -> FFmpeg.Rx.Codecs.ContainerFormat
+static FFmpeg.Rx.Codecs.ContainerFormat.Flac.get -> FFmpeg.Rx.Codecs.ContainerFormat
+static FFmpeg.Rx.Codecs.ContainerFormat.Flv.get -> FFmpeg.Rx.Codecs.ContainerFormat
+static FFmpeg.Rx.Codecs.ContainerFormat.Mkv.get -> FFmpeg.Rx.Codecs.ContainerFormat
+static FFmpeg.Rx.Codecs.ContainerFormat.Mov.get -> FFmpeg.Rx.Codecs.ContainerFormat
+static FFmpeg.Rx.Codecs.ContainerFormat.Mp3.get -> FFmpeg.Rx.Codecs.ContainerFormat
+static FFmpeg.Rx.Codecs.ContainerFormat.Mp4.get -> FFmpeg.Rx.Codecs.ContainerFormat
+static FFmpeg.Rx.Codecs.ContainerFormat.Null.get -> FFmpeg.Rx.Codecs.ContainerFormat
+static FFmpeg.Rx.Codecs.ContainerFormat.Ogg.get -> FFmpeg.Rx.Codecs.ContainerFormat
+static FFmpeg.Rx.Codecs.ContainerFormat.operator !=(FFmpeg.Rx.Codecs.ContainerFormat left, FFmpeg.Rx.Codecs.ContainerFormat right) -> bool
+static FFmpeg.Rx.Codecs.ContainerFormat.operator ==(FFmpeg.Rx.Codecs.ContainerFormat left, FFmpeg.Rx.Codecs.ContainerFormat right) -> bool
+static FFmpeg.Rx.Codecs.ContainerFormat.Ts.get -> FFmpeg.Rx.Codecs.ContainerFormat
+static FFmpeg.Rx.Codecs.ContainerFormat.Wav.get -> FFmpeg.Rx.Codecs.ContainerFormat
+static FFmpeg.Rx.Codecs.ContainerFormat.WebM.get -> FFmpeg.Rx.Codecs.ContainerFormat
+static FFmpeg.Rx.Codecs.Framerate.Fps(double fps) -> FFmpeg.Rx.Codecs.Framerate
+static FFmpeg.Rx.Codecs.Framerate.Fps(int fps) -> FFmpeg.Rx.Codecs.Framerate
+static FFmpeg.Rx.Codecs.Framerate.Ntsc24.get -> FFmpeg.Rx.Codecs.Framerate
+static FFmpeg.Rx.Codecs.Framerate.Ntsc30.get -> FFmpeg.Rx.Codecs.Framerate
+static FFmpeg.Rx.Codecs.Framerate.Ntsc60.get -> FFmpeg.Rx.Codecs.Framerate
+static FFmpeg.Rx.Codecs.Framerate.operator !=(FFmpeg.Rx.Codecs.Framerate left, FFmpeg.Rx.Codecs.Framerate right) -> bool
+static FFmpeg.Rx.Codecs.Framerate.operator ==(FFmpeg.Rx.Codecs.Framerate left, FFmpeg.Rx.Codecs.Framerate right) -> bool
+static FFmpeg.Rx.Codecs.Framerate.Rational(int numerator, int denominator) -> FFmpeg.Rx.Codecs.Framerate
+static FFmpeg.Rx.Codecs.HWAccel.Auto.get -> FFmpeg.Rx.Codecs.HWAccel
+static FFmpeg.Rx.Codecs.HWAccel.Cuda.get -> FFmpeg.Rx.Codecs.HWAccel
+static FFmpeg.Rx.Codecs.HWAccel.Custom(string! name) -> FFmpeg.Rx.Codecs.HWAccel
+static FFmpeg.Rx.Codecs.HWAccel.D3d11va.get -> FFmpeg.Rx.Codecs.HWAccel
+static FFmpeg.Rx.Codecs.HWAccel.Dxva2.get -> FFmpeg.Rx.Codecs.HWAccel
+static FFmpeg.Rx.Codecs.HWAccel.operator !=(FFmpeg.Rx.Codecs.HWAccel left, FFmpeg.Rx.Codecs.HWAccel right) -> bool
+static FFmpeg.Rx.Codecs.HWAccel.operator ==(FFmpeg.Rx.Codecs.HWAccel left, FFmpeg.Rx.Codecs.HWAccel right) -> bool
+static FFmpeg.Rx.Codecs.HWAccel.Qsv.get -> FFmpeg.Rx.Codecs.HWAccel
+static FFmpeg.Rx.Codecs.HWAccel.Vaapi.get -> FFmpeg.Rx.Codecs.HWAccel
+static FFmpeg.Rx.Codecs.HWAccel.VideoToolbox.get -> FFmpeg.Rx.Codecs.HWAccel
+static FFmpeg.Rx.Codecs.PixelFormat.Custom(string! name) -> FFmpeg.Rx.Codecs.PixelFormat
+static FFmpeg.Rx.Codecs.PixelFormat.Nv12.get -> FFmpeg.Rx.Codecs.PixelFormat
+static FFmpeg.Rx.Codecs.PixelFormat.Nv21.get -> FFmpeg.Rx.Codecs.PixelFormat
+static FFmpeg.Rx.Codecs.PixelFormat.operator !=(FFmpeg.Rx.Codecs.PixelFormat left, FFmpeg.Rx.Codecs.PixelFormat right) -> bool
+static FFmpeg.Rx.Codecs.PixelFormat.operator ==(FFmpeg.Rx.Codecs.PixelFormat left, FFmpeg.Rx.Codecs.PixelFormat right) -> bool
+static FFmpeg.Rx.Codecs.PixelFormat.P010Le.get -> FFmpeg.Rx.Codecs.PixelFormat
+static FFmpeg.Rx.Codecs.PixelFormat.Rgb24.get -> FFmpeg.Rx.Codecs.PixelFormat
+static FFmpeg.Rx.Codecs.PixelFormat.Rgba.get -> FFmpeg.Rx.Codecs.PixelFormat
+static FFmpeg.Rx.Codecs.PixelFormat.Yuv420p.get -> FFmpeg.Rx.Codecs.PixelFormat
+static FFmpeg.Rx.Codecs.PixelFormat.Yuv422p.get -> FFmpeg.Rx.Codecs.PixelFormat
+static FFmpeg.Rx.Codecs.PixelFormat.Yuv444p.get -> FFmpeg.Rx.Codecs.PixelFormat
+static FFmpeg.Rx.Codecs.Preset.Custom(string! name) -> FFmpeg.Rx.Codecs.Preset
+static FFmpeg.Rx.Codecs.Preset.Fast.get -> FFmpeg.Rx.Codecs.Preset
+static FFmpeg.Rx.Codecs.Preset.Faster.get -> FFmpeg.Rx.Codecs.Preset
+static FFmpeg.Rx.Codecs.Preset.Medium.get -> FFmpeg.Rx.Codecs.Preset
+static FFmpeg.Rx.Codecs.Preset.operator !=(FFmpeg.Rx.Codecs.Preset left, FFmpeg.Rx.Codecs.Preset right) -> bool
+static FFmpeg.Rx.Codecs.Preset.operator ==(FFmpeg.Rx.Codecs.Preset left, FFmpeg.Rx.Codecs.Preset right) -> bool
+static FFmpeg.Rx.Codecs.Preset.Slow.get -> FFmpeg.Rx.Codecs.Preset
+static FFmpeg.Rx.Codecs.Preset.Slower.get -> FFmpeg.Rx.Codecs.Preset
+static FFmpeg.Rx.Codecs.Preset.SuperFast.get -> FFmpeg.Rx.Codecs.Preset
+static FFmpeg.Rx.Codecs.Preset.UltraFast.get -> FFmpeg.Rx.Codecs.Preset
+static FFmpeg.Rx.Codecs.Preset.VeryFast.get -> FFmpeg.Rx.Codecs.Preset
+static FFmpeg.Rx.Codecs.Preset.VerySlow.get -> FFmpeg.Rx.Codecs.Preset
+static FFmpeg.Rx.Codecs.Quality.Bitrate(FFmpeg.Rx.Codecs.Bitrate rate) -> FFmpeg.Rx.Codecs.QualityConfig!
+static FFmpeg.Rx.Codecs.Quality.Crf(int value) -> FFmpeg.Rx.Codecs.QualityConfig!
+static FFmpeg.Rx.Codecs.QualityConfig.operator !=(FFmpeg.Rx.Codecs.QualityConfig? left, FFmpeg.Rx.Codecs.QualityConfig? right) -> bool
+static FFmpeg.Rx.Codecs.QualityConfig.operator ==(FFmpeg.Rx.Codecs.QualityConfig? left, FFmpeg.Rx.Codecs.QualityConfig? right) -> bool
+static FFmpeg.Rx.Codecs.SubtitleCodec.Ass.get -> FFmpeg.Rx.Codecs.SubtitleCodec
+static FFmpeg.Rx.Codecs.SubtitleCodec.Copy.get -> FFmpeg.Rx.Codecs.SubtitleCodec
+static FFmpeg.Rx.Codecs.SubtitleCodec.Custom(string! name) -> FFmpeg.Rx.Codecs.SubtitleCodec
+static FFmpeg.Rx.Codecs.SubtitleCodec.MovText.get -> FFmpeg.Rx.Codecs.SubtitleCodec
+static FFmpeg.Rx.Codecs.SubtitleCodec.operator !=(FFmpeg.Rx.Codecs.SubtitleCodec left, FFmpeg.Rx.Codecs.SubtitleCodec right) -> bool
+static FFmpeg.Rx.Codecs.SubtitleCodec.operator ==(FFmpeg.Rx.Codecs.SubtitleCodec left, FFmpeg.Rx.Codecs.SubtitleCodec right) -> bool
+static FFmpeg.Rx.Codecs.SubtitleCodec.Srt.get -> FFmpeg.Rx.Codecs.SubtitleCodec
+static FFmpeg.Rx.Codecs.SubtitleCodec.WebVtt.get -> FFmpeg.Rx.Codecs.SubtitleCodec
+static FFmpeg.Rx.Codecs.Tune.Animation.get -> FFmpeg.Rx.Codecs.Tune
+static FFmpeg.Rx.Codecs.Tune.Custom(string! name) -> FFmpeg.Rx.Codecs.Tune
+static FFmpeg.Rx.Codecs.Tune.FastDecode.get -> FFmpeg.Rx.Codecs.Tune
+static FFmpeg.Rx.Codecs.Tune.Film.get -> FFmpeg.Rx.Codecs.Tune
+static FFmpeg.Rx.Codecs.Tune.Grain.get -> FFmpeg.Rx.Codecs.Tune
+static FFmpeg.Rx.Codecs.Tune.operator !=(FFmpeg.Rx.Codecs.Tune left, FFmpeg.Rx.Codecs.Tune right) -> bool
+static FFmpeg.Rx.Codecs.Tune.operator ==(FFmpeg.Rx.Codecs.Tune left, FFmpeg.Rx.Codecs.Tune right) -> bool
+static FFmpeg.Rx.Codecs.Tune.StillImage.get -> FFmpeg.Rx.Codecs.Tune
+static FFmpeg.Rx.Codecs.Tune.ZeroLatency.get -> FFmpeg.Rx.Codecs.Tune
+static FFmpeg.Rx.Codecs.VideoCodec.Av1.get -> FFmpeg.Rx.Codecs.VideoCodec
+static FFmpeg.Rx.Codecs.VideoCodec.Copy.get -> FFmpeg.Rx.Codecs.VideoCodec
+static FFmpeg.Rx.Codecs.VideoCodec.Custom(string! name) -> FFmpeg.Rx.Codecs.VideoCodec
+static FFmpeg.Rx.Codecs.VideoCodec.H264.get -> FFmpeg.Rx.Codecs.VideoCodec
+static FFmpeg.Rx.Codecs.VideoCodec.H264Amf.get -> FFmpeg.Rx.Codecs.VideoCodec
+static FFmpeg.Rx.Codecs.VideoCodec.H264Cuvid.get -> FFmpeg.Rx.Codecs.VideoCodec
+static FFmpeg.Rx.Codecs.VideoCodec.H264Nvenc.get -> FFmpeg.Rx.Codecs.VideoCodec
+static FFmpeg.Rx.Codecs.VideoCodec.H264Qsv.get -> FFmpeg.Rx.Codecs.VideoCodec
+static FFmpeg.Rx.Codecs.VideoCodec.H264VideoToolbox.get -> FFmpeg.Rx.Codecs.VideoCodec
+static FFmpeg.Rx.Codecs.VideoCodec.Hevc.get -> FFmpeg.Rx.Codecs.VideoCodec
+static FFmpeg.Rx.Codecs.VideoCodec.HevcAmf.get -> FFmpeg.Rx.Codecs.VideoCodec
+static FFmpeg.Rx.Codecs.VideoCodec.HevcNvenc.get -> FFmpeg.Rx.Codecs.VideoCodec
+static FFmpeg.Rx.Codecs.VideoCodec.HevcQsv.get -> FFmpeg.Rx.Codecs.VideoCodec
+static FFmpeg.Rx.Codecs.VideoCodec.HevcVideoToolbox.get -> FFmpeg.Rx.Codecs.VideoCodec
+static FFmpeg.Rx.Codecs.VideoCodec.operator !=(FFmpeg.Rx.Codecs.VideoCodec left, FFmpeg.Rx.Codecs.VideoCodec right) -> bool
+static FFmpeg.Rx.Codecs.VideoCodec.operator ==(FFmpeg.Rx.Codecs.VideoCodec left, FFmpeg.Rx.Codecs.VideoCodec right) -> bool
+static FFmpeg.Rx.Codecs.VideoCodec.SvtAv1.get -> FFmpeg.Rx.Codecs.VideoCodec
+static FFmpeg.Rx.Codecs.VideoCodec.Vp9.get -> FFmpeg.Rx.Codecs.VideoCodec
+static FFmpeg.Rx.Codecs.VideoProfile.Baseline.get -> FFmpeg.Rx.Codecs.VideoProfile
+static FFmpeg.Rx.Codecs.VideoProfile.Custom(string! name) -> FFmpeg.Rx.Codecs.VideoProfile
+static FFmpeg.Rx.Codecs.VideoProfile.High.get -> FFmpeg.Rx.Codecs.VideoProfile
+static FFmpeg.Rx.Codecs.VideoProfile.High10.get -> FFmpeg.Rx.Codecs.VideoProfile
+static FFmpeg.Rx.Codecs.VideoProfile.High422.get -> FFmpeg.Rx.Codecs.VideoProfile
+static FFmpeg.Rx.Codecs.VideoProfile.High444.get -> FFmpeg.Rx.Codecs.VideoProfile
+static FFmpeg.Rx.Codecs.VideoProfile.Main.get -> FFmpeg.Rx.Codecs.VideoProfile
+static FFmpeg.Rx.Codecs.VideoProfile.operator !=(FFmpeg.Rx.Codecs.VideoProfile left, FFmpeg.Rx.Codecs.VideoProfile right) -> bool
+static FFmpeg.Rx.Codecs.VideoProfile.operator ==(FFmpeg.Rx.Codecs.VideoProfile left, FFmpeg.Rx.Codecs.VideoProfile right) -> bool
+static FFmpeg.Rx.Events.CompletedEvent.operator !=(FFmpeg.Rx.Events.CompletedEvent? left, FFmpeg.Rx.Events.CompletedEvent? right) -> bool
+static FFmpeg.Rx.Events.CompletedEvent.operator ==(FFmpeg.Rx.Events.CompletedEvent? left, FFmpeg.Rx.Events.CompletedEvent? right) -> bool
+static FFmpeg.Rx.Events.FailedEvent.operator !=(FFmpeg.Rx.Events.FailedEvent? left, FFmpeg.Rx.Events.FailedEvent? right) -> bool
+static FFmpeg.Rx.Events.FailedEvent.operator ==(FFmpeg.Rx.Events.FailedEvent? left, FFmpeg.Rx.Events.FailedEvent? right) -> bool
+static FFmpeg.Rx.Events.FfmpegEvent.operator !=(FFmpeg.Rx.Events.FfmpegEvent? left, FFmpeg.Rx.Events.FfmpegEvent? right) -> bool
+static FFmpeg.Rx.Events.FfmpegEvent.operator ==(FFmpeg.Rx.Events.FfmpegEvent? left, FFmpeg.Rx.Events.FfmpegEvent? right) -> bool
+static FFmpeg.Rx.Events.LogEvent.operator !=(FFmpeg.Rx.Events.LogEvent? left, FFmpeg.Rx.Events.LogEvent? right) -> bool
+static FFmpeg.Rx.Events.LogEvent.operator ==(FFmpeg.Rx.Events.LogEvent? left, FFmpeg.Rx.Events.LogEvent? right) -> bool
+static FFmpeg.Rx.Events.PercentageProgressEvent.operator !=(FFmpeg.Rx.Events.PercentageProgressEvent? left, FFmpeg.Rx.Events.PercentageProgressEvent? right) -> bool
+static FFmpeg.Rx.Events.PercentageProgressEvent.operator ==(FFmpeg.Rx.Events.PercentageProgressEvent? left, FFmpeg.Rx.Events.PercentageProgressEvent? right) -> bool
+static FFmpeg.Rx.Events.ProgressEvent.operator !=(FFmpeg.Rx.Events.ProgressEvent? left, FFmpeg.Rx.Events.ProgressEvent? right) -> bool
+static FFmpeg.Rx.Events.ProgressEvent.operator ==(FFmpeg.Rx.Events.ProgressEvent? left, FFmpeg.Rx.Events.ProgressEvent? right) -> bool
+static FFmpeg.Rx.Events.StartedEvent.operator !=(FFmpeg.Rx.Events.StartedEvent? left, FFmpeg.Rx.Events.StartedEvent? right) -> bool
+static FFmpeg.Rx.Events.StartedEvent.operator ==(FFmpeg.Rx.Events.StartedEvent? left, FFmpeg.Rx.Events.StartedEvent? right) -> bool
+static FFmpeg.Rx.Ffmpeg.At(string! binaryPath) -> FFmpeg.Rx.Builder.PipelineBuilder!
+static FFmpeg.Rx.Ffmpeg.Concat(System.Collections.Generic.IEnumerable<string!>! inputPaths, string! outputPath, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<FFmpeg.Rx.Models.FfmpegResult!>!
+static FFmpeg.Rx.Ffmpeg.Input(string! filePath) -> FFmpeg.Rx.Builder.PipelineBuilder!
+static FFmpeg.Rx.Ffmpeg.Input(string! filePath, System.Action<FFmpeg.Rx.Builder.InputOptionsBuilder!>! configure) -> FFmpeg.Rx.Builder.PipelineBuilder!
+static FFmpeg.Rx.Ffmpeg.Input(System.IO.Stream! source, string! format) -> FFmpeg.Rx.Builder.PipelineBuilder!
+static FFmpeg.Rx.Ffmpeg.Input(System.IO.Stream! source, string! format, System.Action<FFmpeg.Rx.Builder.InputOptionsBuilder!>! configure) -> FFmpeg.Rx.Builder.PipelineBuilder!
+static FFmpeg.Rx.Ffmpeg.Input(System.Uri! url) -> FFmpeg.Rx.Builder.PipelineBuilder!
+static FFmpeg.Rx.Ffmpeg.Input(System.Uri! url, System.Action<FFmpeg.Rx.Builder.InputOptionsBuilder!>! configure) -> FFmpeg.Rx.Builder.PipelineBuilder!
+static FFmpeg.Rx.Ffmpeg.Probe(string! path, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<FFmpeg.Rx.Probing.MediaInfo!>!
+static FFmpeg.Rx.Ffmpeg.Snapshot(string! inputPath, System.TimeSpan time, string! outputPath, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<FFmpeg.Rx.Models.FfmpegResult!>!
+static FFmpeg.Rx.FfmpegOptions.Configure(FFmpeg.Rx.FfmpegOptions! options) -> void
+static FFmpeg.Rx.FfmpegOptions.Global.get -> FFmpeg.Rx.FfmpegOptions?
+static FFmpeg.Rx.FfmpegOptions.operator !=(FFmpeg.Rx.FfmpegOptions? left, FFmpeg.Rx.FfmpegOptions? right) -> bool
+static FFmpeg.Rx.FfmpegOptions.operator ==(FFmpeg.Rx.FfmpegOptions? left, FFmpeg.Rx.FfmpegOptions? right) -> bool
+static FFmpeg.Rx.FfmpegOptions.Reset() -> void
+static FFmpeg.Rx.FfmpegSession.Create(FFmpeg.Rx.Models.PipelineConfig! spec) -> FFmpeg.Rx.IFfmpegSession!
+static FFmpeg.Rx.FfmpegSessionExtensions.PercentageProgress(this FFmpeg.Rx.IFfmpegSession! session, System.TimeSpan totalDuration) -> R3.Observable<double>!
+static FFmpeg.Rx.Ffprobe.AnalyseAsync(string! path, FFmpeg.Rx.Probing.FfprobeOptions? options, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<FFmpeg.Rx.Probing.MediaInfo!>!
+static FFmpeg.Rx.Ffprobe.AnalyseAsync(string! path, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<FFmpeg.Rx.Probing.MediaInfo!>!
+static FFmpeg.Rx.Ffprobe.AnalyseAsync(System.Uri! url, FFmpeg.Rx.Probing.FfprobeOptions? options, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<FFmpeg.Rx.Probing.MediaInfo!>!
+static FFmpeg.Rx.Ffprobe.AnalyseAsync(System.Uri! url, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<FFmpeg.Rx.Probing.MediaInfo!>!
+static FFmpeg.Rx.FilterGraph.ChainNode.operator !=(FFmpeg.Rx.FilterGraph.ChainNode? left, FFmpeg.Rx.FilterGraph.ChainNode? right) -> bool
+static FFmpeg.Rx.FilterGraph.ChainNode.operator ==(FFmpeg.Rx.FilterGraph.ChainNode? left, FFmpeg.Rx.FilterGraph.ChainNode? right) -> bool
+static FFmpeg.Rx.FilterGraph.FilterGraph.Create() -> FFmpeg.Rx.FilterGraph.FilterGraphBuilder!
+static FFmpeg.Rx.FilterGraph.FilterGraph.operator !=(FFmpeg.Rx.FilterGraph.FilterGraph? left, FFmpeg.Rx.FilterGraph.FilterGraph? right) -> bool
+static FFmpeg.Rx.FilterGraph.FilterGraph.operator ==(FFmpeg.Rx.FilterGraph.FilterGraph? left, FFmpeg.Rx.FilterGraph.FilterGraph? right) -> bool
+static FFmpeg.Rx.FilterGraph.GraphInput.operator !=(FFmpeg.Rx.FilterGraph.GraphInput? left, FFmpeg.Rx.FilterGraph.GraphInput? right) -> bool
+static FFmpeg.Rx.FilterGraph.GraphInput.operator ==(FFmpeg.Rx.FilterGraph.GraphInput? left, FFmpeg.Rx.FilterGraph.GraphInput? right) -> bool
+static FFmpeg.Rx.FilterGraph.GraphNode.operator !=(FFmpeg.Rx.FilterGraph.GraphNode? left, FFmpeg.Rx.FilterGraph.GraphNode? right) -> bool
+static FFmpeg.Rx.FilterGraph.GraphNode.operator ==(FFmpeg.Rx.FilterGraph.GraphNode? left, FFmpeg.Rx.FilterGraph.GraphNode? right) -> bool
+static FFmpeg.Rx.FilterGraph.MergeNode.operator !=(FFmpeg.Rx.FilterGraph.MergeNode? left, FFmpeg.Rx.FilterGraph.MergeNode? right) -> bool
+static FFmpeg.Rx.FilterGraph.MergeNode.operator ==(FFmpeg.Rx.FilterGraph.MergeNode? left, FFmpeg.Rx.FilterGraph.MergeNode? right) -> bool
+static FFmpeg.Rx.FilterGraph.SplitNode.operator !=(FFmpeg.Rx.FilterGraph.SplitNode? left, FFmpeg.Rx.FilterGraph.SplitNode? right) -> bool
+static FFmpeg.Rx.FilterGraph.SplitNode.operator ==(FFmpeg.Rx.FilterGraph.SplitNode? left, FFmpeg.Rx.FilterGraph.SplitNode? right) -> bool
+static FFmpeg.Rx.Filters.AResampleFilter.operator !=(FFmpeg.Rx.Filters.AResampleFilter? left, FFmpeg.Rx.Filters.AResampleFilter? right) -> bool
+static FFmpeg.Rx.Filters.AResampleFilter.operator ==(FFmpeg.Rx.Filters.AResampleFilter? left, FFmpeg.Rx.Filters.AResampleFilter? right) -> bool
+static FFmpeg.Rx.Filters.CropExprFilter.operator !=(FFmpeg.Rx.Filters.CropExprFilter? left, FFmpeg.Rx.Filters.CropExprFilter? right) -> bool
+static FFmpeg.Rx.Filters.CropExprFilter.operator ==(FFmpeg.Rx.Filters.CropExprFilter? left, FFmpeg.Rx.Filters.CropExprFilter? right) -> bool
+static FFmpeg.Rx.Filters.CropFilter.operator !=(FFmpeg.Rx.Filters.CropFilter? left, FFmpeg.Rx.Filters.CropFilter? right) -> bool
+static FFmpeg.Rx.Filters.CropFilter.operator ==(FFmpeg.Rx.Filters.CropFilter? left, FFmpeg.Rx.Filters.CropFilter? right) -> bool
+static FFmpeg.Rx.Filters.CustomFilter.operator !=(FFmpeg.Rx.Filters.CustomFilter? left, FFmpeg.Rx.Filters.CustomFilter? right) -> bool
+static FFmpeg.Rx.Filters.CustomFilter.operator ==(FFmpeg.Rx.Filters.CustomFilter? left, FFmpeg.Rx.Filters.CustomFilter? right) -> bool
+static FFmpeg.Rx.Filters.FadeFilter.operator !=(FFmpeg.Rx.Filters.FadeFilter? left, FFmpeg.Rx.Filters.FadeFilter? right) -> bool
+static FFmpeg.Rx.Filters.FadeFilter.operator ==(FFmpeg.Rx.Filters.FadeFilter? left, FFmpeg.Rx.Filters.FadeFilter? right) -> bool
+static FFmpeg.Rx.Filters.HFlipFilter.operator !=(FFmpeg.Rx.Filters.HFlipFilter? left, FFmpeg.Rx.Filters.HFlipFilter? right) -> bool
+static FFmpeg.Rx.Filters.HFlipFilter.operator ==(FFmpeg.Rx.Filters.HFlipFilter? left, FFmpeg.Rx.Filters.HFlipFilter? right) -> bool
+static FFmpeg.Rx.Filters.LoudNormFilter.operator !=(FFmpeg.Rx.Filters.LoudNormFilter? left, FFmpeg.Rx.Filters.LoudNormFilter? right) -> bool
+static FFmpeg.Rx.Filters.LoudNormFilter.operator ==(FFmpeg.Rx.Filters.LoudNormFilter? left, FFmpeg.Rx.Filters.LoudNormFilter? right) -> bool
+static FFmpeg.Rx.Filters.PadFilter.operator !=(FFmpeg.Rx.Filters.PadFilter? left, FFmpeg.Rx.Filters.PadFilter? right) -> bool
+static FFmpeg.Rx.Filters.PadFilter.operator ==(FFmpeg.Rx.Filters.PadFilter? left, FFmpeg.Rx.Filters.PadFilter? right) -> bool
+static FFmpeg.Rx.Filters.ScaleDimensionFilter.operator !=(FFmpeg.Rx.Filters.ScaleDimensionFilter? left, FFmpeg.Rx.Filters.ScaleDimensionFilter? right) -> bool
+static FFmpeg.Rx.Filters.ScaleDimensionFilter.operator ==(FFmpeg.Rx.Filters.ScaleDimensionFilter? left, FFmpeg.Rx.Filters.ScaleDimensionFilter? right) -> bool
+static FFmpeg.Rx.Filters.ScaleFilter.operator !=(FFmpeg.Rx.Filters.ScaleFilter? left, FFmpeg.Rx.Filters.ScaleFilter? right) -> bool
+static FFmpeg.Rx.Filters.ScaleFilter.operator ==(FFmpeg.Rx.Filters.ScaleFilter? left, FFmpeg.Rx.Filters.ScaleFilter? right) -> bool
+static FFmpeg.Rx.Filters.SilenceDetectFilter.operator !=(FFmpeg.Rx.Filters.SilenceDetectFilter? left, FFmpeg.Rx.Filters.SilenceDetectFilter? right) -> bool
+static FFmpeg.Rx.Filters.SilenceDetectFilter.operator ==(FFmpeg.Rx.Filters.SilenceDetectFilter? left, FFmpeg.Rx.Filters.SilenceDetectFilter? right) -> bool
+static FFmpeg.Rx.Filters.TransposeFilter.operator !=(FFmpeg.Rx.Filters.TransposeFilter? left, FFmpeg.Rx.Filters.TransposeFilter? right) -> bool
+static FFmpeg.Rx.Filters.TransposeFilter.operator ==(FFmpeg.Rx.Filters.TransposeFilter? left, FFmpeg.Rx.Filters.TransposeFilter? right) -> bool
+static FFmpeg.Rx.Filters.VFlipFilter.operator !=(FFmpeg.Rx.Filters.VFlipFilter? left, FFmpeg.Rx.Filters.VFlipFilter? right) -> bool
+static FFmpeg.Rx.Filters.VFlipFilter.operator ==(FFmpeg.Rx.Filters.VFlipFilter? left, FFmpeg.Rx.Filters.VFlipFilter? right) -> bool
+static FFmpeg.Rx.Filters.VolumeExprFilter.operator !=(FFmpeg.Rx.Filters.VolumeExprFilter? left, FFmpeg.Rx.Filters.VolumeExprFilter? right) -> bool
+static FFmpeg.Rx.Filters.VolumeExprFilter.operator ==(FFmpeg.Rx.Filters.VolumeExprFilter? left, FFmpeg.Rx.Filters.VolumeExprFilter? right) -> bool
+static FFmpeg.Rx.Filters.VolumeFilter.operator !=(FFmpeg.Rx.Filters.VolumeFilter? left, FFmpeg.Rx.Filters.VolumeFilter? right) -> bool
+static FFmpeg.Rx.Filters.VolumeFilter.operator ==(FFmpeg.Rx.Filters.VolumeFilter? left, FFmpeg.Rx.Filters.VolumeFilter? right) -> bool
+static FFmpeg.Rx.Filters.YadifFilter.operator !=(FFmpeg.Rx.Filters.YadifFilter? left, FFmpeg.Rx.Filters.YadifFilter? right) -> bool
+static FFmpeg.Rx.Filters.YadifFilter.operator ==(FFmpeg.Rx.Filters.YadifFilter? left, FFmpeg.Rx.Filters.YadifFilter? right) -> bool
+static FFmpeg.Rx.Models.AudioEncode.operator !=(FFmpeg.Rx.Models.AudioEncode? left, FFmpeg.Rx.Models.AudioEncode? right) -> bool
+static FFmpeg.Rx.Models.AudioEncode.operator ==(FFmpeg.Rx.Models.AudioEncode? left, FFmpeg.Rx.Models.AudioEncode? right) -> bool
+static FFmpeg.Rx.Models.AudioEncodingOptions.operator !=(FFmpeg.Rx.Models.AudioEncodingOptions? left, FFmpeg.Rx.Models.AudioEncodingOptions? right) -> bool
+static FFmpeg.Rx.Models.AudioEncodingOptions.operator ==(FFmpeg.Rx.Models.AudioEncodingOptions? left, FFmpeg.Rx.Models.AudioEncodingOptions? right) -> bool
+static FFmpeg.Rx.Models.CodecConfig.operator !=(FFmpeg.Rx.Models.CodecConfig? left, FFmpeg.Rx.Models.CodecConfig? right) -> bool
+static FFmpeg.Rx.Models.CodecConfig.operator ==(FFmpeg.Rx.Models.CodecConfig? left, FFmpeg.Rx.Models.CodecConfig? right) -> bool
+static FFmpeg.Rx.Models.ComplexFilterConfig.operator !=(FFmpeg.Rx.Models.ComplexFilterConfig? left, FFmpeg.Rx.Models.ComplexFilterConfig? right) -> bool
+static FFmpeg.Rx.Models.ComplexFilterConfig.operator ==(FFmpeg.Rx.Models.ComplexFilterConfig? left, FFmpeg.Rx.Models.ComplexFilterConfig? right) -> bool
+static FFmpeg.Rx.Models.FfmpegResult.operator !=(FFmpeg.Rx.Models.FfmpegResult? left, FFmpeg.Rx.Models.FfmpegResult? right) -> bool
+static FFmpeg.Rx.Models.FfmpegResult.operator ==(FFmpeg.Rx.Models.FfmpegResult? left, FFmpeg.Rx.Models.FfmpegResult? right) -> bool
+static FFmpeg.Rx.Models.FileDestination.operator !=(FFmpeg.Rx.Models.FileDestination? left, FFmpeg.Rx.Models.FileDestination? right) -> bool
+static FFmpeg.Rx.Models.FileDestination.operator ==(FFmpeg.Rx.Models.FileDestination? left, FFmpeg.Rx.Models.FileDestination? right) -> bool
+static FFmpeg.Rx.Models.FileInputConfig.operator !=(FFmpeg.Rx.Models.FileInputConfig? left, FFmpeg.Rx.Models.FileInputConfig? right) -> bool
+static FFmpeg.Rx.Models.FileInputConfig.operator ==(FFmpeg.Rx.Models.FileInputConfig? left, FFmpeg.Rx.Models.FileInputConfig? right) -> bool
+static FFmpeg.Rx.Models.FilterConfig.operator !=(FFmpeg.Rx.Models.FilterConfig? left, FFmpeg.Rx.Models.FilterConfig? right) -> bool
+static FFmpeg.Rx.Models.FilterConfig.operator ==(FFmpeg.Rx.Models.FilterConfig? left, FFmpeg.Rx.Models.FilterConfig? right) -> bool
+static FFmpeg.Rx.Models.InputConfig.operator !=(FFmpeg.Rx.Models.InputConfig? left, FFmpeg.Rx.Models.InputConfig? right) -> bool
+static FFmpeg.Rx.Models.InputConfig.operator ==(FFmpeg.Rx.Models.InputConfig? left, FFmpeg.Rx.Models.InputConfig? right) -> bool
+static FFmpeg.Rx.Models.InputOptionConfig.operator !=(FFmpeg.Rx.Models.InputOptionConfig? left, FFmpeg.Rx.Models.InputOptionConfig? right) -> bool
+static FFmpeg.Rx.Models.InputOptionConfig.operator ==(FFmpeg.Rx.Models.InputOptionConfig? left, FFmpeg.Rx.Models.InputOptionConfig? right) -> bool
+static FFmpeg.Rx.Models.MetadataConfig.operator !=(FFmpeg.Rx.Models.MetadataConfig? left, FFmpeg.Rx.Models.MetadataConfig? right) -> bool
+static FFmpeg.Rx.Models.MetadataConfig.operator ==(FFmpeg.Rx.Models.MetadataConfig? left, FFmpeg.Rx.Models.MetadataConfig? right) -> bool
+static FFmpeg.Rx.Models.NullDestination.Instance.get -> FFmpeg.Rx.Models.NullDestination!
+static FFmpeg.Rx.Models.NullDestination.operator !=(FFmpeg.Rx.Models.NullDestination? left, FFmpeg.Rx.Models.NullDestination? right) -> bool
+static FFmpeg.Rx.Models.NullDestination.operator ==(FFmpeg.Rx.Models.NullDestination? left, FFmpeg.Rx.Models.NullDestination? right) -> bool
+static FFmpeg.Rx.Models.OutputConfig.operator !=(FFmpeg.Rx.Models.OutputConfig? left, FFmpeg.Rx.Models.OutputConfig? right) -> bool
+static FFmpeg.Rx.Models.OutputConfig.operator ==(FFmpeg.Rx.Models.OutputConfig? left, FFmpeg.Rx.Models.OutputConfig? right) -> bool
+static FFmpeg.Rx.Models.OutputDestination.operator !=(FFmpeg.Rx.Models.OutputDestination? left, FFmpeg.Rx.Models.OutputDestination? right) -> bool
+static FFmpeg.Rx.Models.OutputDestination.operator ==(FFmpeg.Rx.Models.OutputDestination? left, FFmpeg.Rx.Models.OutputDestination? right) -> bool
+static FFmpeg.Rx.Models.PipeDestination.operator !=(FFmpeg.Rx.Models.PipeDestination? left, FFmpeg.Rx.Models.PipeDestination? right) -> bool
+static FFmpeg.Rx.Models.PipeDestination.operator ==(FFmpeg.Rx.Models.PipeDestination? left, FFmpeg.Rx.Models.PipeDestination? right) -> bool
+static FFmpeg.Rx.Models.PipeInputConfig.operator !=(FFmpeg.Rx.Models.PipeInputConfig? left, FFmpeg.Rx.Models.PipeInputConfig? right) -> bool
+static FFmpeg.Rx.Models.PipeInputConfig.operator ==(FFmpeg.Rx.Models.PipeInputConfig? left, FFmpeg.Rx.Models.PipeInputConfig? right) -> bool
+static FFmpeg.Rx.Models.PipelineConfig.operator !=(FFmpeg.Rx.Models.PipelineConfig? left, FFmpeg.Rx.Models.PipelineConfig? right) -> bool
+static FFmpeg.Rx.Models.PipelineConfig.operator ==(FFmpeg.Rx.Models.PipelineConfig? left, FFmpeg.Rx.Models.PipelineConfig? right) -> bool
+static FFmpeg.Rx.Models.SimpleFilterConfig.operator !=(FFmpeg.Rx.Models.SimpleFilterConfig? left, FFmpeg.Rx.Models.SimpleFilterConfig? right) -> bool
+static FFmpeg.Rx.Models.SimpleFilterConfig.operator ==(FFmpeg.Rx.Models.SimpleFilterConfig? left, FFmpeg.Rx.Models.SimpleFilterConfig? right) -> bool
+static FFmpeg.Rx.Models.StreamConfig.operator !=(FFmpeg.Rx.Models.StreamConfig? left, FFmpeg.Rx.Models.StreamConfig? right) -> bool
+static FFmpeg.Rx.Models.StreamConfig.operator ==(FFmpeg.Rx.Models.StreamConfig? left, FFmpeg.Rx.Models.StreamConfig? right) -> bool
+static FFmpeg.Rx.Models.StreamCopy.operator !=(FFmpeg.Rx.Models.StreamCopy? left, FFmpeg.Rx.Models.StreamCopy? right) -> bool
+static FFmpeg.Rx.Models.StreamCopy.operator ==(FFmpeg.Rx.Models.StreamCopy? left, FFmpeg.Rx.Models.StreamCopy? right) -> bool
+static FFmpeg.Rx.Models.SubtitleEncode.operator !=(FFmpeg.Rx.Models.SubtitleEncode? left, FFmpeg.Rx.Models.SubtitleEncode? right) -> bool
+static FFmpeg.Rx.Models.SubtitleEncode.operator ==(FFmpeg.Rx.Models.SubtitleEncode? left, FFmpeg.Rx.Models.SubtitleEncode? right) -> bool
+static FFmpeg.Rx.Models.TeeOutput.operator !=(FFmpeg.Rx.Models.TeeOutput? left, FFmpeg.Rx.Models.TeeOutput? right) -> bool
+static FFmpeg.Rx.Models.TeeOutput.operator ==(FFmpeg.Rx.Models.TeeOutput? left, FFmpeg.Rx.Models.TeeOutput? right) -> bool
+static FFmpeg.Rx.Models.TeeTarget.operator !=(FFmpeg.Rx.Models.TeeTarget? left, FFmpeg.Rx.Models.TeeTarget? right) -> bool
+static FFmpeg.Rx.Models.TeeTarget.operator ==(FFmpeg.Rx.Models.TeeTarget? left, FFmpeg.Rx.Models.TeeTarget? right) -> bool
+static FFmpeg.Rx.Models.TimeRange.operator !=(FFmpeg.Rx.Models.TimeRange? left, FFmpeg.Rx.Models.TimeRange? right) -> bool
+static FFmpeg.Rx.Models.TimeRange.operator ==(FFmpeg.Rx.Models.TimeRange? left, FFmpeg.Rx.Models.TimeRange? right) -> bool
+static FFmpeg.Rx.Models.UrlInputConfig.operator !=(FFmpeg.Rx.Models.UrlInputConfig? left, FFmpeg.Rx.Models.UrlInputConfig? right) -> bool
+static FFmpeg.Rx.Models.UrlInputConfig.operator ==(FFmpeg.Rx.Models.UrlInputConfig? left, FFmpeg.Rx.Models.UrlInputConfig? right) -> bool
+static FFmpeg.Rx.Models.VideoEncode.operator !=(FFmpeg.Rx.Models.VideoEncode? left, FFmpeg.Rx.Models.VideoEncode? right) -> bool
+static FFmpeg.Rx.Models.VideoEncode.operator ==(FFmpeg.Rx.Models.VideoEncode? left, FFmpeg.Rx.Models.VideoEncode? right) -> bool
+static FFmpeg.Rx.Models.VideoEncodingOptions.operator !=(FFmpeg.Rx.Models.VideoEncodingOptions? left, FFmpeg.Rx.Models.VideoEncodingOptions? right) -> bool
+static FFmpeg.Rx.Models.VideoEncodingOptions.operator ==(FFmpeg.Rx.Models.VideoEncodingOptions? left, FFmpeg.Rx.Models.VideoEncodingOptions? right) -> bool
+static FFmpeg.Rx.Probing.AudioStreamInfo.operator !=(FFmpeg.Rx.Probing.AudioStreamInfo? left, FFmpeg.Rx.Probing.AudioStreamInfo? right) -> bool
+static FFmpeg.Rx.Probing.AudioStreamInfo.operator ==(FFmpeg.Rx.Probing.AudioStreamInfo? left, FFmpeg.Rx.Probing.AudioStreamInfo? right) -> bool
+static FFmpeg.Rx.Probing.ChapterInfo.operator !=(FFmpeg.Rx.Probing.ChapterInfo? left, FFmpeg.Rx.Probing.ChapterInfo? right) -> bool
+static FFmpeg.Rx.Probing.ChapterInfo.operator ==(FFmpeg.Rx.Probing.ChapterInfo? left, FFmpeg.Rx.Probing.ChapterInfo? right) -> bool
+static FFmpeg.Rx.Probing.FfprobeOptions.operator !=(FFmpeg.Rx.Probing.FfprobeOptions? left, FFmpeg.Rx.Probing.FfprobeOptions? right) -> bool
+static FFmpeg.Rx.Probing.FfprobeOptions.operator ==(FFmpeg.Rx.Probing.FfprobeOptions? left, FFmpeg.Rx.Probing.FfprobeOptions? right) -> bool
+static FFmpeg.Rx.Probing.MediaInfo.operator !=(FFmpeg.Rx.Probing.MediaInfo? left, FFmpeg.Rx.Probing.MediaInfo? right) -> bool
+static FFmpeg.Rx.Probing.MediaInfo.operator ==(FFmpeg.Rx.Probing.MediaInfo? left, FFmpeg.Rx.Probing.MediaInfo? right) -> bool
+static FFmpeg.Rx.Probing.SubtitleStreamInfo.operator !=(FFmpeg.Rx.Probing.SubtitleStreamInfo? left, FFmpeg.Rx.Probing.SubtitleStreamInfo? right) -> bool
+static FFmpeg.Rx.Probing.SubtitleStreamInfo.operator ==(FFmpeg.Rx.Probing.SubtitleStreamInfo? left, FFmpeg.Rx.Probing.SubtitleStreamInfo? right) -> bool
+static FFmpeg.Rx.Probing.VideoStreamInfo.operator !=(FFmpeg.Rx.Probing.VideoStreamInfo? left, FFmpeg.Rx.Probing.VideoStreamInfo? right) -> bool
+static FFmpeg.Rx.Probing.VideoStreamInfo.operator ==(FFmpeg.Rx.Probing.VideoStreamInfo? left, FFmpeg.Rx.Probing.VideoStreamInfo? right) -> bool
+static FFmpeg.Rx.ProgressExtensions.AsPercentage(this FFmpeg.Rx.Events.ProgressEvent! progress, System.TimeSpan totalDuration) -> double
+static FFmpeg.Rx.ProgressExtensions.WithPercentage(this R3.Observable<FFmpeg.Rx.Events.ProgressEvent!>! source, System.TimeSpan totalDuration) -> R3.Observable<FFmpeg.Rx.Events.PercentageProgressEvent!>!
+virtual FFmpeg.Rx.Codecs.QualityConfig.EqualityContract.get -> System.Type!
+virtual FFmpeg.Rx.Codecs.QualityConfig.Equals(FFmpeg.Rx.Codecs.QualityConfig? other) -> bool
+virtual FFmpeg.Rx.Codecs.QualityConfig.PrintMembers(System.Text.StringBuilder! builder) -> bool
+virtual FFmpeg.Rx.Events.FfmpegEvent.EqualityContract.get -> System.Type!
+virtual FFmpeg.Rx.Events.FfmpegEvent.Equals(FFmpeg.Rx.Events.FfmpegEvent? other) -> bool
+virtual FFmpeg.Rx.Events.FfmpegEvent.PrintMembers(System.Text.StringBuilder! builder) -> bool
+virtual FFmpeg.Rx.FilterGraph.GraphNode.EqualityContract.get -> System.Type!
+virtual FFmpeg.Rx.FilterGraph.GraphNode.Equals(FFmpeg.Rx.FilterGraph.GraphNode? other) -> bool
+virtual FFmpeg.Rx.FilterGraph.GraphNode.PrintMembers(System.Text.StringBuilder! builder) -> bool
+virtual FFmpeg.Rx.Models.CodecConfig.EqualityContract.get -> System.Type!
+virtual FFmpeg.Rx.Models.CodecConfig.Equals(FFmpeg.Rx.Models.CodecConfig? other) -> bool
+virtual FFmpeg.Rx.Models.CodecConfig.PrintMembers(System.Text.StringBuilder! builder) -> bool
+virtual FFmpeg.Rx.Models.FilterConfig.EqualityContract.get -> System.Type!
+virtual FFmpeg.Rx.Models.FilterConfig.Equals(FFmpeg.Rx.Models.FilterConfig? other) -> bool
+virtual FFmpeg.Rx.Models.FilterConfig.PrintMembers(System.Text.StringBuilder! builder) -> bool
+virtual FFmpeg.Rx.Models.InputConfig.EqualityContract.get -> System.Type!
+virtual FFmpeg.Rx.Models.InputConfig.Equals(FFmpeg.Rx.Models.InputConfig? other) -> bool
+virtual FFmpeg.Rx.Models.InputConfig.PrintMembers(System.Text.StringBuilder! builder) -> bool
+virtual FFmpeg.Rx.Models.OutputDestination.EqualityContract.get -> System.Type!
+virtual FFmpeg.Rx.Models.OutputDestination.Equals(FFmpeg.Rx.Models.OutputDestination? other) -> bool
+virtual FFmpeg.Rx.Models.OutputDestination.PrintMembers(System.Text.StringBuilder! builder) -> bool
+~override FFmpeg.Rx.Codecs.AudioCodec.Equals(object obj) -> bool
+~override FFmpeg.Rx.Codecs.Bitrate.Equals(object obj) -> bool
+~override FFmpeg.Rx.Codecs.ContainerFormat.Equals(object obj) -> bool
+~override FFmpeg.Rx.Codecs.Framerate.Equals(object obj) -> bool
+~override FFmpeg.Rx.Codecs.HWAccel.Equals(object obj) -> bool
+~override FFmpeg.Rx.Codecs.PixelFormat.Equals(object obj) -> bool
+~override FFmpeg.Rx.Codecs.Preset.Equals(object obj) -> bool
+~override FFmpeg.Rx.Codecs.SubtitleCodec.Equals(object obj) -> bool
+~override FFmpeg.Rx.Codecs.Tune.Equals(object obj) -> bool
+~override FFmpeg.Rx.Codecs.VideoCodec.Equals(object obj) -> bool
+~override FFmpeg.Rx.Codecs.VideoProfile.Equals(object obj) -> bool

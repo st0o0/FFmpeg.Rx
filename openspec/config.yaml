@@ -14,6 +14,8 @@ context: |
   Conventions: Allman braces, sealed by default, var when type apparent, no XML docs, dotnet format enforced, warnings are errors.
   Tests: xUnit v3 via dotnet run (not dotnet test), no vacuous assertions, inline timeouts on async tests, assert typed values.
 
+  Conventions: all C# follows Anvil (https://anvil.st0o0.net). The `## Hard rules` section in AGENTS.md is binding for every artifact and every task. Look pages up with the snotra MCP tools (`search_docs`, `read_page`) instead of guessing.
+
 rules:
   proposal:
     - Keep proposals under 500 words
@@ -21,6 +23,7 @@ rules:
   design:
     - Document alternatives considered for each decision
     - Include code examples for key design decisions
+    - "List the Anvil pages that apply to this change and state how the design follows them; any deviation needs a stated reason."
   specs:
     - Each requirement must have at least one scenario
     - Scenarios use WHEN/THEN format
@@ -28,3 +31,5 @@ rules:
     - Each task should be completable in under 2 hours
     - Group related tasks by architectural layer
     - Mark dependencies between groups explicitly
+    - "Each implementation chunk starts with reading the Anvil pages for the areas it touches (snotra `read_page`)."
+    - "The validation section includes `dotnet format --verify-no-changes` and the test command from AGENTS.md; no task may modify `.editorconfig` or suppress warnings."

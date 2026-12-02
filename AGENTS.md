@@ -2,6 +2,33 @@
 
 Reactive FFmpeg process wrapper using R3 Observables. Type-safe, composable, testable.
 
+## Conventions reference
+
+Anvil (https://anvil.st0o0.net) is binding for all C# in this repository. It is a requirement, not background reading.
+
+- Index of pages: https://anvil.st0o0.net/llms.txt (full text: https://anvil.st0o0.net/llms-full.txt)
+- Look conventions and library docs up with the `snotra` MCP tools (`search_docs`, `read_page`, `list_pages`) before fetching URLs; the sources are listed in `.snotra.json`.
+- Read the matching Anvil page before writing or changing code in an area. If the `anvil` Claude Code plugin is installed it hands the page over on the first edit per topic; otherwise read it yourself.
+- When delegating C# work to a subagent, state in the prompt that Anvil is binding.
+
+Below are FFmpeg.Rx-specific extensions and overrides. When a rule here conflicts with Anvil, this file wins.
+
+## Hard rules
+
+These rules are binding and repeat the most-violated parts of Anvil. They are not the whole of Anvil: read the matching page (snotra `read_page`) before working in an area.
+
+### Always
+
+- Every new enum starts with `Unknown = 0`; every member of a persistence enum has an explicit `int` value that is never changed, reused or reordered.
+- Convert between enum types only with an exhaustive `switch` expression whose `_ => throw new ArgumentOutOfRangeException(...)` arm covers `Unknown`; never `(Target)(int)source`.
+- Never use `string` for a value from a known finite set and never call `.ToString()` on an enum in a response.
+- Never modify `.editorconfig` (no custom style or naming rules, no severity changes), add `<NoWarn>` or `#pragma warning disable`; fix the code. The build stays at 0 warnings; run `dotnet format` after editing `.cs` files.
+- Add and remove packages only with `dotnet add package` / `dotnet remove package`, never by editing `.csproj` or `Directory.Packages.props` by hand.
+- No `async void`, `.Result` or `.Wait()`; pass a `CancellationToken` through wherever the signature allows one; inject `TimeProvider`, never read `DateTime.Now` / `DateTime.UtcNow`.
+- Tests assert the exact value (never only "not null" or "did not throw"), never use `Thread.Sleep` / `Task.Delay`, and pass `TestContext.Current.CancellationToken`.
+
+Details: `/csharp/coding-standards/`, `/csharp/async-patterns/`, `/csharp/type-design/`, `/csharp/enum-conventions/`, `/testing/philosophy/`, `/testing/assertions/`, `/getting-started/project-scaffolding/`.
+
 ## Solution structure
 
 ```
@@ -87,9 +114,9 @@ Build → Run → Done. No reuse. `FfmpegSession` enforces single-use via `Inter
 
 ## C# conventions
 
+Base rules: see Anvil C# Conventions. Additional FFmpeg.Rx rules:
+
 - Allman braces, 4-space indent
-- `sealed` by default on classes
-- `var` when type is apparent, `_field` for private fields
 - No XML docs, no `this.` qualifier
 - Enums start with `Unknown = 0`
 - `dotnet format` enforced, warnings are errors
@@ -97,13 +124,22 @@ Build → Run → Done. No reuse. `FfmpegSession` enforces single-use via `Inter
 
 ## Test conventions
 
-- xUnit v3 on Microsoft.Testing.Platform — run with `dotnet run`, not `dotnet test`
-- **No vacuous assertions**: `Assert.NotNull(session)` as the only assertion is banned — assert concrete behavior
+Base assertion and test philosophy rules (incl. no vacuous assertions): see Anvil Testing conventions.
+FFmpeg.Rx-specific patterns:
+
+- xUnit v3 on Microsoft.Testing.Platform — run the whole solution with `dotnet test --solution FFmpeg.Rx.slnx` from `src/`, a single project with `dotnet run --project <path>`
 - **Inline timeouts on async tests**: every `[Fact]` that awaits must have a `CancellationToken` timeout
 - **Assert typed values**: test that records contain the right typed data, not that strings look right
 - Layer 1 tests: construct records, assert property values
 - Layer 2 tests: run builder, assert produced record matches expected
 - Layer 3 tests: pass known records to serializer, assert CLI string output
+
+## Public API
+
+- The public API of `src/FFmpeg.Rx` is pinned by `Microsoft.CodeAnalysis.PublicApiAnalyzers` (`PublicAPI.Shipped.txt` / `PublicAPI.Unshipped.txt` next to the csproj); an unrecorded or missing public member fails the build (RS0016 / RS0017).
+- A new public member goes into `PublicAPI.Unshipped.txt` (IDE code fix or `dotnet format analyzers src/FFmpeg.Rx/FFmpeg.Rx.csproj --diagnostics RS0016`). A NEW overload with optional parameters next to an existing one triggers RS0026.
+- Removing or changing a shipped member is a breaking change: it needs a `*REMOVED*` entry in `PublicAPI.Unshipped.txt` and a `feat!`/`fix!` commit.
+- At release the unshipped entries move to `PublicAPI.Shipped.txt`.
 
 ## Build & test
 
