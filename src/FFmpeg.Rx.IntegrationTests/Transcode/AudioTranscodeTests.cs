@@ -25,7 +25,7 @@ public sealed class AudioTranscodeTests : FfmpegTestBase
 
         Assert.True(result.Success, result.Error);
         FfmpegAssert.OutputExists(output);
-        await FfmpegAssert.HasAudioStream(output, "aac");
+        await FfmpegAssert.HasAudioStream(output, "aac", TestContext.Current.CancellationToken);
     }
 
     [Fact(Timeout = 30000)]
@@ -46,6 +46,6 @@ public sealed class AudioTranscodeTests : FfmpegTestBase
 
         Assert.True(result.Success, result.Error);
         FfmpegAssert.OutputExists(output);
-        await FfmpegAssert.HasDurationApprox(output, TimeSpan.FromSeconds(3));
+        await FfmpegAssert.HasDurationApprox(output, TimeSpan.FromSeconds(3), TestContext.Current.CancellationToken);
     }
 }

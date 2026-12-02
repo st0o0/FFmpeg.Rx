@@ -17,7 +17,7 @@ public sealed class BasicTranscodeTests : FfmpegTestBase
                 new FileDestination(output),
                 Streams: [
                     new StreamConfig(0, 0, StreamType.Video,
-                        new VideoEncode(VideoCodec.H264, new VideoEncodingOptions(Quality: Quality.Crf(28)))),
+                        new VideoEncode(VideoCodec.H264, new VideoEncodingOptions(Quality: Quality.Crf(28), Preset: Preset.UltraFast))),
                     new StreamConfig(0, 0, StreamType.Audio,
                         new AudioEncode(AudioCodec.Aac, new AudioEncodingOptions(Bitrate: Bitrate.Kbps(64))))
                 ])]));
@@ -26,9 +26,9 @@ public sealed class BasicTranscodeTests : FfmpegTestBase
 
         Assert.True(result.Success, result.Error);
         FfmpegAssert.OutputExists(output);
-        await FfmpegAssert.HasVideoStream(output, "h264");
-        await FfmpegAssert.HasAudioStream(output, "aac");
-        await FfmpegAssert.HasDurationApprox(output, TimeSpan.FromSeconds(5));
+        await FfmpegAssert.HasVideoStream(output, "h264", TestContext.Current.CancellationToken);
+        await FfmpegAssert.HasAudioStream(output, "aac", TestContext.Current.CancellationToken);
+        await FfmpegAssert.HasDurationApprox(output, TimeSpan.FromSeconds(5), TestContext.Current.CancellationToken);
     }
 
     [Fact(Timeout = 30000)]
@@ -49,8 +49,8 @@ public sealed class BasicTranscodeTests : FfmpegTestBase
 
         Assert.True(result.Success, result.Error);
         FfmpegAssert.OutputExists(output);
-        await FfmpegAssert.HasVideoStream(output, "h264");
-        await FfmpegAssert.HasAudioStream(output, "aac");
+        await FfmpegAssert.HasVideoStream(output, "h264", TestContext.Current.CancellationToken);
+        await FfmpegAssert.HasAudioStream(output, "aac", TestContext.Current.CancellationToken);
     }
 
     [Fact(Timeout = 30000)]
@@ -72,5 +72,8 @@ public sealed class BasicTranscodeTests : FfmpegTestBase
 
         Assert.True(result.Success, result.Error);
         FfmpegAssert.OutputExists(output);
+        await FfmpegAssert.HasFormatName(output, "mpegts", TestContext.Current.CancellationToken);
+        await FfmpegAssert.HasVideoStream(output, "h264", TestContext.Current.CancellationToken);
+        await FfmpegAssert.HasAudioStream(output, "aac", TestContext.Current.CancellationToken);
     }
 }

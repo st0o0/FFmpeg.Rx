@@ -55,10 +55,7 @@ public sealed class ProgressEventTests : FfmpegTestBase
         var result = await session.RunAsync(TestContext.Current.CancellationToken);
 
         Assert.True(result.Success, result.Error);
-        if (progressEvents.Count > 0)
-        {
-            var last = progressEvents[^1];
-            Assert.True(last.BytesWritten > 0, "Last progress should have bytes written > 0");
-        }
+        Assert.NotEmpty(progressEvents);
+        Assert.True(progressEvents[^1].BytesWritten > 0, "Last progress should have bytes written > 0");
     }
 }

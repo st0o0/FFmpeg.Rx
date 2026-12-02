@@ -1,5 +1,7 @@
 using FFmpeg.Rx.Codecs;
+using FFmpeg.Rx.Events;
 using FFmpeg.Rx.IntegrationTests.Internal;
+using R3;
 
 namespace FFmpeg.Rx.IntegrationTests.Advanced;
 
@@ -22,8 +24,8 @@ public sealed class FluentApiIntegrationTests : FfmpegTestBase
 
         Assert.True(result.Success, result.Error);
         FfmpegAssert.OutputExists(output);
-        await FfmpegAssert.HasVideoStream(output, "h264");
-        await FfmpegAssert.HasAudioStream(output, "aac");
+        await FfmpegAssert.HasVideoStream(output, "h264", TestContext.Current.CancellationToken);
+        await FfmpegAssert.HasAudioStream(output, "aac", TestContext.Current.CancellationToken);
     }
 
     [Fact(Timeout = 30000)]
@@ -48,8 +50,8 @@ public sealed class FluentApiIntegrationTests : FfmpegTestBase
 
         Assert.True(result.Success, result.Error);
         FfmpegAssert.OutputExists(output);
-        await FfmpegAssert.HasVideoStream(output, "h264");
-        await FfmpegAssert.HasAudioStream(output, "aac");
+        await FfmpegAssert.HasVideoStream(output, "h264", TestContext.Current.CancellationToken);
+        await FfmpegAssert.HasAudioStream(output, "aac", TestContext.Current.CancellationToken);
     }
 
     [Fact(Timeout = 30000)]
@@ -67,7 +69,7 @@ public sealed class FluentApiIntegrationTests : FfmpegTestBase
 
         Assert.True(result.Success, result.Error);
         FfmpegAssert.OutputExists(output);
-        await FfmpegAssert.HasDurationApprox(output, TimeSpan.FromSeconds(2), 0.5);
+        await FfmpegAssert.HasDurationApprox(output, TimeSpan.FromSeconds(2), TestContext.Current.CancellationToken, 0.5);
     }
 
     [Fact(Timeout = 30000)]
@@ -85,18 +87,29 @@ public sealed class FluentApiIntegrationTests : FfmpegTestBase
 
         Assert.True(result.Success, result.Error);
         FfmpegAssert.OutputExists(output);
+        await FfmpegAssert.HasFormatTag(output, "title", "Test", TestContext.Current.CancellationToken);
+        await FfmpegAssert.HasFormatTag(output, "artist", "FFmpeg.Rx", TestContext.Current.CancellationToken);
     }
 
     [Fact(Timeout = 30000)]
     public async Task Fluent_null_output()
     {
+        var events = new List<FfmpegEvent>();
+
         await using var session = Ffmpeg.Input(TestAsset("video_h264_aac_5s.mp4"))
             .OutputNull(o => o
                 .Stream(0, 0, StreamType.Video, s => s.Copy()));
 
+        session.Events.Subscribe(events.Add);
+
         var result = await session.RunAsync(TestContext.Current.CancellationToken);
 
         Assert.True(result.Success, result.Error);
+        Assert.Equal(0, result.ExitCode);
+        Assert.Null(result.Error);
+        Assert.IsType<StartedEvent>(events[0]);
+        Assert.IsType<CompletedEvent>(events[^1]);
+        Assert.DoesNotContain(events, e => e is FailedEvent);
     }
 
     [Fact(Timeout = 30000)]
@@ -116,7 +129,7 @@ public sealed class FluentApiIntegrationTests : FfmpegTestBase
 
         Assert.True(result.Success, result.Error);
         FfmpegAssert.OutputExists(output);
-        await FfmpegAssert.HasResolution(output, 160, 120);
+        await FfmpegAssert.HasResolution(output, 160, 120, TestContext.Current.CancellationToken);
     }
 
     [Fact(Timeout = 30000)]
@@ -134,5 +147,8 @@ public sealed class FluentApiIntegrationTests : FfmpegTestBase
 
         Assert.True(result.Success, result.Error);
         FfmpegAssert.OutputExists(output);
+        await FfmpegAssert.HasFormatName(output, "mpegts", TestContext.Current.CancellationToken);
+        await FfmpegAssert.HasVideoStream(output, "h264", TestContext.Current.CancellationToken);
+        await FfmpegAssert.HasAudioStream(output, "aac", TestContext.Current.CancellationToken);
     }
 }

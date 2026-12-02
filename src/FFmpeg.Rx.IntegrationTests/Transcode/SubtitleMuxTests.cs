@@ -26,6 +26,6 @@ public sealed class SubtitleMuxTests : FfmpegTestBase
 
         Assert.True(result.Success, result.Error);
         FfmpegAssert.OutputExists(output);
-        await FfmpegAssert.HasSubtitleStream(output);
+        await FfmpegAssert.HasSubtitleStream(output, TestContext.Current.CancellationToken);
     }
 }

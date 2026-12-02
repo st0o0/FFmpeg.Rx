@@ -1,3 +1,4 @@
+using FFmpeg.Rx.Builder;
 using FFmpeg.Rx.Codecs;
 using FFmpeg.Rx.Internal;
 using FFmpeg.Rx.Models;
@@ -311,5 +312,73 @@ public sealed class ArgumentSerializerTests
 
         var args = ArgumentSerializer.Serialize(spec);
         Assert.DoesNotContain("-bsf:", args);
+    }
+
+    [Fact]
+    public void Stream_metadata_and_disposition_use_per_type_output_index()
+    {
+        var spec = new PipelineConfig(
+            [new FileInputConfig("input.mkv"), new FileInputConfig("subs.srt")],
+            [new OutputConfig(new FileDestination("out.mkv"),
+                Streams: [
+                    new StreamConfig(0, 0, StreamType.Video, new StreamCopy(),
+                        Metadata: [new("title", "Main")]),
+                    new StreamConfig(0, 0, StreamType.Audio, new StreamCopy(),
+                        Metadata: [new("language", "eng")], Disposition: "default"),
+                    new StreamConfig(0, 1, StreamType.Audio, new StreamCopy(),
+                        Metadata: [new("language", "deu")], Disposition: "0"),
+                    new StreamConfig(1, null, StreamType.Subtitle, new SubtitleEncode(SubtitleCodec.Srt),
+                        Metadata: [new("language", "deu")], Disposition: "0")])]);
+
+        var args = ArgumentSerializer.Serialize(spec);
+
+        Assert.Contains("-metadata:s:v:0 title=\"Main\" ", args);
+        Assert.Contains("-metadata:s:a:0 language=\"eng\" -disposition:a:0 default ", args);
+        Assert.Contains("-metadata:s:a:1 language=\"deu\" -disposition:a:1 0 ", args);
+        Assert.Contains("-metadata:s:s:0 language=\"deu\" -disposition:s:0 0 ", args);
+    }
+
+    [Fact]
+    public void Stream_metadata_precedes_output_destination()
+    {
+        var spec = new PipelineConfig(
+            [new FileInputConfig("input.mp4")],
+            [new OutputConfig(new FileDestination("out.mkv"),
+                Streams: [
+                    new StreamConfig(0, 0, StreamType.Video, new StreamCopy()),
+                    new StreamConfig(0, 0, StreamType.Audio, new StreamCopy(),
+                        Metadata: [new("language", "eng")])])]);
+
+        var args = ArgumentSerializer.Serialize(spec);
+
+        Assert.EndsWith("-c:v copy -c:a copy -metadata:s:a:0 language=\"eng\" -y \"out.mkv\" ", args);
+    }
+
+    [Fact]
+    public void No_stream_metadata_or_disposition_when_not_requested()
+    {
+        var spec = new PipelineConfig(
+            [new FileInputConfig("input.mp4")],
+            [new OutputConfig(new FileDestination("out.mp4"),
+                Streams: [new StreamConfig(0, 0, StreamType.Audio, new StreamCopy())])]);
+
+        var args = ArgumentSerializer.Serialize(spec);
+
+        Assert.DoesNotContain("-metadata:s", args);
+        Assert.DoesNotContain("-disposition:", args);
+    }
+
+    [Fact]
+    public void Stream_builder_metadata_and_disposition_reach_arguments()
+    {
+        var stream = new StreamBuilder(1, null, StreamType.Subtitle);
+        stream.Encode(SubtitleCodec.Srt).Metadata("language", "deu").Metadata("title", "Deutsch").Disposition("default");
+        var spec = new PipelineConfig(
+            [new FileInputConfig("input.mp4"), new FileInputConfig("subs.srt")],
+            [new OutputConfig(new FileDestination("out.mkv"), Streams: [stream.Build()])]);
+
+        var args = ArgumentSerializer.Serialize(spec);
+
+        Assert.Contains("-metadata:s:s:0 language=\"deu\" -metadata:s:s:0 title=\"Deutsch\" -disposition:s:0 default ", args);
     }
 }

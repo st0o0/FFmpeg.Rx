@@ -24,14 +24,10 @@ public sealed class CancellationTests : FfmpegTestBase
 
         cts.CancelAfter(TimeSpan.FromMilliseconds(500));
 
-        try
-        {
-            var result = await session.RunAsync(cts.Token);
-            Assert.False(result.Success);
-        }
-        catch (OperationCanceledException)
-        {
-            // Expected — cancellation propagated from ReadLineAsync
-        }
+        var result = await session.RunAsync(cts.Token);
+
+        Assert.False(result.Success);
+        Assert.Equal(-1, result.ExitCode);
+        Assert.Equal("Cancelled", result.Error);
     }
 }

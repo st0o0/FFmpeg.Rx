@@ -14,6 +14,6 @@ public sealed class ConcatTests : FfmpegTestBase
 
         Assert.True(result.Success, result.Error);
         FfmpegAssert.OutputExists(output);
-        await FfmpegAssert.HasDurationApprox(output, TimeSpan.FromSeconds(10), 1.0);
+        await FfmpegAssert.HasDurationApprox(output, TimeSpan.FromSeconds(10), TestContext.Current.CancellationToken, 1.0);
     }
 }

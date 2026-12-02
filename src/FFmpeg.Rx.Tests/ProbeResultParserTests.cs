@@ -145,9 +145,9 @@ public sealed class ProbeResultParserTests
     }
 
     [Fact]
-    public void Missing_file_throws_FileNotFoundException()
+    public async Task Missing_file_throws_FileNotFoundException()
     {
-        Assert.Throws<FileNotFoundException>(() =>
-            Ffprobe.AnalyseAsync("nonexistent_file_that_does_not_exist.mp4", TestContext.Current.CancellationToken).GetAwaiter().GetResult());
+        await Assert.ThrowsAsync<FileNotFoundException>(() =>
+            Ffprobe.AnalyseAsync("nonexistent_file_that_does_not_exist.mp4", TestContext.Current.CancellationToken));
     }
 }

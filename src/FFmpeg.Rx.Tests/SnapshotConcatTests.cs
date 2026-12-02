@@ -38,9 +38,9 @@ public sealed class SnapshotConcatTests
     }
 
     [Fact]
-    public void Probe_shortcut_exists()
+    public async Task Probe_shortcut_throws_FileNotFoundException_for_missing_file()
     {
-        var method = typeof(Ffmpeg).GetMethod("Probe", [typeof(string), typeof(CancellationToken)]);
-        Assert.NotNull(method);
+        await Assert.ThrowsAsync<FileNotFoundException>(() =>
+            Ffmpeg.Probe("nonexistent_file_that_does_not_exist.mp4", TestContext.Current.CancellationToken));
     }
 }

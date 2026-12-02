@@ -16,7 +16,7 @@ public sealed class HWAccelIntegrationTests : FfmpegTestBase
             [new OutputConfig(
                 new FileDestination(output),
                 Streams: [new StreamConfig(0, 0, StreamType.Video,
-                    new VideoEncode(VideoCodec.Hevc, new VideoEncodingOptions()))])]));
+                    new VideoEncode(VideoCodec.Hevc, new VideoEncodingOptions(Preset: Preset.UltraFast)))])]));
 
         var result = await session.RunAsync(TestContext.Current.CancellationToken);
 
@@ -46,6 +46,9 @@ public sealed class HWAccelIntegrationTests : FfmpegTestBase
         {
             Assert.Skip($"NVENC encoding failed (no GPU hardware): {result.Error}");
         }
+
+        FfmpegAssert.OutputExists(output);
+        await FfmpegAssert.HasVideoStream(output, "h264", TestContext.Current.CancellationToken);
     }
 
     private static async Task SkipIfEncoderUnavailable(string encoderName)

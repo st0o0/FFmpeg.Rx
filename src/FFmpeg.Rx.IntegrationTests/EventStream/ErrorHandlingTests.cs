@@ -17,7 +17,9 @@ public sealed class ErrorHandlingTests : FfmpegTestBase
         var result = await session.RunAsync(TestContext.Current.CancellationToken);
 
         Assert.False(result.Success);
-        Assert.NotNull(result.Error);
+        Assert.NotEqual(0, result.ExitCode);
+        Assert.False(string.IsNullOrWhiteSpace(result.Error));
+        Assert.False(File.Exists(output));
     }
 
     [Fact(Timeout = 30000)]
@@ -32,5 +34,8 @@ public sealed class ErrorHandlingTests : FfmpegTestBase
         var result = await session.RunAsync(TestContext.Current.CancellationToken);
 
         Assert.False(result.Success);
+        Assert.NotEqual(0, result.ExitCode);
+        Assert.False(string.IsNullOrWhiteSpace(result.Error));
+        Assert.False(File.Exists(output));
     }
 }

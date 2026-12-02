@@ -27,6 +27,6 @@ public sealed class CropFilterTests : FfmpegTestBase
         var result = await session.RunAsync(TestContext.Current.CancellationToken);
 
         Assert.True(result.Success, result.Error);
-        await FfmpegAssert.HasResolution(output, 200, 200);
+        await FfmpegAssert.HasResolution(output, 200, 200, TestContext.Current.CancellationToken);
     }
 }

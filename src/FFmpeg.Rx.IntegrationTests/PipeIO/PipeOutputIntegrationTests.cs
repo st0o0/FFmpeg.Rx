@@ -19,6 +19,7 @@ public sealed class PipeOutputIntegrationTests : FfmpegTestBase
         var result = await session.RunAsync(TestContext.Current.CancellationToken);
 
         Assert.True(result.Success, result.Error);
-        Assert.True(outputStream.Length > 0, "Output stream should have data");
+        Assert.Equal(0, outputStream.Length % 2);
+        Assert.InRange(outputStream.Length, 2 * 44100 * 2, 4 * 44100 * 2);
     }
 }

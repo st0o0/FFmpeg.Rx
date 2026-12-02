@@ -27,6 +27,6 @@ public sealed class ScaleFilterTests : FfmpegTestBase
         var result = await session.RunAsync(TestContext.Current.CancellationToken);
 
         Assert.True(result.Success, result.Error);
-        await FfmpegAssert.HasResolution(output, 160, 120);
+        await FfmpegAssert.HasResolution(output, 160, 120, TestContext.Current.CancellationToken);
     }
 }

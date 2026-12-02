@@ -1,4 +1,3 @@
-using System.Diagnostics;
 using FFmpeg.Rx.Events;
 using FFmpeg.Rx.Models;
 using R3;
@@ -7,82 +6,73 @@ namespace FFmpeg.Rx.Tests;
 
 public sealed class FfmpegSessionIntegrationTests
 {
-    private static bool FfmpegAvailable()
-    {
-        try
-        {
-            using var p = Process.Start(new ProcessStartInfo("ffmpeg", "-version")
-            {
-                UseShellExecute = false,
-                RedirectStandardOutput = true,
-                RedirectStandardError = true,
-                CreateNoWindow = true
-            });
-            p?.WaitForExit(5000);
-            return p?.ExitCode == 0;
-        }
-        catch
-        {
-            return false;
-        }
-    }
+    private const string MissingBinary = "nonexistent-ffmpeg-binary-12345";
 
     [Fact]
-    public async Task Session_emits_started_and_terminal_event()
+    public async Task Missing_binary_produces_failed_result()
     {
-        if (!FfmpegAvailable())
-        {
-            Assert.Skip("ffmpeg not found on PATH");
-        }
-
         var events = new List<FfmpegEvent>();
 
         await using var session = FfmpegSession.Create(new PipelineConfig(
-            [new UrlInputConfig(new Uri("https://example.com/nonexistent.mp4"))],
-            [new OutputConfig(
-                new FileDestination("out.mkv"),
-                Streams: [new StreamConfig(0, 0, StreamType.Video, new StreamCopy())])]));
+            [new UrlInputConfig(new Uri("https://example.com/v.mp4"))],
+            [new OutputConfig(new FileDestination("out.mkv"))],
+            BinaryPath: MissingBinary));
 
         session.Events.Subscribe(events.Add);
 
         var result = await session.RunAsync(TestContext.Current.CancellationToken);
 
-        Assert.NotEmpty(events);
-        Assert.IsType<StartedEvent>(events[0]);
-        Assert.True(events[^1] is CompletedEvent or FailedEvent);
-        Assert.Equal(events[^1] is CompletedEvent, result.Success);
+        Assert.False(result.Success);
+        Assert.Equal(1, result.ExitCode);
+        Assert.StartsWith("Failed to start FFmpeg", result.Error, StringComparison.Ordinal);
+        var failed = Assert.IsType<FailedEvent>(Assert.Single(events));
+        Assert.Equal(1, failed.ExitCode);
     }
 
     [Fact]
-    public async Task Double_run_throws()
+    public async Task Probe_failure_for_missing_input_does_not_abort_run()
     {
-        if (!FfmpegAvailable())
-        {
-            Assert.Skip("ffmpeg not found on PATH");
-        }
+        var events = new List<FfmpegEvent>();
+        var missingInput = Path.Combine(Path.GetTempPath(), $"ffmpeg_rx_missing_{Guid.NewGuid():N}.mp4");
 
         await using var session = FfmpegSession.Create(new PipelineConfig(
-            [new UrlInputConfig(new Uri("https://example.com/v.mp4"))],
-            [new OutputConfig(new FileDestination("out.mkv"))]));
-
-        _ = await session.RunAsync(TestContext.Current.CancellationToken);
-
-        await Assert.ThrowsAsync<InvalidOperationException>(
-            () => session.RunAsync(TestContext.Current.CancellationToken));
-    }
-
-    [Fact]
-    public async Task Missing_binary_produces_failed_result()
-    {
-        await using var session = FfmpegSession.Create(new PipelineConfig(
-            [new UrlInputConfig(new Uri("https://example.com/v.mp4"))],
+            [new FileInputConfig(missingInput)],
             [new OutputConfig(new FileDestination("out.mkv"))],
-            BinaryPath: "nonexistent-ffmpeg-binary-12345"));
+            BinaryPath: MissingBinary));
+
+        session.Events.Subscribe(events.Add);
 
         var result = await session.RunAsync(TestContext.Current.CancellationToken);
 
         Assert.False(result.Success);
-        Assert.Contains("Failed to start FFmpeg", result.Error);
+        Assert.Equal(1, result.ExitCode);
+        Assert.StartsWith("Failed to start FFmpeg", result.Error, StringComparison.Ordinal);
+        var failed = Assert.IsType<FailedEvent>(Assert.Single(events));
+        Assert.Equal(1, failed.ExitCode);
+    }
+
+    [Fact]
+    public async Task Cancelled_token_yields_cancelled_result_and_failed_event()
+    {
+        var events = new List<FfmpegEvent>();
+        using var cts = new CancellationTokenSource();
+        await cts.CancelAsync();
+
+        await using var session = FfmpegSession.Create(new PipelineConfig(
+            [new FileInputConfig(typeof(FfmpegSessionIntegrationTests).Assembly.Location)],
+            [new OutputConfig(new FileDestination("out.mkv"))],
+            BinaryPath: MissingBinary));
+
+        session.Events.Subscribe(events.Add);
+
+        var result = await session.RunAsync(cts.Token);
+
+        Assert.False(result.Success);
+        Assert.Equal(-1, result.ExitCode);
+        Assert.Equal("Cancelled", result.Error);
+        var failed = Assert.IsType<FailedEvent>(Assert.Single(events));
+        Assert.Equal(-1, failed.ExitCode);
+        Assert.Equal("Cancelled", failed.Error);
     }
 
     [Fact]

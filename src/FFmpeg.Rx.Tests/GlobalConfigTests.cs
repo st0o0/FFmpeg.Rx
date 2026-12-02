@@ -13,7 +13,7 @@ public sealed class GlobalConfigTests : IDisposable
     public void Default_binary_is_ffmpeg()
     {
         var binary = FfmpegOptions.ResolveFfmpegBinary(null);
-        Assert.NotNull(binary);
+        Assert.Equal("ffmpeg", Path.GetFileNameWithoutExtension(binary));
     }
 
     [Fact]
