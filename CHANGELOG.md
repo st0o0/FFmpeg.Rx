@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.2](https://github.com/st0o0/FFmpeg.Rx/compare/v0.1.1...v0.1.2) (2026-12-03)
+
+
+### Bug Fixes
+
+* **ci:** remove obsolete trivy-config input from security workflow ([ec1b69d](https://github.com/st0o0/FFmpeg.Rx/commit/ec1b69d5064fed4a7f65f415b290390da59d773b))
+* serialize per-stream metadata and disposition and narrow the ffprobe catch ([19bd8a2](https://github.com/st0o0/FFmpeg.Rx/commit/19bd8a2a6d4fbfe04601f99466a41d97be9a8576))
+
 ## [0.1.1](https://github.com/st0o0/FFmpeg.Rx/compare/v0.1.0...v0.1.1) (2026-11-09)
 
 
