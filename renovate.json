@@ -2,14 +2,5 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "local>st0o0/renovate-config:dotnet"
-  ],
-  "packageRules": [
-    {
-      "description": "Minimum-version ranges ([x,)) in Directory.Packages.props are deliberate floors for consumers -- never raise them automatically",
-      "matchManagers": ["nuget"],
-      "matchFileNames": ["src/Directory.Packages.props"],
-      "matchCurrentValue": "/^\\[/",
-      "enabled": false
-    }
   ]
 }
