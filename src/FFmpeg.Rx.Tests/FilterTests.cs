@@ -37,6 +37,29 @@ public sealed class FilterTests
         Assert.Equal("fade=t=out:st=10.000:d=2.000", f.Render());
     }
 
+    [Theory]
+    [InlineData(TransposeMode.CounterClockFlip, "transpose=0")]
+    [InlineData(TransposeMode.Clock, "transpose=1")]
+    [InlineData(TransposeMode.CounterClock, "transpose=2")]
+    [InlineData(TransposeMode.ClockFlip, "transpose=3")]
+    public void Transpose_renders_ffmpeg_value(TransposeMode mode, string expected) =>
+        Assert.Equal(expected, new TransposeFilter(mode).Render());
+
+    [Fact]
+    public void Transpose_unknown_is_rejected() =>
+        Assert.Throws<ArgumentOutOfRangeException>(() => new TransposeFilter(TransposeMode.Unknown).Render());
+
+    [Fact]
+    public void Scale_dimension_unknown_is_rejected() =>
+        Assert.Throws<ArgumentOutOfRangeException>(() => new ScaleDimensionFilter(720, ScaleDimension.Unknown).Render());
+
+    [Fact]
+    public void Fade_unknown_is_rejected() =>
+        Assert.Throws<ArgumentOutOfRangeException>(() => new FadeFilter(FadeType.Unknown, 0, 30).Render());
+
+    [Fact]
+    public void Fade_out_frames() => Assert.Equal("fade=t=out:s=5:n=10", new FadeFilter(FadeType.Out, 5, 10).Render());
+
     [Fact]
     public void Pad_renders() => Assert.Equal("pad=1920:1080:-1:-1:black", new PadFilter(1920, 1080, -1, -1, "black").Render());
 

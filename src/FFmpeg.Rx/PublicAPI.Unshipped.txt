@@ -1,1 +1,20 @@
 #nullable enable
+*REMOVED*FFmpeg.Rx.Filters.FadeType.In = 0 -> FFmpeg.Rx.Filters.FadeType
+*REMOVED*FFmpeg.Rx.Filters.FadeType.Out = 1 -> FFmpeg.Rx.Filters.FadeType
+*REMOVED*FFmpeg.Rx.Filters.ScaleDimension.Height = 1 -> FFmpeg.Rx.Filters.ScaleDimension
+*REMOVED*FFmpeg.Rx.Filters.ScaleDimension.Width = 0 -> FFmpeg.Rx.Filters.ScaleDimension
+*REMOVED*FFmpeg.Rx.Filters.TransposeMode.Clock = 1 -> FFmpeg.Rx.Filters.TransposeMode
+*REMOVED*FFmpeg.Rx.Filters.TransposeMode.ClockFlip = 3 -> FFmpeg.Rx.Filters.TransposeMode
+*REMOVED*FFmpeg.Rx.Filters.TransposeMode.CounterClock = 2 -> FFmpeg.Rx.Filters.TransposeMode
+*REMOVED*FFmpeg.Rx.Filters.TransposeMode.CounterClockFlip = 0 -> FFmpeg.Rx.Filters.TransposeMode
+FFmpeg.Rx.Filters.FadeType.Unknown = 0 -> FFmpeg.Rx.Filters.FadeType
+FFmpeg.Rx.Filters.FadeType.In = 1 -> FFmpeg.Rx.Filters.FadeType
+FFmpeg.Rx.Filters.FadeType.Out = 2 -> FFmpeg.Rx.Filters.FadeType
+FFmpeg.Rx.Filters.ScaleDimension.Unknown = 0 -> FFmpeg.Rx.Filters.ScaleDimension
+FFmpeg.Rx.Filters.ScaleDimension.Width = 1 -> FFmpeg.Rx.Filters.ScaleDimension
+FFmpeg.Rx.Filters.ScaleDimension.Height = 2 -> FFmpeg.Rx.Filters.ScaleDimension
+FFmpeg.Rx.Filters.TransposeMode.Unknown = 0 -> FFmpeg.Rx.Filters.TransposeMode
+FFmpeg.Rx.Filters.TransposeMode.CounterClockFlip = 1 -> FFmpeg.Rx.Filters.TransposeMode
+FFmpeg.Rx.Filters.TransposeMode.Clock = 2 -> FFmpeg.Rx.Filters.TransposeMode
+FFmpeg.Rx.Filters.TransposeMode.CounterClock = 3 -> FFmpeg.Rx.Filters.TransposeMode
+FFmpeg.Rx.Filters.TransposeMode.ClockFlip = 4 -> FFmpeg.Rx.Filters.TransposeMode

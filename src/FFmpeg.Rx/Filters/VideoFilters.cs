@@ -11,16 +11,20 @@ public sealed record ScaleDimensionFilter(int Value, ScaleDimension Dimension) :
 {
     public string Render()
     {
-        return Dimension == ScaleDimension.Width
-            ? $"scale={Value}:-2"
-            : $"scale=-2:{Value}";
+        return Dimension switch
+        {
+            ScaleDimension.Width => $"scale={Value}:-2",
+            ScaleDimension.Height => $"scale=-2:{Value}",
+            _ => throw new ArgumentOutOfRangeException(nameof(Dimension), Dimension, "Scale dimension must be Width or Height.")
+        };
     }
 }
 
 public enum ScaleDimension
 {
-    Width,
-    Height
+    Unknown = 0,
+    Width = 1,
+    Height = 2
 }
 
 public sealed record CropFilter(int Width, int Height, int X, int Y) : IVideoFilter
@@ -45,15 +49,27 @@ public sealed record VFlipFilter : IVideoFilter
 
 public sealed record TransposeFilter(TransposeMode Mode) : IVideoFilter
 {
-    public string Render() => $"transpose={(int)Mode}";
+    public string Render()
+    {
+        var value = Mode switch
+        {
+            TransposeMode.CounterClockFlip => 0,
+            TransposeMode.Clock => 1,
+            TransposeMode.CounterClock => 2,
+            TransposeMode.ClockFlip => 3,
+            _ => throw new ArgumentOutOfRangeException(nameof(Mode), Mode, "Transpose mode must be a defined, known mode.")
+        };
+        return $"transpose={value}";
+    }
 }
 
 public enum TransposeMode
 {
-    CounterClockFlip = 0,
-    Clock = 1,
-    CounterClock = 2,
-    ClockFlip = 3
+    Unknown = 0,
+    CounterClockFlip = 1,
+    Clock = 2,
+    CounterClock = 3,
+    ClockFlip = 4
 }
 
 public sealed record FadeFilter : IVideoFilter
@@ -80,7 +96,12 @@ public sealed record FadeFilter : IVideoFilter
 
     public string Render()
     {
-        var t = Type == FadeType.In ? "in" : "out";
+        var t = Type switch
+        {
+            FadeType.In => "in",
+            FadeType.Out => "out",
+            _ => throw new ArgumentOutOfRangeException(nameof(Type), Type, "Fade type must be In or Out.")
+        };
         if (StartFrame.HasValue)
         {
             return $"fade=t={t}:s={StartFrame}:n={Frames}";
@@ -93,8 +114,9 @@ public sealed record FadeFilter : IVideoFilter
 
 public enum FadeType
 {
-    In,
-    Out
+    Unknown = 0,
+    In = 1,
+    Out = 2
 }
 
 public sealed record PadFilter(int Width, int Height, int X, int Y, string Color) : IVideoFilter

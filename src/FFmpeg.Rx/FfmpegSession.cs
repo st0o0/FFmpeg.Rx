@@ -258,7 +258,7 @@ public sealed class FfmpegSession : IFfmpegSession
         return LogLevel.Info;
     }
 
-    private enum ExecutionMode { EventStream, PipeOutput }
+    private enum ExecutionMode { Unknown = 0, EventStream = 1, PipeOutput = 2 }
 
     private sealed class SessionState
     {
