@@ -332,7 +332,8 @@ ASALocalRun/
 **.env
 
 # Claude
-.claude/
+.claude/*
+!.claude/rules/
 .worktrees/
 
 # OS

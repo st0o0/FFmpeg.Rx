@@ -52,6 +52,7 @@ src/
     Filters/              # Scale, crop verified by probing output
     PipeIO/               # Pipe input/output via CliWrap
     Advanced/             # Multi-output, containers, metadata
+  FFmpeg.Rx.Example/        # Example console app
 testdata/                 # Synthetic test media (lavfi-generated, CC0)
 ```
 
@@ -108,7 +109,7 @@ Build → Run → Done. No reuse. `FfmpegSession` enforces single-use via `Inter
 - `readonly record struct` for value objects — zero allocation, value semantics
 - `sealed` on all concrete classes — unsealing is a conscious decision
 - Internal constructors on session types — creation via builders or factories
-- `CustomArg()` escape hatch on every builder for uncovered flags
+- `CustomArg()` escape hatch on `InputOptionsBuilder` and `OutputBuilder` for uncovered flags
 - Filters keep existing typed record design — no changes needed
 - Probing API (`Ffprobe.AnalyseAsync`) stays unchanged
 
@@ -122,24 +123,15 @@ Base rules: see Anvil C# Conventions. Additional FFmpeg.Rx rules:
 - `dotnet format` enforced, warnings are errors
 - Private constructors + static factories on value objects (WebSocket.Rx pattern)
 
-## Test conventions
+## Area guides
 
-Base assertion and test philosophy rules (incl. no vacuous assertions): see Anvil Testing conventions.
-FFmpeg.Rx-specific patterns:
+Area-specific rules live in `.claude/rules/`. Claude Code loads a file automatically when it
+reads or edits a matching path; every other agent reads the matching file before working in that area.
 
-- xUnit v3 on Microsoft.Testing.Platform — run the whole solution with `dotnet test --solution FFmpeg.Rx.slnx` from `src/`, a single project with `dotnet run --project <path>`
-- **Inline timeouts on async tests**: every `[Fact]` that awaits must have a `CancellationToken` timeout
-- **Assert typed values**: test that records contain the right typed data, not that strings look right
-- Layer 1 tests: construct records, assert property values
-- Layer 2 tests: run builder, assert produced record matches expected
-- Layer 3 tests: pass known records to serializer, assert CLI string output
-
-## Public API
-
-- The public API of `src/FFmpeg.Rx` is pinned by `Microsoft.CodeAnalysis.PublicApiAnalyzers` (`PublicAPI.Shipped.txt` / `PublicAPI.Unshipped.txt` next to the csproj); an unrecorded or missing public member fails the build (RS0016 / RS0017).
-- A new public member goes into `PublicAPI.Unshipped.txt` (IDE code fix or `dotnet format analyzers src/FFmpeg.Rx/FFmpeg.Rx.csproj --diagnostics RS0016`). A NEW overload with optional parameters next to an existing one triggers RS0026.
-- Removing or changing a shipped member is a breaking change: it needs a `*REMOVED*` entry in `PublicAPI.Unshipped.txt` and a `feat!`/`fix!` commit.
-- At release the unshipped entries move to `PublicAPI.Shipped.txt`.
+| Working on | Read |
+|------------|------|
+| Tests (unit or integration) | `testing.md` |
+| Adding, changing or removing a public member of `src/FFmpeg.Rx` | `public-api.md` |
 
 ## Build & test
 
