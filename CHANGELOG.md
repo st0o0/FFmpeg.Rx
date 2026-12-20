@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.2.0](https://github.com/st0o0/FFmpeg.Rx/compare/v0.1.2...v0.2.0) (2026-12-20)
+
+
+### ⚠ BREAKING CHANGES
+
+* **filters:** add Unknown = 0 to the filter enums
+
+### Features
+
+* **filters:** add Unknown = 0 to the filter enums ([7fbcfcf](https://github.com/st0o0/FFmpeg.Rx/commit/7fbcfcf8202e99b98e74ed817fe3381e5cfe5016))
+
+
+### Documentation
+
+* move test and public API conventions into path-scoped rules ([2ccf8c7](https://github.com/st0o0/FFmpeg.Rx/commit/2ccf8c72a2746b27b3e008dc0cc49e41b2fbb7d1))
+
 ## [0.1.2](https://github.com/st0o0/FFmpeg.Rx/compare/v0.1.1...v0.1.2) (2026-12-03)
 
 
